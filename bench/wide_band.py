@@ -30,6 +30,19 @@ CANDIDATES = {
     "64 x 40 ms, 5 copies": (64, 40.0, 5),
     "64 x 80 ms, 2 copies": (64, 80.0, 2),
 }
+# The speed grid: one copy of the coded Frame, the Transmission as short as the waveform allows.
+SPEED_CANDIDATES = {
+    "8 x 40 ms (fast, reference)": (8, 40.0, 1),
+    "16 x 40 ms": (16, 40.0, 1),
+    "32 x 40 ms": (32, 40.0, 1),
+    "64 x 40 ms": (64, 40.0, 1),
+    "8 x 20 ms": (8, 20.0, 1),
+    "16 x 20 ms": (16, 20.0, 1),
+    "32 x 20 ms": (32, 20.0, 1),
+    "8 x 10 ms": (8, 10.0, 1),
+    "16 x 10 ms": (16, 10.0, 1),
+}
+GRIDS = {"equal-airtime": CANDIDATES, "speed": SPEED_CANDIDATES}
 PLACEMENTS = {"low": 0.0, "middle": 0.5, "high": 1.0}  # where in the room the Signal sits
 SCENARIO_NAMES = ["white", "fm-discriminator", "nfm-voice", "pink"]
 
@@ -46,7 +59,7 @@ def first_tone_hz(tones: int, symbol_ms: float, placement: float) -> float:
 def build_jobs(args) -> list[tuple[dict, Job]]:
     grid = snr_grid(args.snr_from, args.snr_to, args.snr_step)
     jobs = []
-    for name, (tones, symbol_ms, copies) in CANDIDATES.items():
+    for name, (tones, symbol_ms, copies) in GRIDS[args.grid].items():
         for scenario in args.scenarios:
             for where, share in PLACEMENTS.items():
                 options = {
@@ -90,6 +103,10 @@ def _run(item: tuple[dict, Job]) -> dict:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--grid", choices=sorted(GRIDS), default="equal-airtime",
+        help="equal-airtime: wide waveforms as long as a Preset; speed: the shortest Transmissions",
+    )  # fmt: skip
     parser.add_argument("--scenarios", nargs="+", default=SCENARIO_NAMES, choices=sorted(SCENARIOS))
     parser.add_argument("--snr-from", type=float, default=-22.0)
     parser.add_argument("--snr-to", type=float, default=-8.0)

@@ -36,10 +36,21 @@ def test_the_low_middle_and_high_placements_are_in_that_order():
 
 def test_a_job_is_made_for_each_candidate_scenario_and_placement():
     args = argparse.Namespace(
-        scenarios=["white", "pink"], snr_from=-20.0, snr_to=-10.0, snr_step=2.0, trials=3,
-        message_bytes=12, seed=1, max_lead_in_s=10.0, tail_s=1.0,
+        grid="equal-airtime", scenarios=["white", "pink"], snr_from=-20.0, snr_to=-10.0,
+        snr_step=2.0, trials=3, message_bytes=12, seed=1, max_lead_in_s=10.0, tail_s=1.0,
     )  # fmt: skip
     jobs = wide_band.build_jobs(args)
     assert len(jobs) == len(wide_band.CANDIDATES) * 2 * 3
     label, job = jobs[0]
     assert job.freq_offset_range_hz == (0.0, 0.0) and job.options["tones"] == 8
+
+
+def test_every_candidate_of_the_speed_grid_fits_the_band_and_is_shorter_than_fast():
+    fast = seconds(8, 40.0, 1)
+    for name, (tones, symbol_ms, copies) in wide_band.SPEED_CANDIDATES.items():
+        assert copies == 1, name
+        for share in (0.0, 0.5, 1.0):
+            first = wide_band.first_tone_hz(tones, symbol_ms, share)
+            mfsk.Waveform(tones=tones, symbol_seconds=symbol_ms / 1000, first_tone_hz=first)
+        if "reference" not in name:
+            assert 1.0 <= seconds(tones, symbol_ms, copies) < fast + 0.01, name

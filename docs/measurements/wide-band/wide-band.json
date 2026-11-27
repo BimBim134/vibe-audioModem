@@ -1,0 +1,9598 @@
+{
+ "schema_version": 1,
+ "seed": 1,
+ "trials": 60,
+ "message_bytes": 12,
+ "snr_db_values": [
+  -30.0,
+  -28.0,
+  -26.0,
+  -24.0,
+  -22.0,
+  -20.0,
+  -18.0,
+  -16.0,
+  -14.0,
+  -12.0,
+  -10.0,
+  -8.0
+ ],
+ "results": [
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "white",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 2,
+     "false_receptions": 0,
+     "success_rate": 0.03333333333333333
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "white",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 1456.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 1,
+     "false_receptions": 0,
+     "success_rate": 0.016666666666666666
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 57,
+     "false_receptions": 0,
+     "success_rate": 0.95
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "white",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 2587.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 106.93359375,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 1,
+     "false_receptions": 0,
+     "success_rate": 0.016666666666666666
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "fm-discriminator",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -28.0,
+    "0.9": -28.0,
+    "0.8": -28.0
+   },
+   "energy_db": {
+    "0.95": -16.664610916297825,
+    "0.9": -16.664610916297825,
+    "0.8": -16.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 42,
+     "false_receptions": 0,
+     "success_rate": 0.7
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "fm-discriminator",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 1456.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 36,
+     "false_receptions": 0,
+     "success_rate": 0.6
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "fm-discriminator",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 2587.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 106.93359375,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": -0.6646109162978249,
+    "0.9": -0.6646109162978249,
+    "0.8": -0.6646109162978249
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 6,
+     "false_receptions": 0,
+     "success_rate": 0.1
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "nfm-voice",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 3,
+     "false_receptions": 0,
+     "success_rate": 0.05
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "nfm-voice",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 1456.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 1,
+     "false_receptions": 0,
+     "success_rate": 0.016666666666666666
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 58,
+     "false_receptions": 0,
+     "success_rate": 0.9666666666666667
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "nfm-voice",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 2587.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 106.93359375,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 2,
+     "false_receptions": 0,
+     "success_rate": 0.03333333333333333
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "pink",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": 1.3353890837021751,
+    "0.9": 1.3353890837021751,
+    "0.8": -0.6646109162978249
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 48,
+     "false_receptions": 0,
+     "success_rate": 0.8
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "pink",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 1456.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 115.72265625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 39,
+     "false_receptions": 0,
+     "success_rate": 0.65
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "standard (8 x 80 ms, reference)",
+   "scenario": "pink",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 80.0,
+   "repetitions": 1,
+   "first_tone_hz": 2587.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 1
+   },
+   "bandwidth_hz": 106.93359375,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -20.0,
+    "0.9": -20.0,
+    "0.8": -20.0
+   },
+   "energy_db": {
+    "0.95": -8.664610916297825,
+    "0.9": -8.664610916297825,
+    "0.8": -8.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "white",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 12,
+     "false_receptions": 0,
+     "success_rate": 0.2
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "white",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 1412.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 23,
+     "false_receptions": 0,
+     "success_rate": 0.38333333333333336
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "white",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 2475.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 213.134765625,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 16,
+     "false_receptions": 0,
+     "success_rate": 0.26666666666666666
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "fm-discriminator",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -26.0,
+    "0.9": -26.0,
+    "0.8": -26.0
+   },
+   "energy_db": {
+    "0.95": -15.108016331948512,
+    "0.9": -15.108016331948512,
+    "0.8": -15.108016331948512
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "fm-discriminator",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 1412.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -5.108016331948512,
+    "0.8": -5.108016331948512
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 56,
+     "false_receptions": 0,
+     "success_rate": 0.9333333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "fm-discriminator",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 2475.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 213.134765625,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 0.8919836680514877,
+    "0.9": 0.8919836680514877,
+    "0.8": 0.8919836680514877
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 43,
+     "false_receptions": 0,
+     "success_rate": 0.7166666666666667
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "nfm-voice",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 18,
+     "false_receptions": 0,
+     "success_rate": 0.3
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "nfm-voice",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 1412.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 18,
+     "false_receptions": 0,
+     "success_rate": 0.3
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "nfm-voice",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 2475.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 213.134765625,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 15,
+     "false_receptions": 0,
+     "success_rate": 0.25
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "pink",
+   "placement": "low",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 0.8919836680514877,
+    "0.9": 0.8919836680514877,
+    "0.8": 0.8919836680514877
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 7,
+     "false_receptions": 0,
+     "success_rate": 0.11666666666666667
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "pink",
+   "placement": "middle",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 1412.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 212.40234375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -5.108016331948512,
+    "0.9": -5.108016331948512,
+    "0.8": -5.108016331948512
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "8 x 40 ms, 2 copies",
+   "scenario": "pink",
+   "placement": "high",
+   "tones": 8,
+   "symbol_ms": 40.0,
+   "repetitions": 2,
+   "first_tone_hz": 2475.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 8,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 213.134765625,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -18.0,
+    "0.9": -18.0,
+    "0.8": -18.0
+   },
+   "energy_db": {
+    "0.95": -7.108016331948512,
+    "0.9": -7.108016331948512,
+    "0.8": -7.108016331948512
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 6,
+     "false_receptions": 0,
+     "success_rate": 0.1
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "white",
+   "placement": "low",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 457.03125,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.6518562967953994,
+    "0.9": -2.6518562967953994,
+    "0.8": -2.6518562967953994
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 9,
+     "false_receptions": 0,
+     "success_rate": 0.15
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "white",
+   "placement": "middle",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 1312.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 453.369140625,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.6518562967953994,
+    "0.9": -2.6518562967953994,
+    "0.8": -2.6518562967953994
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 11,
+     "false_receptions": 0,
+     "success_rate": 0.18333333333333332
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "white",
+   "placement": "high",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 2275.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 451.904296875,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.6518562967953994,
+    "0.9": -2.6518562967953994,
+    "0.8": -2.6518562967953994
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 15,
+     "false_receptions": 0,
+     "success_rate": 0.25
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "fm-discriminator",
+   "placement": "low",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 457.03125,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -22.0,
+    "0.9": -22.0,
+    "0.8": -24.0
+   },
+   "energy_db": {
+    "0.95": -10.6518562967954,
+    "0.9": -10.6518562967954,
+    "0.8": -12.6518562967954
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 50,
+     "false_receptions": 0,
+     "success_rate": 0.8333333333333334
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "fm-discriminator",
+   "placement": "middle",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 1312.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 453.369140625,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -2.6518562967953994,
+    "0.9": -4.651856296795399,
+    "0.8": -4.651856296795399
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 54,
+     "false_receptions": 0,
+     "success_rate": 0.9
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "fm-discriminator",
+   "placement": "high",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 2275.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 451.904296875,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": -0.6518562967953994,
+    "0.9": -0.6518562967953994,
+    "0.8": -0.6518562967953994
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "nfm-voice",
+   "placement": "low",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 457.03125,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.6518562967953994,
+    "0.9": -2.6518562967953994,
+    "0.8": -2.6518562967953994
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 11,
+     "false_receptions": 0,
+     "success_rate": 0.18333333333333332
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "nfm-voice",
+   "placement": "middle",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 1312.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 453.369140625,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.6518562967953994,
+    "0.9": -2.6518562967953994,
+    "0.8": -2.6518562967953994
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 5,
+     "false_receptions": 0,
+     "success_rate": 0.08333333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "nfm-voice",
+   "placement": "high",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 2275.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 451.904296875,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.6518562967953994,
+    "0.9": -2.6518562967953994,
+    "0.8": -2.6518562967953994
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 20,
+     "false_receptions": 0,
+     "success_rate": 0.3333333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "pink",
+   "placement": "low",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 457.03125,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 1.3481437032046006,
+    "0.9": 1.3481437032046006,
+    "0.8": 1.3481437032046006
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 26,
+     "false_receptions": 0,
+     "success_rate": 0.43333333333333335
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "pink",
+   "placement": "middle",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 1312.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 453.369140625,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.651856296795399,
+    "0.9": -4.651856296795399,
+    "0.8": -4.651856296795399
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "16 x 40 ms, 3 copies",
+   "scenario": "pink",
+   "placement": "high",
+   "tones": 16,
+   "symbol_ms": 40.0,
+   "repetitions": 3,
+   "first_tone_hz": 2275.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 16,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 3
+   },
+   "bandwidth_hz": 451.904296875,
+   "transmission_seconds": 13.64,
+   "thresholds_db": {
+    "0.95": -18.0,
+    "0.9": -18.0,
+    "0.8": -18.0
+   },
+   "energy_db": {
+    "0.95": -6.651856296795399,
+    "0.9": -6.651856296795399,
+    "0.8": -6.651856296795399
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 1,
+     "false_receptions": 0,
+     "success_rate": 0.016666666666666666
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "white",
+   "placement": "low",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 882.568359375,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 4,
+     "false_receptions": 0,
+     "success_rate": 0.06666666666666667
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "white",
+   "placement": "middle",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1112.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 3,
+     "false_receptions": 0,
+     "success_rate": 0.05
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "white",
+   "placement": "high",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1875.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 4,
+     "false_receptions": 0,
+     "success_rate": 0.06666666666666667
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "fm-discriminator",
+   "placement": "low",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 882.568359375,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -18.0,
+    "0.9": -18.0,
+    "0.8": -18.0
+   },
+   "energy_db": {
+    "0.95": -6.392314381388719,
+    "0.9": -6.392314381388719,
+    "0.8": -6.392314381388719
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 35,
+     "false_receptions": 0,
+     "success_rate": 0.5833333333333334
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "fm-discriminator",
+   "placement": "middle",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1112.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 4,
+     "false_receptions": 0,
+     "success_rate": 0.06666666666666667
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "fm-discriminator",
+   "placement": "high",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1875.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": 1.6076856186112813,
+    "0.9": -0.39231438138871866,
+    "0.8": -0.39231438138871866
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 55,
+     "false_receptions": 0,
+     "success_rate": 0.9166666666666666
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "nfm-voice",
+   "placement": "low",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 882.568359375,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 3,
+     "false_receptions": 0,
+     "success_rate": 0.05
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "nfm-voice",
+   "placement": "middle",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1112.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 3,
+     "false_receptions": 0,
+     "success_rate": 0.05
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "nfm-voice",
+   "placement": "high",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1875.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 3,
+     "false_receptions": 0,
+     "success_rate": 0.05
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "pink",
+   "placement": "low",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 882.568359375,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 1.6076856186112813,
+    "0.9": 1.6076856186112813,
+    "0.8": 1.6076856186112813
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 32,
+     "false_receptions": 0,
+     "success_rate": 0.5333333333333333
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "pink",
+   "placement": "middle",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1112.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.3923143813887187,
+    "0.9": -2.3923143813887187,
+    "0.8": -2.3923143813887187
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 43,
+     "false_receptions": 0,
+     "success_rate": 0.7166666666666667
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "32 x 40 ms, 4 copies",
+   "scenario": "pink",
+   "placement": "high",
+   "tones": 32,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1875.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 32,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 877.44140625,
+   "transmission_seconds": 14.48,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -18.0
+   },
+   "energy_db": {
+    "0.95": -4.392314381388719,
+    "0.9": -4.392314381388719,
+    "0.8": -6.392314381388719
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 51,
+     "false_receptions": 0,
+     "success_rate": 0.85
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "white",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 58,
+     "false_receptions": 0,
+     "success_rate": 0.9666666666666667
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "white",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "white",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "fm-discriminator",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "fm-discriminator",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": -1.1080163319485123,
+    "0.9": -1.1080163319485123,
+    "0.8": -1.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "fm-discriminator",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 0.8919836680514877,
+    "0.9": 0.8919836680514877,
+    "0.8": 0.8919836680514877
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 22,
+     "false_receptions": 0,
+     "success_rate": 0.36666666666666664
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "nfm-voice",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 58,
+     "false_receptions": 0,
+     "success_rate": 0.9666666666666667
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "nfm-voice",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "nfm-voice",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "pink",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 0.8919836680514877,
+    "0.9": 0.8919836680514877,
+    "0.8": 0.8919836680514877
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 4,
+     "false_receptions": 0,
+     "success_rate": 0.06666666666666667
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "pink",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": -1.1080163319485123,
+    "0.9": -1.1080163319485123,
+    "0.8": -1.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 42,
+     "false_receptions": 0,
+     "success_rate": 0.7
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 4 copies",
+   "scenario": "pink",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 4,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 4
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 12.28,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -3.1080163319485123,
+    "0.9": -3.1080163319485123,
+    "0.8": -3.1080163319485123
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 4,
+     "false_receptions": 0,
+     "success_rate": 0.06666666666666667
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "white",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "white",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 1,
+     "false_receptions": 0,
+     "success_rate": 0.016666666666666666
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "white",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "fm-discriminator",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "fm-discriminator",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": -0.22752163744376652,
+    "0.9": -0.22752163744376652,
+    "0.8": -0.22752163744376652
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 1,
+     "false_receptions": 0,
+     "success_rate": 0.016666666666666666
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "fm-discriminator",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 1.7724783625562335,
+    "0.9": 1.7724783625562335,
+    "0.8": 1.7724783625562335
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 39,
+     "false_receptions": 0,
+     "success_rate": 0.65
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "nfm-voice",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "nfm-voice",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "nfm-voice",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "pink",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 350.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1703.61328125,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -10.0,
+    "0.9": -10.0,
+    "0.8": -10.0
+   },
+   "energy_db": {
+    "0.95": 1.7724783625562335,
+    "0.9": 1.7724783625562335,
+    "0.8": 1.7724783625562335
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 14,
+     "false_receptions": 0,
+     "success_rate": 0.23333333333333334
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "pink",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 712.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -0.22752163744376652,
+    "0.9": -0.22752163744376652,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 52,
+     "false_receptions": 0,
+     "success_rate": 0.8666666666666667
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 40 ms, 5 copies",
+   "scenario": "pink",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 40.0,
+   "repetitions": 5,
+   "first_tone_hz": 1075.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 40.0,
+    "interleave": true,
+    "repetitions": 5
+   },
+   "bandwidth_hz": 1702.880859375,
+   "transmission_seconds": 15.04,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -14.0
+   },
+   "energy_db": {
+    "0.95": -2.2275216374437665,
+    "0.9": -2.2275216374437665,
+    "0.8": -2.2275216374437665
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 21,
+     "false_receptions": 0,
+     "success_rate": 0.35
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "white",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 840.087890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -2.664610916297825,
+    "0.9": -2.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 52,
+     "false_receptions": 0,
+     "success_rate": 0.8666666666666667
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "white",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1106.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 837.890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -2.664610916297825,
+    "0.9": -2.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 53,
+     "false_receptions": 0,
+     "success_rate": 0.8833333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "white",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1887.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 839.35546875,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -2.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 56,
+     "false_receptions": 0,
+     "success_rate": 0.9333333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "fm-discriminator",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 840.087890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -20.0,
+    "0.9": -20.0,
+    "0.8": -20.0
+   },
+   "energy_db": {
+    "0.95": -8.664610916297825,
+    "0.9": -8.664610916297825,
+    "0.8": -8.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 8,
+     "false_receptions": 0,
+     "success_rate": 0.13333333333333333
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "fm-discriminator",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1106.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 837.890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 59,
+     "false_receptions": 0,
+     "success_rate": 0.9833333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "fm-discriminator",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1887.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 839.35546875,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": -0.6646109162978249,
+    "0.9": -0.6646109162978249,
+    "0.8": -0.6646109162978249
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 4,
+     "false_receptions": 0,
+     "success_rate": 0.06666666666666667
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "nfm-voice",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 840.087890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -2.664610916297825,
+    "0.9": -2.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 51,
+     "false_receptions": 0,
+     "success_rate": 0.85
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "nfm-voice",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1106.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 837.890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -14.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -2.664610916297825,
+    "0.9": -2.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 53,
+     "false_receptions": 0,
+     "success_rate": 0.8833333333333333
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "nfm-voice",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1887.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 839.35546875,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -14.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -2.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 55,
+     "false_receptions": 0,
+     "success_rate": 0.9166666666666666
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "pink",
+   "placement": "low",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 325.0,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 840.087890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -12.0,
+    "0.9": -12.0,
+    "0.8": -12.0
+   },
+   "energy_db": {
+    "0.95": -0.6646109162978249,
+    "0.9": -0.6646109162978249,
+    "0.8": -0.6646109162978249
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "pink",
+   "placement": "middle",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1106.2,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 837.890625,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -16.0,
+    "0.9": -16.0,
+    "0.8": -16.0
+   },
+   "energy_db": {
+    "0.95": -4.664610916297825,
+    "0.9": -4.664610916297825,
+    "0.8": -4.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 1,
+     "false_receptions": 0,
+     "success_rate": 0.016666666666666666
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  },
+  {
+   "candidate": "64 x 80 ms, 2 copies",
+   "scenario": "pink",
+   "placement": "high",
+   "tones": 64,
+   "symbol_ms": 80.0,
+   "repetitions": 2,
+   "first_tone_hz": 1887.5,
+   "modem_parameters": {
+    "preset": "standard",
+    "tones": 64,
+    "symbol_ms": 80.0,
+    "interleave": true,
+    "repetitions": 2
+   },
+   "bandwidth_hz": 839.35546875,
+   "transmission_seconds": 13.6,
+   "thresholds_db": {
+    "0.95": -18.0,
+    "0.9": -18.0,
+    "0.8": -18.0
+   },
+   "energy_db": {
+    "0.95": -6.664610916297825,
+    "0.9": -6.664610916297825,
+    "0.8": -6.664610916297825
+   },
+   "curve": [
+    {
+     "snr_db": -30.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -28.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -26.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -24.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -22.0,
+     "trials": 60,
+     "successes": 0,
+     "false_receptions": 0,
+     "success_rate": 0.0
+    },
+    {
+     "snr_db": -20.0,
+     "trials": 60,
+     "successes": 3,
+     "false_receptions": 0,
+     "success_rate": 0.05
+    },
+    {
+     "snr_db": -18.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -16.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -14.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -12.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -10.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    },
+    {
+     "snr_db": -8.0,
+     "trials": 60,
+     "successes": 60,
+     "false_receptions": 0,
+     "success_rate": 1.0
+    }
+   ]
+  }
+ ]
+}
