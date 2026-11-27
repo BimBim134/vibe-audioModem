@@ -17,6 +17,17 @@ SSB_PASSBAND_HZ = (300, 2700)
 SSB_FILTER_ORDER = 12  # -6 dB at the nominal 300 and 2,700 Hz edges once applied zero-phase
 
 
+# Where the noise of a radio sits in its audio. A profile has the same noise power as white
+# noise inside the reference band (300 to 2,800 Hz) at a given SNR, so only its shape differs, and
+# it is limited to the audio band of a radio (a high-pass at 250 Hz and a low-pass at 3.3 kHz).
+NOISE_PROFILES = ("white", "fm-discriminator", "nfm-voice", "pink")
+REFERENCE_BAND_HZ = (300, 2800)
+AUDIO_HIGH_PASS_HZ = 250.0
+AUDIO_LOW_PASS_HZ = 3300.0
+AUDIO_HIGH_PASS_ORDER = 4
+AUDIO_LOW_PASS_ORDER = 8  # 48 dB per octave: the steep audio filter of a radio
+
+
 @dataclass(frozen=True)
 class ChannelConfig:
     """Which impairments to apply. Every impairment is off by default."""
@@ -29,6 +40,7 @@ class ChannelConfig:
     impulse_rate_hz: float = 0.0  # bursts per second of impulsive noise (static crashes)
     impulse_duration_s: float = 0.001
     impulse_amplitude: float = 1.0  # standard deviation inside a burst, in sample units
+    noise_profile: str = "white"  # where the noise sits in the audio: see NOISE_PROFILES
     band_filter: bool = False  # keep only the 300-2,700 Hz SSB audio passband
     clip_level: float | None = None  # hard clipping of the receiver's audio input
     # Sized against what the receiver hears, as an automatic gain control would set them, so
@@ -39,6 +51,11 @@ class ChannelConfig:
 
     def __post_init__(self) -> None:
         problems = []
+        if self.noise_profile not in NOISE_PROFILES:
+            problems.append(
+                f"noise_profile must be one of {', '.join(sorted(NOISE_PROFILES))}, "
+                f"got {self.noise_profile!r}"
+            )
         if self.snr_db is not None and not np.isfinite(self.snr_db):
             problems.append("snr_db must be a finite number")
         if self.sample_rate <= 0:
@@ -68,6 +85,30 @@ def _rng(seed: int, stream: int) -> np.random.Generator:
     return np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(stream,)))
 
 
+def _profile_weights(profile: str, freqs: np.ndarray) -> np.ndarray:
+    """The amplitude of each frequency of white noise to give it the profile, with the mean of
+    the squares over the reference band equal to 1."""
+    safe = np.maximum(freqs, 1.0)
+    # Amplitudes: the noise power is their square.
+    shape = {
+        "fm-discriminator": safe / 1000.0,  # power rises as f squared at an FM discriminator
+        "nfm-voice": np.ones_like(safe),  # de-emphasis makes it flat again in the voice band
+        "pink": np.sqrt(1000.0 / safe),  # power falls as 1 / f
+    }[profile]
+    high_pass = 1 / np.sqrt(1 + (AUDIO_HIGH_PASS_HZ / safe) ** (2 * AUDIO_HIGH_PASS_ORDER))
+    low_pass = 1 / np.sqrt(1 + (safe / AUDIO_LOW_PASS_HZ) ** (2 * AUDIO_LOW_PASS_ORDER))
+    weights = shape * high_pass * low_pass
+    weights[freqs == 0] = 0.0
+    inside = (freqs >= REFERENCE_BAND_HZ[0]) & (freqs < REFERENCE_BAND_HZ[1])
+    return weights / np.sqrt(np.mean(weights[inside] ** 2))
+
+
+def _shaped(noise: np.ndarray, config: ChannelConfig) -> np.ndarray:
+    spectrum = np.fft.rfft(noise)
+    freqs = np.fft.rfftfreq(noise.size, 1 / config.sample_rate)
+    return np.fft.irfft(spectrum * _profile_weights(config.noise_profile, freqs), noise.size)
+
+
 def _add_noise(
     samples: np.ndarray, config: ChannelConfig, seed: int, signal_power: float | None
 ) -> tuple[np.ndarray, float]:
@@ -79,6 +120,8 @@ def _add_noise(
     total_noise_power = noise_power_in_reference * (config.sample_rate / 2) / REFERENCE_BANDWIDTH_HZ
     noise_std = float(np.sqrt(total_noise_power))
     noise = _rng(seed, NOISE_STREAM).normal(0.0, noise_std, samples.shape)
+    if config.noise_profile != "white":
+        noise = _shaped(noise, config)
     return samples + noise, noise_std
 
 
