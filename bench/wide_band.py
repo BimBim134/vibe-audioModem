@@ -11,14 +11,17 @@ sit. See ticket #55 and `docs/measurements/wide-band/`.
 
 import argparse
 import json
+import math
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict
 from pathlib import Path
 
+from bench.bandwidth import measure_band
 from bench.scenarios import SCENARIOS
-from bench.sweep import Job, _measure
-from bench.threshold import snr_grid
-from vibemodem.core.mfsk import SEARCH_BAND_HZ
+from bench.sweep import LEVELS, Job
+from bench.threshold import load_modem, measure_curve, snr_grid, success_threshold
+from vibemodem.core.mfsk import SAMPLE_RATE, SEARCH_BAND_HZ
 
 # name: (tones, symbol duration in ms, copies of the coded Frame)
 CANDIDATES = {
@@ -90,6 +93,45 @@ def build_jobs(args) -> list[tuple[dict, Job]]:
     return jobs
 
 
+def _measure(job: Job) -> dict:
+    """One configuration: the curve, the thresholds, the airtime and the band. Like the sweep,
+    but a Transmission too short for the band measurement (about 1.4 s) gets the span between
+    its outer tones instead."""
+    modem = load_modem(job.modem, job.options)
+    points = measure_curve(
+        modem,
+        preset="standard",
+        snr_db_values=job.snr_db_values,
+        trials=job.trials,
+        seed=job.seed,
+        message_bytes=job.message_bytes,
+        channel=SCENARIOS[job.scenario].config,
+        max_lead_in_s=job.max_lead_in_s,
+        tail_s=job.tail_s,
+        freq_offset_range_hz=job.freq_offset_range_hz,
+    )
+    seconds = modem.frame_samples() * job.options.get("repetitions", 1) / SAMPLE_RATE
+    span = (job.options["tones"] - 1) * 1000.0 / job.options["symbol_ms"]
+    try:
+        (low, high), seconds = measure_band(modem, "standard", 3, job.message_bytes, 1, job.drop_db)
+        span = high - low
+    except ValueError:
+        pass
+    thresholds = {str(level): success_threshold(points, level) for level in LEVELS}
+    return {
+        **job.options,
+        "modem_parameters": getattr(modem, "parameters", None),
+        "bandwidth_hz": span,
+        "transmission_seconds": seconds,
+        "thresholds_db": thresholds,
+        "energy_db": {
+            level: None if snr is None else snr + 10 * math.log10(seconds)
+            for level, snr in thresholds.items()
+        },
+        "curve": [{**asdict(p), "success_rate": p.success_rate} for p in points],
+    }
+
+
 def _run(item: tuple[dict, Job]) -> dict:
     label, job = item
     result = _measure(job)
@@ -123,8 +165,15 @@ def main(argv: list[str] | None = None) -> None:
     print(f"{len(jobs)} configurations, {args.trials} trials each", flush=True)
     context = multiprocessing.get_context("spawn")
     with ProcessPoolExecutor(max_workers=args.jobs, mp_context=context) as pool:
-        results = list(pool.map(_run, jobs))
-    args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        partial = args.out.with_suffix(".partial.jsonl")
+        results = []
+        with partial.open("w") as kept:  # a crash loses only the configurations still running
+            for result in pool.map(_run, jobs):
+                kept.write(json.dumps(result) + "\n")
+                kept.flush()
+                results.append(result)
+    partial.unlink()
     args.out.write_text(
         json.dumps(
             {
