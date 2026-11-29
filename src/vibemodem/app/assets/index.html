@@ -41,10 +41,22 @@
     <div id="conversation" role="log" aria-live="polite"></div>
     <form id="composer" autocomplete="off">
       <p id="error" class="problem" role="alert"></p>
-      <label class="send-at">Send at
-        <input id="frequency" class="wide" type="number" step="any" aria-describedby="range">
-        Hz <span id="range"></span>
-      </label>
+      <div class="options">
+        <label title="The speed and the range of the Signal. Changing it while listening restarts the listening.">Preset
+          <select id="preset">
+            <option value="max-range">Slow - Maximum Range (29 Hz)</option>
+            <option value="standard" selected>Standard (107 Hz)</option>
+            <option value="fast">Fast - Good Conditions (212 Hz)</option>
+          </select>
+        </label>
+        <label title="The most Signals sent side by side, each with some of the Fragments of a long Message. 1: one after another.">Signals
+          <input id="parallel" class="narrow" type="number" min="1" max="8" value="1" aria-label="Parallel Signals, at most">
+        </label>
+        <label class="send-at">Send at
+          <input id="frequency" class="wide" type="number" step="any" aria-describedby="range">
+          Hz <span id="range"></span>
+        </label>
+      </div>
       <div class="line">
         <textarea id="text" rows="1" placeholder="Write a message" aria-label="Message"></textarea>
         <button id="send" class="primary" type="submit">Send</button>
@@ -77,15 +89,7 @@
     </div>
     <div class="group">
       <h3>Modulation</h3>
-      <label class="field"><span>Preset</span>
-        <select id="preset">
-          <option value="max-range">Slow - Maximum Range (29 Hz)</option>
-          <option value="standard" selected>Standard (107 Hz)</option>
-          <option value="fast">Fast - Good Conditions (212 Hz)</option>
-        </select>
-      </label>
       <label class="field"><span>Repetitions</span><input id="copies" class="narrow" type="number" min="1" max="8" value="1"></label>
-      <label class="field" title="The most Signals sent side by side, each with some of the Fragments of a long Message. 1: one after another."><span>Parallel Signals</span><input id="parallel" class="narrow" type="number" min="1" max="8" value="1"></label>
     </div>
     <div class="group">
       <h3>History</h3>

@@ -19,6 +19,7 @@ from vibemodem.app.service import (
     Cancelled,
     ModemService,
     SettingsError,
+    SignalArriving,
 )
 from vibemodem.core.message import MAX_MESSAGE_BYTES
 from vibemodem.core.parallel import MAX_SIGNALS
@@ -67,6 +68,7 @@ class SettingsRequest(BaseModel):
     tx_margin_ms: int | None = Field(None, ge=0, le=MAX_TX_MARGIN_MS)
     lead_in_ms: int | None = Field(None, ge=0, le=MAX_LEAD_IN_MS)
     tx_blanking: StrictBool | None = None
+    force: StrictBool | None = None  # change the Preset even if a Signal is arriving
     parallel_signals: int | None = Field(None, ge=1, le=MAX_SIGNALS)
     ptt: StrictBool | None = None
     ptt_host: str | None = None
@@ -113,6 +115,10 @@ def create_app(service: ModemService, *, on_quit: Callable[[], None] = lambda: N
     @app.exception_handler(MessageTooLong)
     async def invalid(_request, error):
         return JSONResponse({"detail": str(error)}, status_code=422)
+
+    @app.exception_handler(SignalArriving)
+    async def signal_arriving(_request, error):
+        return JSONResponse({"detail": str(error), "code": "signal_arriving"}, status_code=409)
 
     @app.exception_handler(Cancelled)
     @app.exception_handler(BusyError)
@@ -168,8 +174,10 @@ def create_app(service: ModemService, *, on_quit: Callable[[], None] = lambda: N
 
     @app.post("/api/settings")
     def set_settings(request: SettingsRequest) -> dict:
-        changes = {name: getattr(request, name) for name in request.model_fields_set}
-        service.apply_settings(**changes)
+        changes = {
+            name: getattr(request, name) for name in request.model_fields_set if name != "force"
+        }
+        service.apply_settings(force=bool(request.force), **changes)
         return service.status()["settings"]
 
     @app.post("/api/send")

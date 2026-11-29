@@ -56,7 +56,7 @@ def test_it_changes_while_listening_and_is_kept_between_sessions(make):
     app.start_listening()
     assert app.apply_settings(parallel_signals=4).parallel_signals == 4
     with pytest.raises(BusyError):
-        app.apply_settings(preset="standard")
+        app.apply_settings(output_device=0)
     assert make().settings.parallel_signals == 4
 
 

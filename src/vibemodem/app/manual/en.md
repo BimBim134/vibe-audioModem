@@ -56,7 +56,7 @@ The application runs on your computer only and serves its page on `127.0.0.1`: n
 - **Top bar.** The listening state, **Listen** / **Stop listening**, **Settings**, **Manual** (also F1) and the power button, which quits the application.
 - **Spectrum and waterfall.** What the sound card hears, from 300 to 2,700 Hz. The waterfall shows the last minute, newest at the top. A Signal shows as a bright line.
 - **Conversation.** The Messages sent (right) and received (left), in time order, with how each was received. Above it, filters, and the **Export CSV** link.
-- **Composer.** The frequency to send at, the text, **Send** and, while sending, **Cancel**.
+- **Composer.** The **Preset**, the number of **Signals** in parallel (at most), the frequency to send at, the text, **Send** and, while sending, **Cancel**.
 
 ## Connect a radio { #radio }
 
@@ -83,7 +83,7 @@ If a Signal is arriving, a line says so and **Send** becomes **Send anyway**. It
 
 ### Parallel Signals { #parallel }
 
-A long Message takes one Frame (7 to 54 s, by Preset) for each Fragment. With **Parallel Signals** above 1, the Frames of a Transmission go out **side by side**: several Signals of the same Preset, one and a half tone spacings apart (19 Hz in `standard`, 38 Hz in `fast`), in the middle of the audio band, each carrying some of the Fragments. The receiver reads them all at once and puts the Message back together.
+A long Message takes one Frame (7 to 54 s, by Preset) for each Fragment. With **Signals** (next to the message box) above 1, the Frames of a Transmission go out **side by side**: several Signals of the same Preset, one and a half tone spacings apart (19 Hz in `standard`, 38 Hz in `fast`), in the middle of the audio band, each carrying some of the Fragments. The receiver reads them all at once and puts the Message back together.
 
 The number of Signals is adaptive: as many as you allow, but never more than there are Frames to send (a short Message always goes out on one Signal, at full sensitivity). The line under the text says how many Signals will be used and the time on the air. If you set **Send at**, the first Signal starts there and the others go up from it.
 
@@ -91,7 +91,7 @@ The number of Signals is adaptive: as many as you allow, but never more than the
 
 ## Receive { #receive }
 
-Press **Listen**. The application listens to the input, finds the Preambles and decodes the Frames. The Preset must be the one the other station uses: it is chosen in the settings, and cannot change while listening.
+Press **Listen**. The application listens to the input, finds the Preambles and decodes the Frames. The Preset must be the one the other station uses: choose it next to the message box. **You can change it while listening**: the application decodes what it has heard, then listens again on the new Preset. If a Signal is arriving, it asks first, because the change would cut that reception. It cannot be changed while a Transmission is being sent.
 
 - A Message appears when all of its Fragments are read. It shows its frequency and its SNR.
 - A Message of which only some Fragments were read shows **incomplete**, with the parts read and the Fragments missing.
@@ -103,7 +103,7 @@ When the listening stops, the last pass decodes what was heard.
 
 ## Settings { #settings }
 
-Open **Settings**. **Apply** is needed for the Preset and the devices. The other settings take effect when you change them. All are kept between sessions in `settings.json`. The Preset and the devices cannot change while sending or listening; the others can.
+Open **Settings**. **Apply** is needed for the devices. The other settings take effect when you change them. All are kept between sessions in `settings.json`, with the Preset and the number of parallel Signals, which are chosen next to the message box. The devices cannot change while sending or listening; the others can (the Preset not while sending).
 
 ### General
 
@@ -111,9 +111,7 @@ Open **Settings**. **Apply** is needed for the Preset and the devices. The other
 | :-- | :-- | :-- |
 | **Callsign** | none | Your call sign, 3 to 12 letters and digits, written in capitals. It is written in front of every Message you send: `F4JBO: hello`. Add `/P` when you operate portable (`F4JBO/P`). The history keeps it. The prefix counts in the 17 bytes of a Fragment. |
 | **Audio device — Input / Output** | default | The sound card used. A device that is not there at the next start is ignored and kept for when it is back. |
-| **Preset** | Standard | See [How it works](#how-it-works). The other station must use the same. |
 | **Repetitions** | 1 (1 to 8) | How many times the Message is sent. |
-| **Parallel Signals** | 1 (1 to 8) | The most Signals sent side by side. See [Parallel Signals](#parallel). |
 
 ### Advanced
 
@@ -201,7 +199,8 @@ When the application is started from a terminal, `--log-level debug` makes the l
 | :-- | :-- |
 | *the … device cannot be opened at 48000 Hz in mono* | Choose another device, or set the sound card to 48,000 Hz. |
 | No device in the lists | Plug the interface in and restart the application. |
-| *Stop listening and sending to change these* | The Preset and the devices cannot change while listening or sending. |
+| *Stop listening and sending to change these* | The devices cannot change while listening or sending. |
+| *wait for the Transmission to end before changing the Preset* | The Preset cannot change while a Transmission is being sent. |
 | A Message is refused as too long | Shorten it, choose a faster Preset or lower the Repetitions. |
 | Nothing is received | Check that both stations use the same Preset, that the level is right (the spectrum moves), that the **Listening band** is empty or holds the Signal, and the frequency of the other station. |
 | A Message is received incomplete | Ask for another Transmission; use more Repetitions; widen the margins of your PTT delays. |

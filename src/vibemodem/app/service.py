@@ -59,6 +59,10 @@ class BusyError(RuntimeError):
     """The service is doing something that excludes this, or is closed."""
 
 
+class SignalArriving(BusyError):
+    """A Signal is being received: what was asked would cut its reception (unless forced)."""
+
+
 class Cancelled(BusyError):
     """The Transmission was cancelled (or the application closed) before any sound was played."""
 
@@ -263,15 +267,22 @@ class ModemService:
             raise BusyError("stop sending and listening before changing the settings")
 
     def _check_can_change(self, changes: dict) -> None:
-        """The number of copies, the Callsign and the settings of CHECKED can change at any time;
-        the rest only while nothing is going on."""
-        if set(changes) <= {"copies", "callsign", *CHECKED}:
-            self._not_closed()
-        else:
+        """The number of copies, the Callsign and the settings of CHECKED can change at any time,
+        and the Preset while listening (the listening restarts, see `apply_settings`), but not
+        while sending; the devices only while nothing is going on."""
+        self._not_closed()
+        if set(changes) - {"preset", "copies", "callsign", *CHECKED}:
             self._check_idle()
+        elif "preset" in changes and self._sending:
+            raise BusyError("wait for the Transmission to end before changing the Preset")
 
-    def apply_settings(self, **changes) -> Settings:
-        """Change settings all together or not at all."""
+    def apply_settings(self, *, force: bool = False, **changes) -> Settings:
+        """Change settings all together or not at all.
+
+        A new Preset while listening restarts the listening on it (what was heard is decoded
+        first). If a Signal is arriving that would cut its reception: `SignalArriving`, unless
+        `force`.
+        """
         with self._lock:
             self._check_can_change(changes)
         problems = []
@@ -315,12 +326,28 @@ class ModemService:
             raise SettingsError("; ".join(problems))
         with self._lock:
             self._check_can_change(changes)  # it may have changed while the devices were looked at
+            restart = False
             if "preset" in changes:
                 self._check_band_fits(changes["preset"], self._search_band)
+                restart = changes["preset"] != self._settings.preset and self._receiver.listening
+                if restart and not force and self._receiver.arriving():
+                    raise SignalArriving("a Signal is arriving: changing the Preset would cut it")
             self._settings = replace(self._settings, **changes)
             self._remember(**changes)
             log.info("settings changed: %s", changes)
-            return self._settings
+            settings = self._settings
+        if restart:
+            self._restart_listening()
+        return settings
+
+    def _restart_listening(self) -> None:
+        """The Preset changed while listening: decode what was heard, listen on the new Preset."""
+        log.info("the Preset changed while listening: the listening restarts")
+        self.stop_listening()
+        try:
+            self.start_listening()
+        except (BusyError, AudioError) as error:  # the page shows it; nothing else is lost
+            self._fail(f"the listening could not restart: {error}")
 
     # The audio band listened in -------------------------------------------------------------
 

@@ -120,7 +120,7 @@ def test_settings_cannot_change_while_listening_or_sending(services):
     service = services(FakeAudio(devices=DEVICES, loopback=True))
     service.start_listening()
     with pytest.raises(BusyError):
-        service.apply_settings(preset="fast")
+        service.apply_settings(output_device=0)
     service.stop_listening()
     service.apply_settings(preset="fast")  # fine again
 

@@ -99,7 +99,7 @@ def test_the_number_of_copies_can_change_while_listening_but_not_the_rest(start)
     service.start_listening()
     assert service.apply_settings(copies=2).copies == 2
     with pytest.raises(BusyError):
-        service.apply_settings(preset="fast")
+        service.apply_settings(output_device=0)
     assert service.settings.preset == "standard"
 
 

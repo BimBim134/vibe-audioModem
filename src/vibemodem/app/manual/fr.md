@@ -56,7 +56,7 @@ L'application tourne sur votre ordinateur seulement et sert sa page sur `127.0.0
 - **Barre du haut.** L'état de l'écoute, **Listen** / **Stop listening**, **Settings**, **Manual** (aussi F1) et le bouton marche/arrêt, qui quitte l'application.
 - **Spectre et cascade.** Ce qu'entend la carte son, de 300 à 2 700 Hz. La cascade montre la dernière minute, le plus récent en haut. Un Signal apparaît comme une ligne brillante.
 - **Conversation.** Les Messages envoyés (à droite) et reçus (à gauche), dans l'ordre du temps, avec la façon dont chacun a été reçu. Au-dessus : les filtres et le lien **Export CSV**.
-- **Zone d'envoi.** La fréquence d'émission, le texte, **Send** et, pendant l'envoi, **Cancel**.
+- **Zone d'envoi.** Le **Preset**, le nombre de **Signals** en parallèle (au plus), la fréquence d'émission, le texte, **Send** et, pendant l'envoi, **Cancel**.
 
 ## Brancher une radio { #radio }
 
@@ -83,7 +83,7 @@ Si un Signal est en train d'arriver, une ligne le dit et **Send** devient **Send
 
 ### Signaux en parallèle { #parallel }
 
-Un long Message demande une Trame (de 7 à 54 s, selon le Preset) par Fragment. Avec **Parallel Signals** au-dessus de 1, les Trames d'une Transmission partent **côte à côte** : plusieurs Signaux du même Preset, espacés d'un espacement de tonalités et demi (19 Hz en `standard`, 38 Hz en `fast`), au milieu de la bande audio, chacun portant une partie des Fragments. Le récepteur les lit tous à la fois et reconstitue le Message.
+Un long Message demande une Trame (de 7 à 54 s, selon le Preset) par Fragment. Avec **Signals** (près de la zone de saisie) au-dessus de 1, les Trames d'une Transmission partent **côte à côte** : plusieurs Signaux du même Preset, espacés d'un espacement de tonalités et demi (19 Hz en `standard`, 38 Hz en `fast`), au milieu de la bande audio, chacun portant une partie des Fragments. Le récepteur les lit tous à la fois et reconstitue le Message.
 
 Le nombre de Signaux est adaptatif : autant que vous en autorisez, mais jamais plus que de Trames à envoyer (un Message court part toujours sur un seul Signal, à pleine sensibilité). La ligne sous le texte indique combien de Signaux seront utilisés et la durée à l'antenne. Si vous réglez **Send at**, le premier Signal commence là et les autres montent à partir de lui.
 
@@ -91,7 +91,7 @@ Le nombre de Signaux est adaptatif : autant que vous en autorisez, mais jamais p
 
 ## Recevoir { #receive }
 
-Appuyez sur **Listen**. L'application écoute l'entrée, trouve les Préambules et décode les Trames. Le Preset doit être celui de l'autre station : il se choisit dans les réglages et ne peut pas changer pendant l'écoute.
+Appuyez sur **Listen**. L'application écoute l'entrée, trouve les Préambules et décode les Trames. Le Preset doit être celui de l'autre station : choisissez-le près de la zone de saisie. **Vous pouvez le changer pendant l'écoute** : l'application décode ce qu'elle a entendu, puis réécoute avec le nouveau Preset. Si un Signal est en train d'arriver, elle demande d'abord, car le changement couperait cette réception. Il ne peut pas changer pendant l'envoi d'une Transmission.
 
 - Un Message apparaît quand tous ses Fragments sont lus. Il montre sa fréquence et son SNR.
 - Un Message dont seuls certains Fragments ont été lus s'affiche **incomplete**, avec les parties lues et les Fragments manquants.
@@ -103,7 +103,7 @@ Appuyez sur **Listen**. L'application écoute l'entrée, trouve les Préambules 
 
 ## Réglages { #settings }
 
-Ouvrez **Settings**. **Apply** est nécessaire pour le Preset et les appareils. Les autres réglages agissent dès que vous les changez. Tous sont gardés d'une session à l'autre dans `settings.json`. Le Preset et les appareils ne peuvent pas changer pendant l'envoi ou l'écoute ; les autres le peuvent.
+Ouvrez **Settings**. **Apply** est nécessaire pour les appareils. Les autres réglages agissent dès que vous les changez. Tous sont gardés d'une session à l'autre dans `settings.json`, avec le Preset et le nombre de Signaux en parallèle, qui se choisissent près de la zone de saisie. Les appareils ne peuvent pas changer pendant l'envoi ou l'écoute ; les autres le peuvent (le Preset pas pendant l'envoi).
 
 ### General
 
@@ -111,9 +111,7 @@ Ouvrez **Settings**. **Apply** est nécessaire pour le Preset et les appareils. 
 | :-- | :-- | :-- |
 | **Callsign** | aucun | Votre indicatif, 3 à 12 lettres et chiffres, écrit en majuscules. Il est écrit devant chaque Message envoyé : `F4JBO: hello`. Ajoutez `/P` quand vous opérez en portable (`F4JBO/P`). L'historique le garde. Le préfixe compte dans les 17 octets d'un Fragment. |
 | **Audio device — Input / Output** | par défaut | La carte son utilisée. Un appareil absent au démarrage suivant est ignoré et gardé pour son retour. |
-| **Preset** | Standard | Voir [Fonctionnement](#how-it-works). L'autre station doit utiliser le même. |
 | **Repetitions** | 1 (de 1 à 8) | Combien de fois le Message est envoyé. |
-| **Parallel Signals** | 1 (de 1 à 8) | Le plus de Signaux envoyés côte à côte. Voir [Signaux en parallèle](#parallel). |
 
 ### Advanced
 
@@ -201,7 +199,8 @@ Quand l'application est lancée depuis un terminal, `--log-level debug` rend le 
 | :-- | :-- |
 | *the … device cannot be opened at 48000 Hz in mono* | Choisissez un autre appareil, ou réglez la carte son sur 48 000 Hz. |
 | Aucun appareil dans les listes | Branchez l'interface et redémarrez l'application. |
-| *Stop listening and sending to change these* | Le Preset et les appareils ne peuvent pas changer pendant l'écoute ou l'envoi. |
+| *Stop listening and sending to change these* | Les appareils ne peuvent pas changer pendant l'écoute ou l'envoi. |
+| *wait for the Transmission to end before changing the Preset* | Le Preset ne peut pas changer pendant l'envoi d'une Transmission. |
 | Un Message est refusé car trop long | Raccourcissez-le, choisissez un Preset plus rapide ou diminuez les Repetitions. |
 | Rien n'est reçu | Vérifiez que les deux stations ont le même Preset, que le niveau est bon (le spectre bouge), que la **Listening band** est vide ou contient le Signal, et la fréquence de l'autre station. |
 | Un Message est reçu incomplet | Demandez une nouvelle Transmission ; utilisez plus de Repetitions ; allongez les délais de votre PTT. |

@@ -146,7 +146,7 @@ def test_the_margin_can_be_changed_even_while_listening(service):
     app.start_listening()
     assert app.apply_settings(tx_margin_ms=400).tx_margin_ms == 400
     with pytest.raises(BusyError):
-        app.apply_settings(preset="fast")
+        app.apply_settings(output_device=0)
 
 
 def test_the_margin_is_kept_between_sessions(service):

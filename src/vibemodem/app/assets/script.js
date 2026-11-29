@@ -25,7 +25,9 @@ async function call(path, method, body) {
   if (!response.ok) {
     const d = data.detail;
     const text = Array.isArray(d) ? d.map((e) => (e.loc ? e.loc.slice(1).join(".") + ": " : "") + e.msg).join("; ") : d;
-    throw new Error(text || ("error " + response.status));
+    const failure = new Error(text || ("error " + response.status));
+    failure.code = data.code;  // for the failures the page can answer, like a Signal arriving
+    throw failure;
   }
   return data;
 }
@@ -393,7 +395,7 @@ function showApplied() {
   appliedTimer = setTimeout(() => { button.textContent = "Apply"; }, 2000);
 }
 $("apply").onclick = () => act(call("/api/settings", "POST", {
-  preset: $("preset").value, input_device: deviceValue("input_device"), output_device: deviceValue("output_device"),
+  input_device: deviceValue("input_device"), output_device: deviceValue("output_device"),
 }), showApplied, "settings-error");
 const bandHz = (id) => ($(id).value === "" ? null : Number($(id).value));
 $("band-set").onclick = () => act(call("/api/band", "POST", { low_hz: bandHz("band-low"), high_hz: bandHz("band-high") }), null, "settings-error");
@@ -450,6 +452,25 @@ for (const id of ["frequency"]) {
 }
 $("copies").addEventListener("change", () =>
   act(call("/api/settings", "POST", { copies: Number($("copies").value) }), null, "settings-error"));
+// The Preset is chosen next to the message. While listening the listening restarts on the new one,
+// which would cut a Signal that is arriving: the person is asked first.
+$("preset").addEventListener("change", async () => {
+  const wanted = $("preset").value;
+  const change = (force) => call("/api/settings", "POST", force ? { preset: wanted, force: true } : { preset: wanted });
+  try {
+    try { await change(false); }
+    catch (error) {
+      if (error.code !== "signal_arriving") throw error;
+      if (!confirm("A Signal is arriving. Changing the Preset restarts the listening and cuts its reception.\n\nChange anyway?")) throw new Error("");
+      await change(true);
+    }
+    showError("");
+  } catch (error) {
+    $("preset").value = state.settings.preset;  // as it was
+    if (error.message) showError(error.message);
+  }
+  askEstimate();
+});
 $("parallel").addEventListener("change", () =>
   act(call("/api/settings", "POST", { parallel_signals: Number($("parallel").value) }), askEstimate, "settings-error"));
 $("callsign").addEventListener("change", () =>
@@ -519,12 +540,13 @@ async function refresh() {
         else $(id).value = state.settings[name];
       }
       askEstimate();  // the Preset decides the airtime and the range of frequencies
-      $("preset").value = state.settings.preset;
+      if (document.activeElement !== $("preset")) $("preset").value = state.settings.preset;
       $("input_device").value = state.settings.input_device === null ? "" : state.settings.input_device;
       $("output_device").value = state.settings.output_device === null ? "" : state.settings.output_device;
     }
     const busy = state.sending || state.listening;
-    for (const id of ["preset", "input_device", "output_device", "apply"]) $(id).disabled = busy;
+    for (const id of ["input_device", "output_device", "apply"]) $(id).disabled = busy;
+    $("preset").disabled = state.sending;  // while listening it restarts the listening
     if (busy) say("settings-note", "Stop listening and sending to change these.");
     else if ($("settings-note").textContent.startsWith("Stop listening")) say("settings-note", "");
     $("send").hidden = state.sending; $("cancel").hidden = !state.sending;
