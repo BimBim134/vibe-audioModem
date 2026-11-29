@@ -87,7 +87,7 @@ def test_the_callsign_changes_while_listening_but_the_rest_does_not(service):
     app.start_listening()
     assert app.apply_settings(callsign="F4JBO").callsign == "F4JBO"
     with pytest.raises(BusyError):
-        app.apply_settings(preset="fast")
+        app.apply_settings(output_device=0)
 
 
 def test_the_callsign_is_kept_between_sessions_and_shown_in_the_status(service):

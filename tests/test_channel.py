@@ -225,3 +225,73 @@ def test_bursts_sized_against_the_noise_cannot_be_applied_without_a_noise():
     config = ChannelConfig(impulse_rate_hz=5, impulse_over_noise_db=10)  # fine to describe
     with pytest.raises(ValueError, match="snr_db"):
         apply_channel(tone(1000), config, seed=1)
+
+
+# Noise profiles: where in the audio the noise of a radio sits ----------------------------------
+
+
+def band_power_db(noise, low_hz, high_hz):
+    freqs, psd = signal.welch(noise, fs=FS, nperseg=8192)
+    band = (freqs >= low_hz) & (freqs < high_hz)
+    return 10 * np.log10(np.sum(psd[band]) * (freqs[1] - freqs[0]))
+
+
+def noise_of(profile, seconds=30.0, snr_db=0.0, seed=3):
+    silence = np.zeros(int(seconds * FS))
+    config = ChannelConfig(snr_db=snr_db, noise_profile=profile)
+    return apply_channel(silence, config, seed, signal_power=0.125)
+
+
+PROFILES = ["fm-discriminator", "nfm-voice", "pink"]
+
+
+@pytest.mark.parametrize("profile", PROFILES)
+def test_a_profile_has_the_same_noise_power_in_the_reference_band_as_white_noise(profile):
+    # Same SNR, same total noise in 300 to 2800 Hz: only where the noise sits changes.
+    white = band_power_db(noise_of("white"), 300, 2800)
+    shaped = band_power_db(noise_of(profile), 300, 2800)
+    assert shaped == pytest.approx(white, abs=0.3)
+
+
+def test_the_noise_power_of_an_fm_discriminator_rises_with_the_square_of_the_frequency():
+    noise = noise_of("fm-discriminator")  # bands of the same width: their powers compare
+    low, high = band_power_db(noise, 400, 600), band_power_db(noise, 2000, 2200)
+    assert high - low == pytest.approx(20 * np.log10(2100 / 500), abs=1.5)  # 12.5 dB
+
+
+def test_the_noise_of_an_nfm_voice_channel_is_flat_in_the_voice_band():
+    noise = noise_of("nfm-voice")
+    levels = [band_power_db(noise, start, start + 200) for start in (500, 1000, 1500, 2000, 2500)]
+    assert max(levels) - min(levels) < 1.5
+
+
+def test_pink_noise_falls_three_decibels_per_octave():
+    noise = noise_of("pink")
+    low, high = band_power_db(noise, 400, 500), band_power_db(noise, 1600, 1700)  # same width
+    assert low - high == pytest.approx(10 * np.log10(1650 / 450), abs=1.0)  # 5.6 dB
+
+
+@pytest.mark.parametrize("profile", PROFILES)
+def test_a_profile_is_limited_to_the_audio_band_of_a_radio(profile):
+    noise = noise_of(profile)
+    inside = band_power_db(noise, 300, 2800)
+    assert band_power_db(noise, 6000, 20000) < inside - 25
+    assert band_power_db(noise, 20, 120) < inside - 25
+
+
+def test_white_is_the_default_and_a_profile_does_not_change_the_other_random_streams():
+    audio = tone(1000, seconds=2)
+    default = apply_channel(audio, ChannelConfig(snr_db=0.0), seed=5)
+    named = apply_channel(audio, ChannelConfig(snr_db=0.0, noise_profile="white"), seed=5)
+    assert np.array_equal(default, named)
+
+
+def test_a_profile_follows_the_seed():
+    first = noise_of("fm-discriminator", seconds=2, seed=1)
+    assert np.array_equal(first, noise_of("fm-discriminator", seconds=2, seed=1))
+    assert not np.array_equal(first, noise_of("fm-discriminator", seconds=2, seed=2))
+
+
+def test_an_unknown_noise_profile_is_rejected_and_the_known_ones_are_listed():
+    with pytest.raises(ValueError, match="fm-discriminator.*nfm-voice.*pink.*white"):
+        ChannelConfig(snr_db=0.0, noise_profile="blue")

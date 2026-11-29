@@ -25,6 +25,21 @@ SCENARIOS = {
         "White noise through the 300-2,700 Hz audio passband of an SSB radio.",
         ChannelConfig(band_filter=True),
     ),
+    "fm-discriminator": Scenario(
+        "The noise of an FM receiver read at its discriminator, with no de-emphasis (a data port): "
+        "its power rises with the square of the audio frequency, within the audio band of a radio.",
+        ChannelConfig(noise_profile="fm-discriminator"),
+    ),
+    "nfm-voice": Scenario(
+        "The noise of a narrow FM voice channel after de-emphasis: flat in the voice band, with "
+        "the steep edges of a radio's audio filter.",
+        ChannelConfig(noise_profile="nfm-voice"),
+    ),
+    "pink": Scenario(
+        "Noise whose power falls as 1 / f, heavy at low frequencies, within the audio band of a "
+        "radio.",
+        ChannelConfig(noise_profile="pink"),
+    ),
     "hf-fading": Scenario(
         "The SSB passband plus slow flat Rayleigh fading with 1 Hz of Doppler spread, a "
         "typical rate for HF: deep fades lasting a fraction of a second to a few seconds.",

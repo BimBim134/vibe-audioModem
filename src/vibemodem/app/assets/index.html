@@ -41,16 +41,36 @@
     <div id="conversation" role="log" aria-live="polite"></div>
     <form id="composer" autocomplete="off">
       <p id="error" class="problem" role="alert"></p>
-      <label class="send-at">Send at
-        <input id="frequency" class="wide" type="number" step="any" aria-describedby="range">
-        Hz <span id="range"></span>
-      </label>
+      <div class="options">
+        <span class="chip pick" id="preset-pick" title="Preset">
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/></svg>
+          <span class="dots" id="preset-dots" aria-hidden="true"><b></b><b></b><b></b></span>
+          <select id="preset" aria-label="Preset: speed and range of the Signal">
+            <option value="max-range">Slow - Maximum Range (29 Hz)</option>
+            <option value="standard" selected>Standard (107 Hz)</option>
+            <option value="fast">Fast - Good Conditions (212 Hz)</option>
+          </select>
+        </span>
+        <label class="chip" title="Parallel Signals, at most: the Fragments of a long Message go out side by side. 1: one after another.">
+          <span id="parallel-icon" aria-hidden="true"></span>
+          <input id="parallel" class="narrow" type="number" min="1" max="8" value="1" aria-label="Parallel Signals, at most">
+        </label>
+        <label class="chip" id="send-at" title="Send at: the frequency of the lowest tone of the Signal">
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19v-3"/><path d="M10 19v-6"/><path d="M14 19v-9"/><path d="M18 19V7"/></svg>
+          <input id="frequency" class="wide" type="number" step="any" aria-label="Send at, in Hz" aria-describedby="range">
+          <span class="unit" aria-hidden="true">Hz</span><span id="range" class="sr"></span>
+        </label>
+      </div>
       <div class="line">
         <textarea id="text" rows="1" placeholder="Write a message" aria-label="Message"></textarea>
-        <button id="send" class="primary" type="submit">Send</button>
-        <button id="cancel" type="button" hidden>Cancel</button>
+        <button id="send" class="round primary" type="submit" title="Send" aria-label="Send">
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11-11"/><path d="M21 3l-6.5 18a.55.55 0 0 1-1 0l-3.5-7l-7-3.5a.55.55 0 0 1 0-1z"/></svg>
+        </button>
+        <button id="cancel" class="round" type="button" title="Cancel" aria-label="Cancel" hidden>
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        </button>
       </div>
-      <p id="estimate" aria-live="polite"></p>
+      <div id="estimate" class="facts" aria-live="polite"></div>
       <p id="busy" class="busy" role="status" hidden></p>
     </form>
   </section>
@@ -77,13 +97,6 @@
     </div>
     <div class="group">
       <h3>Modulation</h3>
-      <label class="field"><span>Preset</span>
-        <select id="preset">
-          <option value="max-range">Slow - Maximum Range (29 Hz)</option>
-          <option value="standard" selected>Standard (107 Hz)</option>
-          <option value="fast">Fast - Good Conditions (212 Hz)</option>
-        </select>
-      </label>
       <label class="field"><span>Repetitions</span><input id="copies" class="narrow" type="number" min="1" max="8" value="1"></label>
     </div>
     <div class="group">
@@ -96,9 +109,9 @@
   <section id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
     <div class="group">
       <h3>Listening band</h3>
-      <label class="field limit" title="Only Signals entirely inside this band are read."><span>From</span><span class="limit-control"><input id="band-low" type="number" min="300" max="2700" step="10" placeholder="300"><span>Hz</span></span></label>
+      <label class="field limit" title="Only Signals entirely inside this band are read. Leave one empty to go to the edge of the audio (300 and 2700 Hz)."><span>From</span><span class="limit-control"><input id="band-low" type="number" min="300" max="2700" step="10" placeholder="300"><span>Hz</span></span></label>
       <label class="field limit"><span>To</span><span class="limit-control"><input id="band-high" type="number" min="300" max="2700" step="10" placeholder="2700"><span>Hz</span></span></label>
-      <div class="actions"><button id="band-set">Set the band</button></div>
+      <div class="actions"><button id="band-reset" type="button" title="Listen to all of the audio again">Reset</button><button id="band-set">Set the band</button></div>
     </div>
     <div class="group">
       <h3>Lead-in</h3>
@@ -118,6 +131,7 @@
     </div>
     <div class="group">
       <h3>TX blanking</h3>
+      <label class="field limit" title="While you send, the input is ignored so your own Transmission is not shown as received. Turn it off to hear it back, for a test."><span>Blank while sending</span><span class="check-cell"><input id="tx_blanking" type="checkbox" checked></span></label>
       <label class="field limit" title="Silence after your own Transmission, besides the delay of the sound card."><span>Margin</span><span class="limit-control"><input id="tx_margin" type="number" min="0" max="10000" step="50"><span>ms</span></span></label>
     </div>
     <div class="group">
@@ -131,7 +145,7 @@
         <span class="limit-control"><input id="limit" type="number" min="10" max="100000" step="10"><span>MB</span></span>
       </label>
       <p id="usage" aria-live="polite"></p>
-      <div class="actions"><button id="clear">Delete all stored receptions</button></div>
+      <div class="actions"><button id="download-receptions" type="button" title="One zip file with the sound and the figures of every reception kept">Download zip file</button><button id="clear">Delete all stored receptions</button></div>
     </div>
   </section>
 

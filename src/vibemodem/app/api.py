@@ -1,5 +1,6 @@
 """The local HTTP API and its page: a thin layer over `ModemService`."""
 
+import time
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import asdict
@@ -7,7 +8,8 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from starlette.background import BackgroundTask
 
 from vibemodem import version
 from vibemodem.app import logs, manual
@@ -19,8 +21,10 @@ from vibemodem.app.service import (
     Cancelled,
     ModemService,
     SettingsError,
+    SignalArriving,
 )
 from vibemodem.core.message import MAX_MESSAGE_BYTES
+from vibemodem.core.parallel import MAX_SIGNALS
 from vibemodem.core.spectrum import BAND_HZ, BIN_HZ
 from vibemodem.core.transmission import MAX_COPIES, MessageTooLong
 from vibemodem.io.audio import AudioError, AudioLibraryUnavailableError
@@ -65,7 +69,10 @@ class SettingsRequest(BaseModel):
     callsign: str | None = None
     tx_margin_ms: int | None = Field(None, ge=0, le=MAX_TX_MARGIN_MS)
     lead_in_ms: int | None = Field(None, ge=0, le=MAX_LEAD_IN_MS)
-    ptt: bool | None = None
+    tx_blanking: StrictBool | None = None
+    force: StrictBool | None = None  # change the Preset even if a Signal is arriving
+    parallel_signals: int | None = Field(None, ge=1, le=MAX_SIGNALS)
+    ptt: StrictBool | None = None
     ptt_host: str | None = None
     ptt_port: int | None = Field(None, ge=1, le=65_535)
     ptt_before_ms: int | None = Field(None, ge=0, le=MAX_DELAY_MS)
@@ -110,6 +117,10 @@ def create_app(service: ModemService, *, on_quit: Callable[[], None] = lambda: N
     @app.exception_handler(MessageTooLong)
     async def invalid(_request, error):
         return JSONResponse({"detail": str(error)}, status_code=422)
+
+    @app.exception_handler(SignalArriving)
+    async def signal_arriving(_request, error):
+        return JSONResponse({"detail": str(error), "code": "signal_arriving"}, status_code=409)
 
     @app.exception_handler(Cancelled)
     @app.exception_handler(BusyError)
@@ -165,8 +176,10 @@ def create_app(service: ModemService, *, on_quit: Callable[[], None] = lambda: N
 
     @app.post("/api/settings")
     def set_settings(request: SettingsRequest) -> dict:
-        changes = {name: getattr(request, name) for name in request.model_fields_set}
-        service.apply_settings(**changes)
+        changes = {
+            name: getattr(request, name) for name in request.model_fields_set if name != "force"
+        }
+        service.apply_settings(force=bool(request.force), **changes)
         return service.status()["settings"]
 
     @app.post("/api/send")
@@ -200,6 +213,19 @@ def create_app(service: ModemService, *, on_quit: Callable[[], None] = lambda: N
     @app.post("/api/storage")
     def set_storage(request: StorageRequest) -> dict:
         return service.set_storage(request.keep, request.limit_mb)
+
+    @app.get("/api/storage/receptions.zip")
+    def download_receptions() -> FileResponse:
+        path = service.receptions_zip()
+        if path is None:
+            raise HTTPException(status_code=404, detail="no reception is kept")
+        stamp = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+        return FileResponse(
+            path,
+            media_type="application/zip",
+            filename=f"vibemodem-receptions-{stamp}.zip",
+            background=BackgroundTask(path.unlink, missing_ok=True),
+        )
 
     @app.post("/api/storage/clear")
     def clear_storage() -> dict:

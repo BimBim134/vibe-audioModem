@@ -56,7 +56,20 @@ L'application tourne sur votre ordinateur seulement et sert sa page sur `127.0.0
 - **Barre du haut.** L'état de l'écoute, **Listen** / **Stop listening**, **Settings**, **Manual** (aussi F1) et le bouton marche/arrêt, qui quitte l'application.
 - **Spectre et cascade.** Ce qu'entend la carte son, de 300 à 2 700 Hz. La cascade montre la dernière minute, le plus récent en haut. Un Signal apparaît comme une ligne brillante.
 - **Conversation.** Les Messages envoyés (à droite) et reçus (à gauche), dans l'ordre du temps, avec la façon dont chacun a été reçu. Au-dessus : les filtres et le lien **Export CSV**.
-- **Zone d'envoi.** La fréquence d'émission, le texte, **Send** et, pendant l'envoi, **Cancel**.
+- **Zone d'envoi.** Des images, dont les noms sont dans les info-bulles (survolez-les), au-dessus et au-dessous du texte :
+
+| Image | Signification |
+| :-- | :-- |
+| Jauge avec des points | Le **Preset** : un point, la plus longue portée ; trois, le plus rapide. Cliquez pour choisir ; le changer en écoutant redémarre l'écoute |
+| Barres obliques et un nombre | **Parallel Signals**, au plus (voir [Signaux en parallèle](#parallel)) |
+| Barres montantes, un nombre et Hz | **Send at** : la fréquence de la tonalité la plus basse du Signal |
+| Avion en papier | **Send**. Il devient **Send anyway** (contour seul) quand un Signal arrive |
+| Carré | **Cancel**, pendant l'envoi |
+| Pièce de puzzle et un nombre | Le nombre de **Fragments** du texte |
+| Barres obliques et un nombre, sous le texte | Le nombre de **Signaux** qui seront utilisés |
+| Horloge et une durée | Le temps **à l'antenne**. L'info-bulle de la ligne donne le nombre d'octets que le Preset permet |
+
+Un texte qui ne peut pas être envoyé (trop long, fréquence hors plage) est dit en toutes lettres sous la zone de saisie.
 
 ## Brancher une radio { #radio }
 
@@ -81,9 +94,17 @@ Avec **Repetitions** au-dessus de 1, chaque Fragment est envoyé plusieurs fois,
 
 Si un Signal est en train d'arriver, une ligne le dit et **Send** devient **Send anyway**. C'est seulement un avertissement : sur un canal partagé, attendez la fin de l'autre station, mais rien ne vous empêche d'envoyer.
 
+### Signaux en parallèle { #parallel }
+
+Un long Message demande une Trame (de 7 à 54 s, selon le Preset) par Fragment. Avec **Signals** (près de la zone de saisie) au-dessus de 1, les Trames d'une Transmission partent **côte à côte** : plusieurs Signaux du même Preset, espacés d'un espacement de tonalités et demi (19 Hz en `standard`, 38 Hz en `fast`), au milieu de la bande audio, chacun portant une partie des Fragments. Le récepteur les lit tous à la fois et reconstitue le Message.
+
+Le nombre de Signaux est adaptatif : autant que vous en autorisez, mais jamais plus que de Trames à envoyer (un Message court part toujours sur un seul Signal, à pleine sensibilité). La ligne sous le texte indique combien de Signaux seront utilisés et la durée à l'antenne. Si vous réglez **Send at**, le premier Signal commence là et les autres montent à partir de lui.
+
+**Le prix :** l'émetteur a une puissance fixe, partagée entre les Signaux, donc chacun est plus faible. Dans les simulations du banc, deux Signaux coûtent environ 3 dB et quatre environ 6 dB (un peu plus sur `standard`) : c'est le même prix qu'un Preset plus rapide. Augmentez le nombre pour un long Message quand le canal est bon, et gardez 1 quand il est mauvais. Le limiteur de la radio peut coûter un peu plus : cela reste à essayer sur de vraies radios.
+
 ## Recevoir { #receive }
 
-Appuyez sur **Listen**. L'application écoute l'entrée, trouve les Préambules et décode les Trames. Le Preset doit être celui de l'autre station : il se choisit dans les réglages et ne peut pas changer pendant l'écoute.
+Appuyez sur **Listen**. L'application écoute l'entrée, trouve les Préambules et décode les Trames. Le Preset doit être celui de l'autre station : choisissez-le près de la zone de saisie. **Vous pouvez le changer pendant l'écoute** : l'application décode ce qu'elle a entendu, puis réécoute avec le nouveau Preset. Si un Signal est en train d'arriver, elle demande d'abord, car le changement couperait cette réception. Il ne peut pas changer pendant l'envoi d'une Transmission.
 
 - Un Message apparaît quand tous ses Fragments sont lus. Il montre sa fréquence et son SNR.
 - Un Message dont seuls certains Fragments ont été lus s'affiche **incomplete**, avec les parties lues et les Fragments manquants.
@@ -95,7 +116,7 @@ Appuyez sur **Listen**. L'application écoute l'entrée, trouve les Préambules 
 
 ## Réglages { #settings }
 
-Ouvrez **Settings**. **Apply** est nécessaire pour le Preset et les appareils. Les autres réglages agissent dès que vous les changez. Tous sont gardés d'une session à l'autre dans `settings.json`. Le Preset et les appareils ne peuvent pas changer pendant l'envoi ou l'écoute ; les autres le peuvent.
+Ouvrez **Settings**. **Apply** est nécessaire pour les appareils. Les autres réglages agissent dès que vous les changez. Tous sont gardés d'une session à l'autre dans `settings.json`, avec le Preset et le nombre de Signaux en parallèle, qui se choisissent près de la zone de saisie. Les appareils ne peuvent pas changer pendant l'envoi ou l'écoute ; les autres le peuvent (le Preset pas pendant l'envoi).
 
 ### General
 
@@ -103,17 +124,16 @@ Ouvrez **Settings**. **Apply** est nécessaire pour le Preset et les appareils. 
 | :-- | :-- | :-- |
 | **Callsign** | aucun | Votre indicatif, 3 à 12 lettres et chiffres, écrit en majuscules. Il est écrit devant chaque Message envoyé : `F4JBO: hello`. Ajoutez `/P` quand vous opérez en portable (`F4JBO/P`). L'historique le garde. Le préfixe compte dans les 17 octets d'un Fragment. |
 | **Audio device — Input / Output** | par défaut | La carte son utilisée. Un appareil absent au démarrage suivant est ignoré et gardé pour son retour. |
-| **Preset** | Standard | Voir [Fonctionnement](#how-it-works). L'autre station doit utiliser le même. |
 | **Repetitions** | 1 (de 1 à 8) | Combien de fois le Message est envoyé. |
 
 ### Advanced
 
 | Réglage | Défaut | Ce qu'il fait |
 | :-- | :-- | :-- |
-| **Listening band — From / To** | vide | Seuls les Signaux **entièrement dans** cette bande sont lus. Servez-vous-en pour écarter le bruit basse fréquence d'une radio, ou pour choisir la partie de l'audio où se tient la conversation. Elle agit à la passe suivante, même pendant l'écoute. Vide : tout. Elle n'est pas gardée d'une session à l'autre. |
+| **Listening band — From / To** | vide | Seuls les Signaux **entièrement dans** cette bande sont lus. Servez-vous-en pour écarter le bruit basse fréquence d'une radio, ou pour choisir la partie de l'audio où se tient la conversation. Elle agit à la passe suivante, même pendant l'écoute. Vide : tout. **Une seule valeur suffit** : l'autre est le bord de l'audio (300 Hz pour *From*, 2 700 Hz pour *To*). **Reset** retire la bande. Elle n'est pas gardée d'une session à l'autre. |
 | **Lead-in — Length** | 0 ms (0 à 5 000) | Une tonalité avant le Préambule. Voir [Lead-in](#lead-in-blanking). |
 | **Push to talk** | désactivé | Commande la radio par Hamlib. Voir [PTT](#ptt). |
-| **TX blanking — Margin** | 250 ms (0 à 10 000) | Silence après votre propre Transmission. Voir [TX blanking](#lead-in-blanking). |
+| **TX blanking — Blank while sending / Margin** | activé, 250 ms (0 à 10 000) | Ignore l'entrée pendant l'émission et la marge qui suit. Voir [TX blanking](#lead-in-blanking). |
 | **Stored receptions** | désactivé, 200 Mo | Voir [Réceptions gardées](#stored). |
 
 ### History
@@ -148,7 +168,7 @@ La radio est mise en émission **avant** le Lead-in et relâchée après la fin 
 
 **Lead-in.** Une tonalité simple, à la fréquence de la tonalité la plus basse, envoyée avant le Préambule. Elle laisse à un **squelch** qui s'ouvre tard, ou à un **VOX** qui coupe le début du son, le temps de s'ouvrir avant le début du Préambule. Il est désactivé par défaut ; essayez 300 à 500 ms. Sa durée compte dans le temps d'antenne affiché, et le récepteur l'ignore. Au banc d'essai, il n'a modifié ni la réception ni les fausses alarmes.
 
-**TX blanking.** Quand votre station émet, son propre son revient par l'interface audio. Le récepteur l'ignore : votre propre Transmission n'est donc jamais affichée comme reçue. Vos Messages restent dans la conversation comme **envoyés**. L'entrée est sourde du début de l'émission jusqu'à la fin du son, plus le délai de la carte son, plus la **Margin** (250 ms par défaut). Augmentez la Margin si votre radio a une longue queue de squelch. Diminuez-la si une station répond tout de suite et que vous perdez le début de son Préambule. Le TX blanking est toujours actif.
+**TX blanking.** Quand votre station émet, son propre son revient par l'interface audio. Le récepteur l'ignore : votre propre Transmission n'est donc jamais affichée comme reçue. Vos Messages restent dans la conversation comme **envoyés**. L'entrée est sourde du début de l'émission jusqu'à la fin du son, plus le délai de la carte son, plus la **Margin** (250 ms par défaut). Augmentez la Margin si votre radio a une longue queue de squelch. Diminuez-la si une station répond tout de suite et que vous perdez le début de son Préambule. Le TX blanking est activé par défaut. **Settings → Advanced → TX blanking → Blank while sending** le désactive : votre station entend alors sa propre Transmission et l'affiche, ce qui sert à essayer l'application sur un câble bouclé ou à vérifier ce que donne un Preset, mais qui est faux à l'antenne.
 
 ## Historique et export CSV { #history }
 
@@ -162,7 +182,7 @@ Chaque ligne contient l'heure, le sens, l'indicatif de l'émetteur, le texte, la
 
 ## Réceptions gardées (débogage) { #stored }
 
-Pour le débogage, chaque réception peut être gardée sous forme d'un fichier son de 3 secondes autour de chaque Signal, et d'un fichier des valeurs de la réception. C'est désactivé par défaut. Cochez **Keep the audio and the figures of what is received** et fixez une limite en Mo ; les plus anciennes sont supprimées en premier quand la limite est atteinte. **Delete all stored receptions** vide le dossier.
+Pour le débogage, chaque réception peut être gardée sous forme d'un fichier son de 3 secondes autour de chaque Signal, et d'un fichier des valeurs de la réception. C'est désactivé par défaut. Cochez **Keep the audio and the figures of what is received** et fixez une limite en Mo ; les plus anciennes sont supprimées en premier quand la limite est atteinte. **Download zip file** donne toutes les réceptions gardées, le son et les valeurs, dans un seul fichier zip (le bouton est grisé quand rien n'est gardé) : c'est le fichier à joindre à un rapport de bug sur une réception. **Delete all stored receptions** vide le dossier.
 
 Elles sont dans le dossier de données de l'application, à côté de l'historique et des réglages :
 
@@ -192,7 +212,8 @@ Quand l'application est lancée depuis un terminal, `--log-level debug` rend le 
 | :-- | :-- |
 | *the … device cannot be opened at 48000 Hz in mono* | Choisissez un autre appareil, ou réglez la carte son sur 48 000 Hz. |
 | Aucun appareil dans les listes | Branchez l'interface et redémarrez l'application. |
-| *Stop listening and sending to change these* | Le Preset et les appareils ne peuvent pas changer pendant l'écoute ou l'envoi. |
+| *Stop listening and sending to change these* | Les appareils ne peuvent pas changer pendant l'écoute ou l'envoi. |
+| *wait for the Transmission to end before changing the Preset* | Le Preset ne peut pas changer pendant l'envoi d'une Transmission. |
 | Un Message est refusé car trop long | Raccourcissez-le, choisissez un Preset plus rapide ou diminuez les Repetitions. |
 | Rien n'est reçu | Vérifiez que les deux stations ont le même Preset, que le niveau est bon (le spectre bouge), que la **Listening band** est vide ou contient le Signal, et la fréquence de l'autre station. |
 | Un Message est reçu incomplet | Demandez une nouvelle Transmission ; utilisez plus de Repetitions ; allongez les délais de votre PTT. |

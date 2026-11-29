@@ -119,7 +119,7 @@ def test_the_lead_in_is_kept_between_sessions_and_changes_while_listening(servic
     app.start_listening()
     assert app.apply_settings(lead_in_ms=400).lead_in_ms == 400
     with pytest.raises(BusyError):
-        app.apply_settings(preset="fast")
+        app.apply_settings(output_device=0)
     assert service().settings.lead_in_ms == 400
     assert app.status()["settings"]["lead_in_ms"] == 400
 

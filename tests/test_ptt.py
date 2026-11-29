@@ -190,7 +190,7 @@ def test_the_ptt_settings_are_kept_between_sessions_and_change_while_listening(m
     app.start_listening()
     app.apply_settings(ptt=True, ptt_host="shack.local", ptt_port=4540, ptt_after_ms=300)
     with pytest.raises(BusyError):
-        app.apply_settings(preset="standard")
+        app.apply_settings(output_device=0)
     again = make()
     assert again.settings.ptt and again.settings.ptt_host == "shack.local"
     assert again.settings.ptt_port == 4540 and again.settings.ptt_after_ms == 300

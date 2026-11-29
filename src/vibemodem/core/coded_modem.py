@@ -24,6 +24,11 @@ MAX_REPETITIONS = 8
 # A Signal that cannot be read is only reported when its Preamble stands out this much. Noise
 # alone gives matches of 7 to 7.7 (the search keeps those: it costs a failed decode), while a
 # Signal at the Success threshold of any Preset gives 15 or more (docs/measurements/README.md).
+# The Signals found are tried best first. The side peaks of a Preamble also score high, and trying
+# one costs a decode, so the search ends after this many failures in a row, plus one for each
+# Signal already read: the more Signals side by side, the more side peaks may rank above the next
+# real one (up to 3 in a row measured with 6 Signals of standard).
+MAX_FAILED_IN_A_ROW = 3
 UNDECODED_MIN_SCORE = 10.0
 _GOLDEN_RATIO_FRACTION = (math.sqrt(5) - 1) / 2
 
@@ -92,8 +97,13 @@ class CodedModem:
         raise NotImplementedError
 
     def _find(self, samples: np.ndarray) -> list:
-        """Places where a Signal may be, best first, pinned down as finely as the search can."""
+        """Places where a Signal may be, best first."""
         raise NotImplementedError
+
+    def _pin_down(self, samples: np.ndarray, signal):
+        """A Signal found, placed as finely as the search can: done for the one about to be
+        decoded, as there can be many that are only side peaks and never decoded."""
+        return signal
 
     def _listened_to(self, signal) -> bool:
         """Whether a Signal found is inside the band searched (the others only tell side peaks)."""
@@ -143,15 +153,22 @@ class CodedModem:
         received: dict[bytes, Reception] = {}
         lost, read_at, arriving = [], [], []
         signals = self._find(samples)
+        failed_in_a_row = 0
         for signal in signals:
             if not self._listened_to(signal):
                 continue
+            if failed_in_a_row >= MAX_FAILED_IN_A_ROW + len(read_at):
+                break  # what is left is weaker: the side peaks of the Signals already tried
+            signal = self._pin_down(samples, signal)
             reception = self._decode(samples, signal)
             if reception is None:
+                if self._fits(samples, signal):  # a Frame still arriving costs no decode: not a try
+                    failed_in_a_row += 1
                 if signal.score >= UNDECODED_MIN_SCORE:
                     seen = Detection(signal.start_sample, signal.first_tone_hz, signal.score)
                     (lost if self._fits(samples, signal) else arriving).append(seen)
                 continue
+            failed_in_a_row = 0
             read_at.append(signal.start_sample)
             if (
                 reception.message not in received

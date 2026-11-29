@@ -7,11 +7,13 @@ memory only (the last `max_received` Messages).
 
 import logging
 import sqlite3
+import tempfile
 import threading
 import time
 from collections import OrderedDict, deque
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, replace
+from pathlib import Path
 
 import numpy as np
 
@@ -25,7 +27,7 @@ from vibemodem.app.history import LOADED, History, as_conversation_item, csv_of
 from vibemodem.app.receiver import Receiver
 from vibemodem.app.settings_file import SettingsFile
 from vibemodem.app.store import ReceptionStore
-from vibemodem.core import mfsk, presets
+from vibemodem.core import mfsk, parallel, presets
 from vibemodem.core.coded_modem import SAMPLE_RATE
 from vibemodem.core.message import Fragment, fragment_count, random_message_id
 from vibemodem.core.transmission import (
@@ -34,6 +36,7 @@ from vibemodem.core.transmission import (
     lead_in,
     max_message_bytes,
     transmit,
+    transmit_parallel,
 )
 from vibemodem.core.turbo_modem import TurboModem
 from vibemodem.io.audio import Audio, AudioError, DeviceInfo, find_device
@@ -46,7 +49,7 @@ DEFAULT_LIMIT_MB = 200
 DEFAULT_TX_MARGIN_MS = 250  # of silence after the end of playback, besides the output latency
 MAX_TX_MARGIN_MS = 10_000
 MAX_LEAD_IN_MS = 5_000
-MAX_SENDING_MODEMS = 8  # one per Preset and frequency recently sent at
+MAX_SENDING_MODEMS = 16  # one per Preset and frequency recently sent at: a lane each
 JOIN_SECONDS = 10.0  # for the thread that plays a Transmission, once it has been told to stop
 
 
@@ -56,6 +59,10 @@ class SettingsError(ValueError):
 
 class BusyError(RuntimeError):
     """The service is doing something that excludes this, or is closed."""
+
+
+class SignalArriving(BusyError):
+    """A Signal is being received: what was asked would cut its reception (unless forced)."""
 
 
 class Cancelled(BusyError):
@@ -82,10 +89,24 @@ def check_lead_in(lead_in_ms: int) -> None:
         raise ValueError(f"the Lead-in must be a whole number of ms, 0 to {MAX_LEAD_IN_MS}")
 
 
+def check_parallel(count: int) -> None:
+    if (
+        not isinstance(count, int)
+        or isinstance(count, bool)
+        or not 1 <= count <= parallel.MAX_SIGNALS
+    ):
+        raise ValueError(
+            "the number of parallel Signals must be a whole number from 1 to "
+            f"{parallel.MAX_SIGNALS}"
+        )
+
+
 # Settings with one value to check, and that can change at any time, even while listening.
 CHECKED = {
     "tx_margin_ms": check_margin,
+    "tx_blanking": ptt_module.check_flag,
     "lead_in_ms": check_lead_in,
+    "parallel_signals": check_parallel,
     "ptt": ptt_module.check_flag,
     "ptt_host": ptt_module.check_host,
     "ptt_port": ptt_module.check_port,
@@ -102,7 +123,9 @@ class Settings:
     copies: int = 1
     callsign: str | None = None
     tx_margin_ms: int = DEFAULT_TX_MARGIN_MS
+    tx_blanking: bool = True  # False: the station hears its own Transmission (tests, loopback)
     lead_in_ms: int = 0
+    parallel_signals: int = 1  # the most Signals side by side; 1: one after another
     ptt: bool = False
     ptt_host: str = ptt_module.DEFAULT_HOST
     ptt_port: int = ptt_module.DEFAULT_PORT
@@ -116,6 +139,7 @@ class Sent:
     fragments: int
     copies: int
     airtime_seconds: float
+    signals: int = 1
 
 
 @dataclass(frozen=True)
@@ -131,6 +155,7 @@ class Estimate:
     default_frequency_hz: float
     frequency_problem: str | None
     signal_width_hz: float  # from the lowest tone to the highest
+    signals: int = 1  # side by side: Frames are dealt to as many Signals as the setting allows
 
 
 class ModemService:
@@ -244,15 +269,22 @@ class ModemService:
             raise BusyError("stop sending and listening before changing the settings")
 
     def _check_can_change(self, changes: dict) -> None:
-        """The number of copies, the Callsign and the settings of CHECKED can change at any time;
-        the rest only while nothing is going on."""
-        if set(changes) <= {"copies", "callsign", *CHECKED}:
-            self._not_closed()
-        else:
+        """The number of copies, the Callsign and the settings of CHECKED can change at any time,
+        and the Preset while listening (the listening restarts, see `apply_settings`), but not
+        while sending; the devices only while nothing is going on."""
+        self._not_closed()
+        if set(changes) - {"preset", "copies", "callsign", *CHECKED}:
             self._check_idle()
+        elif "preset" in changes and self._sending:
+            raise BusyError("wait for the Transmission to end before changing the Preset")
 
-    def apply_settings(self, **changes) -> Settings:
-        """Change settings all together or not at all."""
+    def apply_settings(self, *, force: bool = False, **changes) -> Settings:
+        """Change settings all together or not at all.
+
+        A new Preset while listening restarts the listening on it (what was heard is decoded
+        first). If a Signal is arriving that would cut its reception: `SignalArriving`, unless
+        `force`.
+        """
         with self._lock:
             self._check_can_change(changes)
         problems = []
@@ -296,12 +328,28 @@ class ModemService:
             raise SettingsError("; ".join(problems))
         with self._lock:
             self._check_can_change(changes)  # it may have changed while the devices were looked at
+            restart = False
             if "preset" in changes:
                 self._check_band_fits(changes["preset"], self._search_band)
+                restart = changes["preset"] != self._settings.preset and self._receiver.listening
+                if restart and not force and self._receiver.arriving():
+                    raise SignalArriving("a Signal is arriving: changing the Preset would cut it")
             self._settings = replace(self._settings, **changes)
             self._remember(**changes)
             log.info("settings changed: %s", changes)
-            return self._settings
+            settings = self._settings
+        if restart:
+            self._restart_listening()
+        return settings
+
+    def _restart_listening(self) -> None:
+        """The Preset changed while listening: decode what was heard, listen on the new Preset."""
+        log.info("the Preset changed while listening: the listening restarts")
+        self.stop_listening()
+        try:
+            self.start_listening()
+        except (BusyError, AudioError) as error:  # the page shows it; nothing else is lost
+            self._fail(f"the listening could not restart: {error}")
 
     # The audio band listened in -------------------------------------------------------------
 
@@ -323,19 +371,20 @@ class ModemService:
     def set_search_band(
         self, low_hz: float | None, high_hz: float | None
     ) -> tuple[float, float] | None:
-        """Hear only the Signals entirely inside a band of audio; (None, None): all of it.
-        It applies at the next decoding pass, also while listening."""
+        """Hear only the Signals entirely inside a band of audio; (None, None): all of it. With
+        one frequency, the band goes from it (or up to it) to the edge of the audio. It applies at
+        the next decoding pass, also while listening."""
         if low_hz is None and high_hz is None:
             band = None
         else:
-            if low_hz is None or high_hz is None:
-                raise SettingsError("give both frequencies of the band, or neither")
+            low, high = mfsk.SEARCH_BAND_HZ
+            low_hz = low if low_hz is None else low_hz
+            high_hz = high if high_hz is None else high_hz
             for value in (low_hz, high_hz):
                 if isinstance(value, bool) or not isinstance(value, int | float):
                     raise SettingsError(
                         f"the frequencies of the band are numbers of Hz, got {value!r}"
                     )
-            low, high = mfsk.SEARCH_BAND_HZ
             if not low <= low_hz <= high or not low <= high_hz <= high:
                 raise SettingsError(f"the band must lie in {low:g} to {high:g} Hz")
             if low_hz >= high_hz:
@@ -375,6 +424,7 @@ class ModemService:
         with self._lock:
             preset = self._settings.preset
             lead_in_seconds = self._settings.lead_in_ms / 1000
+            wanted_signals = self._settings.parallel_signals
             length += len(callsign_module.prefix(self._settings.callsign))
             if preset not in self._frame_samples:  # a modem of its own: nobody else uses it
                 probe = self._make_modem(preset=preset)
@@ -384,9 +434,12 @@ class ModemService:
         reason = explain_refusal(length, preset, copies, samples)
         profile = presets.profile(preset)
         fragments = fragment_count(length)
+        usable = frequency_hz if self._frequency_problem(preset, frequency_hz) is None else None
+        signals = parallel.signals_for(preset, fragments * copies, wanted_signals, usable)
+        frames_in_a_lane = -(-fragments * copies // signals)
         return Estimate(
             fragments=fragments,
-            airtime_seconds=fragments * copies * samples / SAMPLE_RATE + lead_in_seconds,
+            airtime_seconds=frames_in_a_lane * samples / SAMPLE_RATE + lead_in_seconds,
             max_bytes=max_message_bytes(samples / SAMPLE_RATE, copies),
             fits=reason is None,
             reason=reason,
@@ -394,6 +447,7 @@ class ModemService:
             default_frequency_hz=mfsk.FIRST_TONE_HZ,
             frequency_problem=self._frequency_problem(preset, frequency_hz),
             signal_width_hz=(profile.tones - 1) * 1000 / profile.symbol_ms,
+            signals=signals,
         )
 
     def selftest(self) -> bool:
@@ -452,19 +506,30 @@ class ModemService:
                 self._settings.ptt_before_ms / 1000,
                 self._settings.ptt_after_ms / 1000,
             )
-            preset, device, last_id, lead_in_ms = (
+            preset, device, last_id, lead_in_ms, wanted_signals, blank = (
                 self._settings.preset,
                 self._settings.output_device,
                 self._last_id,
                 self._settings.lead_in_ms,
+                self._settings.parallel_signals,
+                self._settings.tx_blanking,  # as at the start: the start and the end go together
             )
         try:
-            modem = self._sending_modem(preset, frequency_hz)
+            check_copies(copies)
+            frames = fragment_count(len(data)) * copies
+            signals = parallel.signals_for(preset, frames, wanted_signals, frequency_hz)
+            firsts = parallel.slot_first_tones(preset, signals, frequency_hz)
             msg_id = random_message_id(last_id)
-            sound = transmit(modem, data, preset, msg_id=msg_id, copies=copies)
+            if signals == 1:
+                modem = self._sending_modem(preset, frequency_hz)
+                sound = transmit(modem, data, preset, msg_id=msg_id, copies=copies)
+            else:  # the Frames go out side by side, a Signal each, from the same start
+                modems = [self._sending_modem(preset, first) for first in firsts]
+                sound = transmit_parallel(modems, data, preset, msg_id=msg_id, copies=copies)
+            lowest_hz = float(frequency_hz or firsts[0])
             if lead_in_ms:  # before the first Preamble, as loud as the Signal
                 tone = lead_in(
-                    float(frequency_hz or mfsk.FIRST_TONE_HZ),
+                    lowest_hz,
                     lead_in_ms,
                     level=float(np.abs(sound).max()),
                 )
@@ -482,22 +547,26 @@ class ModemService:
                     status="sending",
                     fragments=fragment_count(len(data)),
                     copies=copies,
-                    frequency_hz=float(frequency_hz or mfsk.FIRST_TONE_HZ),
+                    frequency_hz=lowest_hz,
                     airtime_seconds=sound.size / SAMPLE_RATE,
+                    signals=signals,
                 )
                 self._sent_log.append(entry)
                 log.info(
-                    "sending Message %d: preset %s, %d Fragments, %d copies, %.0f Hz, %.1f s",
+                    "sending Message %d: preset %s, %d Fragments, %d copies, %d Signal%s, "
+                    "%.0f Hz, %.1f s",
                     entry.id,
                     preset,
                     entry.fragments,
                     copies,
+                    signals,
+                    "" if signals == 1 else "s",
                     entry.frequency_hz,
                     entry.airtime_seconds,
                 )
                 self._send_thread = threading.Thread(
                     target=self._play,
-                    args=(sound, device, entry, radio),
+                    args=(sound, device, entry, radio, blank),
                     name="vibemodem-send",
                     daemon=True,
                 )
@@ -511,6 +580,7 @@ class ModemService:
             fragments=fragment_count(len(data)),
             copies=copies,
             airtime_seconds=sound.size / SAMPLE_RATE,
+            signals=signals,
         )
 
     def _sending_modem(self, preset: str, frequency_hz: float | None):
@@ -524,13 +594,14 @@ class ModemService:
             self._sending_modems.move_to_end(key)
             return self._sending_modems[key]
 
-    def _play(self, sound: np.ndarray, device, entry: SentEntry, radio) -> None:
+    def _play(self, sound: np.ndarray, device, entry: SentEntry, radio, blank: bool = True) -> None:
         """Key the radio if asked to, play, and release it whatever happened."""
         ptt, before, after = radio
         outcome, error_text = "sent", None
         keyed = False
         began = time.monotonic()
-        self._blanking.start(time.time())  # the station is transmitting from the PTT on
+        if blank:
+            self._blanking.start(time.time())  # the station is transmitting from the PTT on
         try:
             if ptt is not None:
                 keyed = True  # even if the answer is lost, the radio may be keyed: release it
@@ -554,11 +625,12 @@ class ModemService:
                         outcome, error_text = "failed", str(error)
                     self._fail(str(error))
             with self._lock:
-                self._blanking.end(
-                    time.time()
-                    + self._audio.output_latency_seconds
-                    + self._settings.tx_margin_ms / 1000
-                )
+                if blank:
+                    self._blanking.end(
+                        time.time()
+                        + self._audio.output_latency_seconds
+                        + self._settings.tx_margin_ms / 1000
+                    )
                 played = time.monotonic() - began
                 if (
                     outcome == "sent"
@@ -649,6 +721,27 @@ class ModemService:
         """Delete every reception that was kept; returns how many."""
         store = self._receiver.store
         return 0 if store is None else store.clear()
+
+    def receptions_zip(self) -> Path | None:
+        """Every reception kept, in a zip file made for the download (the caller deletes it); None
+        when nothing is kept."""
+        store = self._receiver.store
+        if store is None:
+            return None
+        handle = tempfile.NamedTemporaryFile(  # noqa: SIM115 (it stays for the download)
+            prefix="vibemodem-receptions-", suffix=".zip", delete=False
+        )
+        path = Path(handle.name)
+        try:
+            with handle:
+                count = store.write_zip(handle)
+        except BaseException:
+            path.unlink(missing_ok=True)
+            raise
+        if count == 0:
+            path.unlink(missing_ok=True)
+            return None
+        return path
 
     # Listening ------------------------------------------------------------------------------
 
@@ -746,6 +839,7 @@ class ModemService:
                 "fragments": entry.fragments,
                 "copies": entry.copies,
                 "airtime_seconds": entry.airtime_seconds,
+                "signals": entry.signals,
                 "error": entry.error,
             },
         )

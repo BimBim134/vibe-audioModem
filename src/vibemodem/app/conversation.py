@@ -18,6 +18,7 @@ class SentEntry:
     frequency_hz: float  # of its lowest tone
     airtime_seconds: float
     error: str | None = None
+    signals: int = 1  # sent side by side
 
 
 def _sent(entry: SentEntry) -> dict:
@@ -31,6 +32,7 @@ def _sent(entry: SentEntry) -> dict:
         "copies": entry.copies,
         "frequency_hz": entry.frequency_hz,
         "airtime_seconds": entry.airtime_seconds,
+        "signals": entry.signals,
         "error": entry.error,
     }
 

@@ -50,7 +50,7 @@ def test_a_sent_message_carries_what_the_page_shows_of_it():
     assert item == {
         "kind": "sent", "id": "s4", "at": 1.0, "text": "out", "status": "sending",
         "fragments": 3, "copies": 2, "frequency_hz": 900.0, "airtime_seconds": 40.0,
-        "error": None,
+        "signals": 1, "error": None,
     }  # fmt: skip
 
 

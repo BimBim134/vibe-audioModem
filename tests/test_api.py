@@ -90,7 +90,8 @@ def test_the_settings_are_read_and_changed_as_a_whole(client):
     changed = client.post("/api/settings", json={"preset": "fast", "output_device": "radio"})
     assert changed.json() == {
         "preset": "fast", "input_device": None, "output_device": "radio", "copies": 1,
-        "callsign": None, "tx_margin_ms": 250, "lead_in_ms": 0, 
+        "callsign": None, "tx_margin_ms": 250, "tx_blanking": True, "lead_in_ms": 0,
+        "parallel_signals": 1,
         "ptt": False, "ptt_host": "127.0.0.1", "ptt_port": 4532, "ptt_before_ms": 100,
         "ptt_after_ms": 100
     }  # fmt: skip
@@ -531,6 +532,18 @@ def test_the_band_listened_in_is_set_read_and_reset_through_the_api(made):
     }
 
 
+def test_a_band_with_one_frequency_is_from_it_to_the_edge_of_the_audio(made):
+    _, client = made()
+    assert client.post("/api/band", json={"low_hz": 1000}).json() == {
+        "low_hz": 1000.0,
+        "high_hz": 2700.0,
+    }
+    assert client.post("/api/band", json={"high_hz": 1800}).json() == {
+        "low_hz": 300.0,
+        "high_hz": 1800.0,
+    }
+
+
 def test_a_band_too_narrow_for_the_preset_is_refused_with_the_width_it_needs(made):
     _, client = made()
     client.post("/api/settings", json={"preset": "fast"})
@@ -586,3 +599,90 @@ def test_the_history_is_exported_as_a_csv_file_and_can_be_cleared(tmp_path):
 
 def test_without_a_history_the_export_is_the_header_only(client):
     assert client.get("/api/history.csv").content.count(b"\n") == 1
+
+
+def test_the_number_of_parallel_signals_is_a_setting_and_the_estimate_tells_how_many_are_used(
+    client,
+):
+    assert (
+        client.post("/api/settings", json={"parallel_signals": 3}).json()["parallel_signals"] == 3
+    )
+    assert client.post("/api/settings", json={"parallel_signals": 9}).status_code == 422
+    assert client.post("/api/settings", json={"preset": "fast"}).status_code == 200
+    estimate = client.post("/api/estimate", json={"text": "x" * 85}).json()
+    assert estimate["signals"] == 3
+
+
+def test_the_tx_blanking_can_be_turned_off_through_the_settings(client):
+    assert client.get("/api/settings").json()["tx_blanking"] is True
+    assert client.post("/api/settings", json={"tx_blanking": False}).json()["tx_blanking"] is False
+    assert client.post("/api/settings", json={"tx_blanking": "no"}).status_code == 422
+
+
+def test_the_page_keeps_a_band_that_is_being_typed_until_it_is_applied():
+    # The two fields are applied together; the periodic refresh must not empty the first one
+    # while the second is typed (it did, and "Set the band" then said it needed both).
+    from vibemodem.app.api import ASSETS_DIR
+
+    script = (ASSETS_DIR / "script.js").read_text(encoding="utf-8")
+    assert "bandEdited" in script and "!bandEdited && document.activeElement" in script
+
+
+def test_the_receptions_kept_are_downloaded_as_one_zip_file(tmp_path, monkeypatch):
+    import io
+    import zipfile
+
+    import numpy as np
+
+    from vibemodem.app.store import ReceptionStore
+
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    monkeypatch.setattr("tempfile.tempdir", str(scratch))
+    store = ReceptionStore(tmp_path / "kept", max_bytes=200_000_000)
+    store.save(np.zeros(4800), {"decoded": False})
+    store.save(np.zeros(9600), {"decoded": True})
+    service = ModemService(FakeAudio(devices=DEVICES), store=store)
+    client = TestClient(create_app(service), base_url="http://127.0.0.1")
+    try:
+        answer = client.get("/api/storage/receptions.zip")
+        assert answer.status_code == 200
+        assert answer.headers["content-type"] == "application/zip"
+        disposition = answer.headers["content-disposition"]
+        assert "attachment" in disposition and "vibemodem-receptions-" in disposition
+        archive = zipfile.ZipFile(io.BytesIO(answer.content))
+        assert len(archive.namelist()) == 4 and archive.testzip() is None
+        assert list(scratch.iterdir()) == []  # the file made for the download is gone
+    finally:
+        service.close()
+
+
+def test_there_is_no_zip_when_nothing_is_kept(tmp_path):
+    from vibemodem.app.store import ReceptionStore
+
+    store = ReceptionStore(tmp_path / "kept", max_bytes=200_000_000)
+    service = ModemService(FakeAudio(devices=DEVICES), store=store)
+    client = TestClient(create_app(service), base_url="http://127.0.0.1")
+    try:
+        answer = client.get("/api/storage/receptions.zip")
+        assert answer.status_code == 404 and "no reception" in answer.json()["detail"]
+    finally:
+        service.close()
+    bare = ModemService(FakeAudio(devices=DEVICES))  # no place to keep them at all
+    try:
+        client = TestClient(create_app(bare), base_url="http://127.0.0.1")
+        assert client.get("/api/storage/receptions.zip").status_code == 404
+    finally:
+        bare.close()
+
+
+def test_the_composer_is_made_of_pictures_with_their_words_in_tooltips(client):
+    page = client.get("/").text
+    composer = page[page.index('<form id="composer"') : page.index("</form>")]
+    for name in ("preset-pick", "preset-dots", "parallel-icon", "send-at", "estimate"):
+        assert f'id="{name}"' in composer
+    assert 'aria-label="Send"' in composer and 'aria-label="Cancel"' in composer
+    # no label in words next to the controls: the words are in the titles
+    assert (
+        ">Preset<" not in composer and ">Signals<" not in composer and ">Send at<" not in composer
+    )

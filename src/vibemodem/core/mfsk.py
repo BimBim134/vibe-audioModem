@@ -29,11 +29,11 @@ PREAMBLE_SYMBOLS = 32
 NOISE_FLOOR_RATIO = 1e-3
 SYMBOL_MATCH_CAP = 16.0  # most one symbol adds to a match: a click is one loud symbol, not 32
 
-SUPPORTED_TONES = (2, 4, 8, 16)
+SUPPORTED_TONES = (2, 4, 8, 16, 32, 64)
 # The noise level of a frequency is read from a low share of the recording's windows, below the
 # ones where a tone of the Signal sits. A given frequency carries a tone for about 1 / tones of
 # the time, so with few tones the median would be read inside the Signal itself.
-_NOISE_QUANTILE = {2: 0.25, 4: 0.375, 8: 0.5, 16: 0.5}
+_NOISE_QUANTILE = {2: 0.25, 4: 0.375, 8: 0.5, 16: 0.5, 32: 0.5, 64: 0.5}
 # The search looks at a window every quarter symbol, and the refinement tries starts an eighth
 # of that apart, so a symbol must hold a multiple of 32 samples.
 _SAMPLES_PER_SEARCH_STEP = 32

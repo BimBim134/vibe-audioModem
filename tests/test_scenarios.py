@@ -10,7 +10,9 @@ FS = 48_000
 
 
 def test_the_scenarios_go_from_white_noise_to_a_dirty_hf_channel():
-    assert set(SCENARIOS) == {"white", "ssb", "hf-fading", "dirty"}
+    assert set(SCENARIOS) == {
+        "white", "ssb", "hf-fading", "dirty", "fm-discriminator", "nfm-voice", "pink"
+    }  # fmt: skip
     assert SCENARIOS["white"].config == ChannelConfig()
     ssb, fading, dirty = (SCENARIOS[n].config for n in ("ssb", "hf-fading", "dirty"))
     assert ssb.band_filter and ssb.fading_doppler_hz is None
@@ -39,3 +41,10 @@ def test_the_harsher_scenarios_really_change_the_audio():
         heard[name] = apply_channel(audio, config, seed=1)
     assert not np.allclose(heard["white"], heard["hf-fading"])
     assert not np.allclose(heard["hf-fading"], heard["dirty"])
+
+
+def test_the_noise_profile_scenarios_change_only_the_shape_of_the_noise():
+    for name in ("fm-discriminator", "nfm-voice", "pink"):
+        config = SCENARIOS[name].config
+        assert config.noise_profile == name
+        assert not config.band_filter and config.fading_doppler_hz is None

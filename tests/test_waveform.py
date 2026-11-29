@@ -57,8 +57,8 @@ def test_the_tone_spacing_follows_the_symbol_duration(
     assert waveform.samples_per_symbol == samples
 
 
-@pytest.mark.parametrize("tones", [0, 1, 3, 6, 32, 64])
-def test_a_number_of_tones_other_than_2_4_8_or_16_is_refused(tones):
+@pytest.mark.parametrize("tones", [0, 1, 3, 6, 12, 128])
+def test_a_number_of_tones_that_is_not_a_power_of_two_up_to_64_is_refused(tones):
     with pytest.raises(ValueError, match="tones"):
         mfsk.Waveform(tones=tones)
 
@@ -69,29 +69,41 @@ def test_a_symbol_duration_the_receiver_cannot_search_is_refused(symbol_seconds)
         mfsk.Waveform(symbol_seconds=symbol_seconds)
 
 
-@pytest.mark.parametrize("tones, symbol_seconds", [(2, 0.16), (4, 0.08), (16, 0.08), (8, 0.04)])
+def first_tone_inside(tones, symbol_seconds):
+    """The default first tone, or the middle of the room there is when the Signal is too wide."""
+    low, high = 300 + 2 / symbol_seconds, 2700 - (tones + 1) / symbol_seconds
+    return mfsk.FIRST_TONE_HZ if low <= mfsk.FIRST_TONE_HZ <= high else (low + high) / 2
+
+
+WAVEFORMS = [(2, 0.16), (4, 0.08), (16, 0.08), (8, 0.04), (32, 0.04), (64, 0.04), (64, 0.08)]
+
+
+@pytest.mark.parametrize("tones, symbol_seconds", WAVEFORMS)
 def test_every_tone_is_measured_where_it_was_sent(tones, symbol_seconds):
-    waveform = mfsk.Waveform(tones=tones, symbol_seconds=symbol_seconds)
+    first = first_tone_inside(tones, symbol_seconds)
+    waveform = mfsk.Waveform(tones=tones, symbol_seconds=symbol_seconds, first_tone_hz=first)
     sent = np.arange(tones)
     audio = waveform.synthesize(sent)
-    energy = waveform.tone_energies(audio, 0, mfsk.FIRST_TONE_HZ, tones)
+    energy = waveform.tone_energies(audio, 0, first, tones)
     assert (energy.argmax(axis=1) == sent).all()
     assert (energy.max(axis=1) > 100 * np.sort(energy, axis=1)[:, -2]).all()
 
 
-@pytest.mark.parametrize("tones, symbol_seconds", [(2, 0.16), (4, 0.08), (16, 0.08), (8, 0.04)])
+@pytest.mark.parametrize("tones, symbol_seconds", WAVEFORMS)
 def test_the_preamble_is_found_at_any_start_and_frequency(tones, symbol_seconds):
-    waveform = mfsk.Waveform(tones=tones, symbol_seconds=symbol_seconds)
+    first = first_tone_inside(tones, symbol_seconds)
+    shift = -700 if first == mfsk.FIRST_TONE_HZ else -150  # a wide Signal has little room
+    waveform = mfsk.Waveform(tones=tones, symbol_seconds=symbol_seconds, first_tone_hz=first)
     transmission = waveform.synthesize(waveform.preamble_tones)
     lead_in = round(1.234 * FS)
     recording = np.concatenate([np.zeros(lead_in), transmission, np.zeros(FS)])
     shifted = apply_channel(
         recording,
-        ChannelConfig(snr_db=0, freq_offset_hz=-700),
+        ChannelConfig(snr_db=0, freq_offset_hz=shift),
         1,
         signal_power=float(np.mean(transmission**2)),
     )
     (found, *_) = waveform.find_signals(shifted)
     found = waveform.refine(shifted, found)
-    assert found.first_tone_hz == pytest.approx(mfsk.FIRST_TONE_HZ - 700, abs=2.0)
+    assert found.first_tone_hz == pytest.approx(first + shift, abs=2.0)
     assert abs(found.start_sample - lead_in) < waveform.samples_per_symbol // 8

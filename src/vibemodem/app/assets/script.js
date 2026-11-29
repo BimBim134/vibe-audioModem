@@ -25,7 +25,9 @@ async function call(path, method, body) {
   if (!response.ok) {
     const d = data.detail;
     const text = Array.isArray(d) ? d.map((e) => (e.loc ? e.loc.slice(1).join(".") + ": " : "") + e.msg).join("; ") : d;
-    throw new Error(text || ("error " + response.status));
+    const failure = new Error(text || ("error " + response.status));
+    failure.code = data.code;  // for the failures the page can answer, like a Signal arriving
+    throw failure;
   }
   return data;
 }
@@ -57,6 +59,33 @@ function confirmed(button, label, action, warn) {
   };
 }
 
+// The small pictures of the composer: a gauge for the Preset, slanted bars for the Signals side by
+// side, a puzzle piece for the Fragments, a clock for the time on the air. Words go in the tooltips.
+const PICTURES = {
+  puzzle: '<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8H9a2 2 0 1 1 4 0H17V12a2 2 0 1 1 0 4V20H5Z"/></svg>',
+  clock: '<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
+};
+function barsIcon(count) {  // as many slanted bars as Signals, 1 to 8
+  const n = Math.max(1, Math.min(8, Math.round(count) || 1));
+  const width = 4 * n + 6;
+  let bars = "";
+  for (let i = 0; i < n; i++) bars += `<path d="M${4 + 4 * i} 19l4-14"/>`;
+  return `<svg class="pic" viewBox="0 0 ${width} 24" width="${Math.round(width * 0.9)}" height="22" aria-hidden="true">${bars}</svg>`;
+}
+const PRESET_LEVELS = { "max-range": 1, standard: 2, fast: 3 };
+function drawPreset() {  // the dots say how fast: one is the longest range, three the fastest
+  const level = PRESET_LEVELS[$("preset").value] || 2;
+  [...$("preset-dots").children].forEach((dot, i) => dot.classList.toggle("on", i < level));
+  $("preset-pick").title = "Preset: " + $("preset").selectedOptions[0].textContent;
+}
+function drawParallel() { $("parallel-icon").innerHTML = barsIcon(Number($("parallel").value)); }
+function chip(picture, text, title) {
+  const node = element("span", "chip");
+  node.innerHTML = picture;
+  node.appendChild(document.createTextNode(text));
+  node.title = title;
+  return node;
+}
 // The estimate, before sending ------------------------------------------------------------------
 function sendBody() {  // what is estimated is what is sent
   const frequency = $("frequency").value;
@@ -91,11 +120,17 @@ function askEstimate() {
     $("frequency").min = low; $("frequency").max = high;
     if ($("frequency").value === "") $("frequency").placeholder = estimate.default_frequency_hz;
     say("range", low + " to " + high + " Hz");
+    $("send-at").title = "Send at: the frequency of the lowest tone, " + low + " to " + high + " Hz";
     const line = $("estimate");
     const problem = !estimate.fits ? estimate.reason : estimate.frequency_problem;
-    line.className = problem ? "refused" : "";
-    line.textContent = problem || (estimate.fragments + (estimate.fragments > 1 ? " Fragments" : " Fragment") +
-      " · about " + duration(estimate.airtime_seconds) + " on the air · up to " + estimate.max_bytes + " bytes here");
+    if (problem) { line.className = "refused"; line.textContent = problem; line.title = ""; }
+    else {  // pictures, not a sentence: the details are in the tooltips
+      line.className = "facts";
+      line.title = "Up to " + estimate.max_bytes + " bytes here";
+      line.replaceChildren(chip(PICTURES.puzzle, String(estimate.fragments), estimate.fragments + (estimate.fragments > 1 ? " Fragments" : " Fragment")));
+      if (estimate.signals > 1) line.appendChild(chip(barsIcon(estimate.signals), String(estimate.signals), estimate.signals + " Signals side by side"));
+      line.appendChild(chip(PICTURES.clock, duration(estimate.airtime_seconds), "About " + duration(estimate.airtime_seconds) + " on the air"));
+    }
     $("send").disabled = !canSend();
     drawScope();
   }, 250);
@@ -354,6 +389,7 @@ async function refreshStorage() {
   try {
     const info = await call("/api/storage");
     for (const id of ["keep", "limit", "clear"]) $(id).disabled = !info.available;
+    $("download-receptions").disabled = !info.available || !info.count;  // nothing kept: nothing to take
     if (!info.available) { say("usage", "Receptions cannot be kept: there is nowhere to keep them."); return; }
     if (document.activeElement !== $("limit")) $("limit").value = Math.round(info.limit_mb);
     $("keep").checked = info.keep;
@@ -392,10 +428,18 @@ function showApplied() {
   appliedTimer = setTimeout(() => { button.textContent = "Apply"; }, 2000);
 }
 $("apply").onclick = () => act(call("/api/settings", "POST", {
-  preset: $("preset").value, input_device: deviceValue("input_device"), output_device: deviceValue("output_device"),
+  input_device: deviceValue("input_device"), output_device: deviceValue("output_device"),
 }), showApplied, "settings-error");
 const bandHz = (id) => ($(id).value === "" ? null : Number($(id).value));
-$("band-set").onclick = () => act(call("/api/band", "POST", { low_hz: bandHz("band-low"), high_hz: bandHz("band-high") }), null, "settings-error");
+// The two fields are typed one after the other and applied together: the refresh must not put the
+// application's band back in the first one while the second is being typed.
+let bandEdited = false;
+for (const id of ["band-low", "band-high"]) $(id).addEventListener("input", () => { bandEdited = true; });
+$("band-reset").onclick = () => {
+  for (const id of ["band-low", "band-high"]) $(id).value = "";
+  act(call("/api/band", "POST", { low_hz: null, high_hz: null }), () => { bandEdited = false; }, "settings-error");
+};
+$("band-set").onclick = () => act(call("/api/band", "POST", { low_hz: bandHz("band-low"), high_hz: bandHz("band-high") }), () => { bandEdited = false; }, "settings-error");
 $("keep").onchange = () => act(call("/api/storage", "POST", { keep: $("keep").checked }), refreshStorage, "settings-error");
 $("limit").onchange = () => act(call("/api/storage", "POST", { limit_mb: Number($("limit").value) }), refreshStorage, "settings-error");
 confirmed($("clear"), "Delete all stored receptions", () =>
@@ -415,8 +459,11 @@ document.addEventListener("keydown", (event) => {
 call("/api/about").then((about) => {
   $("about").textContent = "Vibe AudioModem " + about.version + (about.git ? " (" + about.git + ")" : "");
 }).catch(() => {});
+// A link, not a fetch: the browser saves the file itself, whatever its size.
+$("download-receptions").onclick = () => { window.location.href = "/api/storage/receptions.zip"; };
 $("open-settings").onclick = () => $("settings").showModal();
 $("close-settings").onclick = () => $("settings").close();
+$("settings").addEventListener("close", () => { bandEdited = false; });  // what was not applied is dropped
 let quitting = false;
 confirmed($("quit"), "Quit the application", async () => {
   quitting = true;  // the tab may be closed now without the browser asking
@@ -449,8 +496,33 @@ for (const id of ["frequency"]) {
 }
 $("copies").addEventListener("change", () =>
   act(call("/api/settings", "POST", { copies: Number($("copies").value) }), null, "settings-error"));
+// The Preset is chosen next to the message. While listening the listening restarts on the new one,
+// which would cut a Signal that is arriving: the person is asked first.
+$("preset").addEventListener("change", async () => {
+  const wanted = $("preset").value;
+  const change = (force) => call("/api/settings", "POST", force ? { preset: wanted, force: true } : { preset: wanted });
+  try {
+    try { await change(false); }
+    catch (error) {
+      if (error.code !== "signal_arriving") throw error;
+      if (!confirm("A Signal is arriving. Changing the Preset restarts the listening and cuts its reception.\n\nChange anyway?")) throw new Error("");
+      await change(true);
+    }
+    showError("");
+  } catch (error) {
+    $("preset").value = state.settings.preset;  // as it was
+    if (error.message) showError(error.message);
+  }
+  askEstimate();
+});
+$("preset").addEventListener("change", drawPreset);
+$("parallel").addEventListener("input", drawParallel);
+$("parallel").addEventListener("change", () =>
+  act(call("/api/settings", "POST", { parallel_signals: Number($("parallel").value) }), askEstimate, "settings-error"));
 $("callsign").addEventListener("change", () =>
   act(call("/api/settings", "POST", { callsign: $("callsign").value.trim() || null }), null, "settings-error"));
+$("tx_blanking").addEventListener("change", () =>
+  act(call("/api/settings", "POST", { tx_blanking: $("tx_blanking").checked }), null, "settings-error"));
 $("tx_margin").addEventListener("change", () =>
   act(call("/api/settings", "POST", { tx_margin_ms: Number($("tx_margin").value) }), null, "settings-error"));
 $("lead_in").addEventListener("change", () =>
@@ -490,7 +562,7 @@ async function refresh() {
     state = status;
     listenBand = status.search_band;
     for (const [id, value] of [["band-low", listenBand && listenBand[0]], ["band-high", listenBand && listenBand[1]]]) {
-      if (document.activeElement !== $(id)) $(id).value = value === null ? "" : value;  // what the application holds
+      if (!bandEdited && document.activeElement !== $(id)) $(id).value = value === null ? "" : value;  // what the application holds
     }
     $("dot").className = "dot" + (state.listening ? " on" : "");
     const lost = state.blocks_lost ? " · " + state.blocks_lost + " blocks of sound lost" : "";
@@ -504,7 +576,9 @@ async function refresh() {
       lastSettings = settings;
       if (document.activeElement !== $("copies")) $("copies").value = state.settings.copies;
       if (document.activeElement !== $("callsign")) $("callsign").value = state.settings.callsign || "";
+      if (document.activeElement !== $("parallel")) { $("parallel").value = state.settings.parallel_signals; drawParallel(); }
       if (document.activeElement !== $("tx_margin")) $("tx_margin").value = state.settings.tx_margin_ms;
+      if (document.activeElement !== $("tx_blanking")) $("tx_blanking").checked = state.settings.tx_blanking;
       if (document.activeElement !== $("lead_in")) $("lead_in").value = state.settings.lead_in_ms;
       for (const [name, [id]] of Object.entries(pttFields)) {
         if (document.activeElement === $(id)) continue;
@@ -512,12 +586,13 @@ async function refresh() {
         else $(id).value = state.settings[name];
       }
       askEstimate();  // the Preset decides the airtime and the range of frequencies
-      $("preset").value = state.settings.preset;
+      if (document.activeElement !== $("preset")) { $("preset").value = state.settings.preset; drawPreset(); }
       $("input_device").value = state.settings.input_device === null ? "" : state.settings.input_device;
       $("output_device").value = state.settings.output_device === null ? "" : state.settings.output_device;
     }
     const busy = state.sending || state.listening;
-    for (const id of ["preset", "input_device", "output_device", "apply"]) $(id).disabled = busy;
+    for (const id of ["input_device", "output_device", "apply"]) $(id).disabled = busy;
+    $("preset").disabled = state.sending;  // while listening it restarts the listening
     if (busy) say("settings-note", "Stop listening and sending to change these.");
     else if ($("settings-note").textContent.startsWith("Stop listening")) say("settings-note", "");
     $("send").hidden = state.sending; $("cancel").hidden = !state.sending;
@@ -528,7 +603,9 @@ async function refresh() {
     $("busy").textContent = coming.length
       ? "A signal is arriving at " + coming.map(hz).join(", ") + ": sending now would talk over it."
       : "";
-    $("send").textContent = coming.length ? "Send anyway" : "Send";
+    const sendLabel = coming.length ? "Send anyway" : "Send";  // the button is a picture: the words are its name
+    $("send").title = sendLabel; $("send").setAttribute("aria-label", sendLabel);
+    $("send").classList.toggle("caution", coming.length > 0);
     if (state.last_error) showError(state.last_error);
     refreshStorage();
     conversationNow = conversation;
@@ -542,6 +619,7 @@ async function refresh() {
 }
 
 fitAll();
+drawPreset(); drawParallel();
 (async () => { fillDevices((await call("/api/devices")).devices); lastSettings = null; refresh(); askEstimate(); grow(); })();
 setInterval(refresh, 1000);
 setInterval(refreshSpectrum, 500);

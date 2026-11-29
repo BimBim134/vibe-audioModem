@@ -146,7 +146,7 @@ def test_the_margin_can_be_changed_even_while_listening(service):
     app.start_listening()
     assert app.apply_settings(tx_margin_ms=400).tx_margin_ms == 400
     with pytest.raises(BusyError):
-        app.apply_settings(preset="fast")
+        app.apply_settings(output_device=0)
 
 
 def test_the_margin_is_kept_between_sessions(service):
@@ -160,3 +160,45 @@ def test_a_margin_that_makes_no_sense_is_refused_and_nothing_changes(service, ba
     with pytest.raises(SettingsError):
         app.apply_settings(copies=2, tx_margin_ms=bad)
     assert app.settings.tx_margin_ms == 250 and app.settings.copies == 1
+
+
+# Turning it off -------------------------------------------------------------------------------
+
+
+def test_the_blanking_is_on_by_default(service):
+    app = service()
+    assert app.settings.tx_blanking is True
+    assert app.status()["settings"]["tx_blanking"] is True
+
+
+def test_it_can_be_turned_off_at_any_time_and_is_kept(service):
+    app = service()
+    app.start_listening()
+    assert app.apply_settings(tx_blanking=False).tx_blanking is False  # even while listening
+    assert service().settings.tx_blanking is False
+
+
+@pytest.mark.parametrize("bad", [0, 1, "no", None])
+def test_a_value_that_is_not_true_or_false_is_refused(service, bad):
+    app = service()
+    with pytest.raises(SettingsError):
+        app.apply_settings(copies=2, tx_blanking=bad)
+    assert app.settings.tx_blanking is True and app.settings.copies == 1
+
+
+def test_with_the_blanking_off_the_station_receives_its_own_transmission_back():
+    own = FakeAudio(
+        devices=DEVICES, loopback=True, real_time=True, echo_delay_seconds=0.1, echo_gain=0.5
+    )
+    station = ModemService(own)
+    try:
+        station.apply_settings(preset="fast", tx_blanking=False)
+        station.start_listening()
+        station.send("hello")
+        assert wait_until(lambda: station.status()["sending"] is False)
+        own.play(np.zeros(SAMPLE_RATE, dtype=np.float32))  # a second of channel after the sound
+        time.sleep(1.5)
+        station.stop_listening()
+        assert [m.text for m in station.received()] == ["hello"]
+    finally:
+        station.close()

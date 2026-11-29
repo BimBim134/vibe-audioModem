@@ -7,7 +7,13 @@ import numpy as np
 import pytest
 
 from vibemodem.app.receiver import Tolerance
-from vibemodem.app.service import BusyError, Cancelled, ModemService, SettingsError
+from vibemodem.app.service import (
+    MAX_SENDING_MODEMS,
+    BusyError,
+    Cancelled,
+    ModemService,
+    SettingsError,
+)
 from vibemodem.core.message import FRAGMENT_CAPACITY, Fragment
 from vibemodem.core.modem import Reception, Report
 from vibemodem.core.transmission import MessageTooLong
@@ -73,7 +79,8 @@ def test_the_application_starts_idle_on_the_standard_preset(services):
     assert status["sending"] is False and status["listening"] is False
     assert status["settings"] == {
         "preset": "standard", "input_device": None, "output_device": None, "copies": 1,
-        "callsign": None, "tx_margin_ms": 250, "lead_in_ms": 0, 
+        "callsign": None, "tx_margin_ms": 250, "tx_blanking": True, "lead_in_ms": 0,
+        "parallel_signals": 1,
         "ptt": False, "ptt_host": "127.0.0.1", "ptt_port": 4532, "ptt_before_ms": 100,
         "ptt_after_ms": 100
     }  # fmt: skip
@@ -113,7 +120,7 @@ def test_settings_cannot_change_while_listening_or_sending(services):
     service = services(FakeAudio(devices=DEVICES, loopback=True))
     service.start_listening()
     with pytest.raises(BusyError):
-        service.apply_settings(preset="fast")
+        service.apply_settings(output_device=0)
     service.stop_listening()
     service.apply_settings(preset="fast")  # fine again
 
@@ -557,7 +564,7 @@ def test_the_modems_kept_for_sending_are_few_however_many_frequencies_are_tried(
     service.apply_settings(preset="fast")
     for frequency in range(400, 400 + 40):
         send_and_wait(service, "x", frequency_hz=float(frequency))
-    assert len(service._sending_modems) <= 8
+    assert len(service._sending_modems) <= MAX_SENDING_MODEMS
 
 
 def test_a_refused_frequency_does_not_leave_the_service_busy(services):
@@ -917,6 +924,22 @@ def test_the_band_listened_in_is_whole_audio_until_set_and_can_be_reset(services
     assert service.status()["search_band"] is None
 
 
+def test_one_frequency_is_enough_the_other_is_the_edge_of_the_audio(services):
+    service = services()
+    assert service.set_search_band(1000.0, None) == (1000.0, 2700.0)  # from 1000 Hz up
+    assert service.set_search_band(None, 2000.0) == (300.0, 2000.0)  # up to 2000 Hz
+    assert service.set_search_band(None, None) is None  # neither: all of the audio
+
+
+@pytest.mark.parametrize(
+    "low, high, said", [(None, 200.0, "300 to 2700"), (2800.0, None, "300 to 2700")]
+)
+def test_a_single_frequency_outside_the_audio_is_still_refused(services, low, high, said):
+    service = services()
+    with pytest.raises(SettingsError, match=said):
+        service.set_search_band(low, high)
+
+
 def test_a_band_can_be_changed_while_listening(services):
     service = services(FakeAudio(devices=DEVICES, loopback=True))
     service.start_listening()
@@ -930,7 +953,6 @@ def test_a_band_can_be_changed_while_listening(services):
         (2000.0, 1000.0, "below"),
         (100.0, 2000.0, "300 to 2700"),
         (1000.0, 3000.0, "300 to 2700"),
-        (1000.0, None, "both"),
         ("low", 2000.0, "numbers"),
         (True, 2000.0, "numbers"),
     ],
