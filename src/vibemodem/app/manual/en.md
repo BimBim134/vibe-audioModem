@@ -122,7 +122,7 @@ Open **Settings**. **Apply** is needed for the Preset and the devices. The other
 | **Listening band — From / To** | empty | Only Signals **entirely inside** this band are read. Use it to leave out the low-frequency noise of a radio, or to pick the part of the audio where the conversation takes place. It applies to the next pass, also while listening. Empty: everything. It is not kept between sessions. |
 | **Lead-in — Length** | 0 ms (0 to 5,000) | A tone before the Preamble. See [Lead-in](#lead-in-blanking). |
 | **Push to talk** | off | Keys the radio through Hamlib. See [Push to talk](#ptt). |
-| **TX blanking — Margin** | 250 ms (0 to 10,000) | Silence after your own Transmission. See [TX blanking](#lead-in-blanking). |
+| **TX blanking — Blank while sending / Margin** | on, 250 ms (0 to 10,000) | Ignores the input while you send and for the margin after. See [TX blanking](#lead-in-blanking). |
 | **Stored receptions** | off, 200 MB | See [Stored receptions](#stored). |
 
 ### History
@@ -157,7 +157,7 @@ The radio is keyed **before** the Lead-in and released after the end of the soun
 
 **Lead-in.** A plain tone, at the frequency of the lowest tone, sent before the Preamble. It gives a **squelch** that opens late, or a **VOX** that cuts the start of the sound, time to open before the Preamble begins. It is off by default; try 300 to 500 ms. Its time counts in the airtime shown, and the receiver ignores it. On the bench it changed neither the reception nor the false alarms.
 
-**TX blanking.** While your station transmits, its own sound comes back through the audio interface. The receiver ignores it, so your own Transmission is never shown as received. Your Messages stay in the conversation as **sent**. The input is deaf from the start of the transmission until the end of the sound, plus the delay of the sound card, plus the **Margin** (250 ms by default). Raise the Margin if your radio has a long squelch tail. Lower it if a station answers at once and you lose the start of its Preamble. TX blanking is always on.
+**TX blanking.** While your station transmits, its own sound comes back through the audio interface. The receiver ignores it, so your own Transmission is never shown as received. Your Messages stay in the conversation as **sent**. The input is deaf from the start of the transmission until the end of the sound, plus the delay of the sound card, plus the **Margin** (250 ms by default). Raise the Margin if your radio has a long squelch tail. Lower it if a station answers at once and you lose the start of its Preamble. TX blanking is on by default. **Settings → Advanced → TX blanking → Blank while sending** turns it off: your station then hears and shows its own Transmission, which is useful to try the application on a loopback cable or to check what a Preset sounds like, and wrong on the air.
 
 ## History and CSV export { #history }
 

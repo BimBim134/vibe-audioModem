@@ -90,7 +90,8 @@ def test_the_settings_are_read_and_changed_as_a_whole(client):
     changed = client.post("/api/settings", json={"preset": "fast", "output_device": "radio"})
     assert changed.json() == {
         "preset": "fast", "input_device": None, "output_device": "radio", "copies": 1,
-        "callsign": None, "tx_margin_ms": 250, "lead_in_ms": 0, "parallel_signals": 1,
+        "callsign": None, "tx_margin_ms": 250, "tx_blanking": True, "lead_in_ms": 0,
+        "parallel_signals": 1,
         "ptt": False, "ptt_host": "127.0.0.1", "ptt_port": 4532, "ptt_before_ms": 100,
         "ptt_after_ms": 100
     }  # fmt: skip
@@ -598,3 +599,9 @@ def test_the_number_of_parallel_signals_is_a_setting_and_the_estimate_tells_how_
     assert client.post("/api/settings", json={"preset": "fast"}).status_code == 200
     estimate = client.post("/api/estimate", json={"text": "x" * 85}).json()
     assert estimate["signals"] == 3
+
+
+def test_the_tx_blanking_can_be_turned_off_through_the_settings(client):
+    assert client.get("/api/settings").json()["tx_blanking"] is True
+    assert client.post("/api/settings", json={"tx_blanking": False}).json()["tx_blanking"] is False
+    assert client.post("/api/settings", json={"tx_blanking": "no"}).status_code == 422

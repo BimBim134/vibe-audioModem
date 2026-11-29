@@ -122,7 +122,7 @@ Ouvrez **Settings**. **Apply** est nécessaire pour le Preset et les appareils. 
 | **Listening band — From / To** | vide | Seuls les Signaux **entièrement dans** cette bande sont lus. Servez-vous-en pour écarter le bruit basse fréquence d'une radio, ou pour choisir la partie de l'audio où se tient la conversation. Elle agit à la passe suivante, même pendant l'écoute. Vide : tout. Elle n'est pas gardée d'une session à l'autre. |
 | **Lead-in — Length** | 0 ms (0 à 5 000) | Une tonalité avant le Préambule. Voir [Lead-in](#lead-in-blanking). |
 | **Push to talk** | désactivé | Commande la radio par Hamlib. Voir [PTT](#ptt). |
-| **TX blanking — Margin** | 250 ms (0 à 10 000) | Silence après votre propre Transmission. Voir [TX blanking](#lead-in-blanking). |
+| **TX blanking — Blank while sending / Margin** | activé, 250 ms (0 à 10 000) | Ignore l'entrée pendant l'émission et la marge qui suit. Voir [TX blanking](#lead-in-blanking). |
 | **Stored receptions** | désactivé, 200 Mo | Voir [Réceptions gardées](#stored). |
 
 ### History
@@ -157,7 +157,7 @@ La radio est mise en émission **avant** le Lead-in et relâchée après la fin 
 
 **Lead-in.** Une tonalité simple, à la fréquence de la tonalité la plus basse, envoyée avant le Préambule. Elle laisse à un **squelch** qui s'ouvre tard, ou à un **VOX** qui coupe le début du son, le temps de s'ouvrir avant le début du Préambule. Il est désactivé par défaut ; essayez 300 à 500 ms. Sa durée compte dans le temps d'antenne affiché, et le récepteur l'ignore. Au banc d'essai, il n'a modifié ni la réception ni les fausses alarmes.
 
-**TX blanking.** Quand votre station émet, son propre son revient par l'interface audio. Le récepteur l'ignore : votre propre Transmission n'est donc jamais affichée comme reçue. Vos Messages restent dans la conversation comme **envoyés**. L'entrée est sourde du début de l'émission jusqu'à la fin du son, plus le délai de la carte son, plus la **Margin** (250 ms par défaut). Augmentez la Margin si votre radio a une longue queue de squelch. Diminuez-la si une station répond tout de suite et que vous perdez le début de son Préambule. Le TX blanking est toujours actif.
+**TX blanking.** Quand votre station émet, son propre son revient par l'interface audio. Le récepteur l'ignore : votre propre Transmission n'est donc jamais affichée comme reçue. Vos Messages restent dans la conversation comme **envoyés**. L'entrée est sourde du début de l'émission jusqu'à la fin du son, plus le délai de la carte son, plus la **Margin** (250 ms par défaut). Augmentez la Margin si votre radio a une longue queue de squelch. Diminuez-la si une station répond tout de suite et que vous perdez le début de son Préambule. Le TX blanking est activé par défaut. **Settings → Advanced → TX blanking → Blank while sending** le désactive : votre station entend alors sa propre Transmission et l'affiche, ce qui sert à essayer l'application sur un câble bouclé ou à vérifier ce que donne un Preset, mais qui est faux à l'antenne.
 
 ## Historique et export CSV { #history }
 

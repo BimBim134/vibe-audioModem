@@ -53,7 +53,7 @@ An optional tone, of a length the operator sets in milliseconds, sent before the
 _Avoid_: beep, beeper
 
 **TX blanking**:
-The receiver ignoring the sound while the station is transmitting, and for a short margin after the end of playback, so that a station's own Transmission, heard back through its audio interface, is not shown as a received Message.
+The receiver ignoring the sound while the station is transmitting, and for a short margin after the end of playback, so that a station's own Transmission, heard back through its audio interface, is not shown as a received Message. It is on by default and can be turned off, for tests.
 _Avoid_: mute, echo cancellation
 
 **Parallel Signals**:

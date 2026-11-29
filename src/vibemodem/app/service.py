@@ -98,6 +98,7 @@ def check_parallel(count: int) -> None:
 # Settings with one value to check, and that can change at any time, even while listening.
 CHECKED = {
     "tx_margin_ms": check_margin,
+    "tx_blanking": ptt_module.check_flag,
     "lead_in_ms": check_lead_in,
     "parallel_signals": check_parallel,
     "ptt": ptt_module.check_flag,
@@ -116,6 +117,7 @@ class Settings:
     copies: int = 1
     callsign: str | None = None
     tx_margin_ms: int = DEFAULT_TX_MARGIN_MS
+    tx_blanking: bool = True  # False: the station hears its own Transmission (tests, loopback)
     lead_in_ms: int = 0
     parallel_signals: int = 1  # the most Signals side by side; 1: one after another
     ptt: bool = False
@@ -474,12 +476,13 @@ class ModemService:
                 self._settings.ptt_before_ms / 1000,
                 self._settings.ptt_after_ms / 1000,
             )
-            preset, device, last_id, lead_in_ms, wanted_signals = (
+            preset, device, last_id, lead_in_ms, wanted_signals, blank = (
                 self._settings.preset,
                 self._settings.output_device,
                 self._last_id,
                 self._settings.lead_in_ms,
                 self._settings.parallel_signals,
+                self._settings.tx_blanking,  # as at the start: the start and the end go together
             )
         try:
             check_copies(copies)
@@ -533,7 +536,7 @@ class ModemService:
                 )
                 self._send_thread = threading.Thread(
                     target=self._play,
-                    args=(sound, device, entry, radio),
+                    args=(sound, device, entry, radio, blank),
                     name="vibemodem-send",
                     daemon=True,
                 )
@@ -561,13 +564,14 @@ class ModemService:
             self._sending_modems.move_to_end(key)
             return self._sending_modems[key]
 
-    def _play(self, sound: np.ndarray, device, entry: SentEntry, radio) -> None:
+    def _play(self, sound: np.ndarray, device, entry: SentEntry, radio, blank: bool = True) -> None:
         """Key the radio if asked to, play, and release it whatever happened."""
         ptt, before, after = radio
         outcome, error_text = "sent", None
         keyed = False
         began = time.monotonic()
-        self._blanking.start(time.time())  # the station is transmitting from the PTT on
+        if blank:
+            self._blanking.start(time.time())  # the station is transmitting from the PTT on
         try:
             if ptt is not None:
                 keyed = True  # even if the answer is lost, the radio may be keyed: release it
@@ -591,11 +595,12 @@ class ModemService:
                         outcome, error_text = "failed", str(error)
                     self._fail(str(error))
             with self._lock:
-                self._blanking.end(
-                    time.time()
-                    + self._audio.output_latency_seconds
-                    + self._settings.tx_margin_ms / 1000
-                )
+                if blank:
+                    self._blanking.end(
+                        time.time()
+                        + self._audio.output_latency_seconds
+                        + self._settings.tx_margin_ms / 1000
+                    )
                 played = time.monotonic() - began
                 if (
                     outcome == "sent"

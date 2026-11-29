@@ -454,6 +454,8 @@ $("parallel").addEventListener("change", () =>
   act(call("/api/settings", "POST", { parallel_signals: Number($("parallel").value) }), askEstimate, "settings-error"));
 $("callsign").addEventListener("change", () =>
   act(call("/api/settings", "POST", { callsign: $("callsign").value.trim() || null }), null, "settings-error"));
+$("tx_blanking").addEventListener("change", () =>
+  act(call("/api/settings", "POST", { tx_blanking: $("tx_blanking").checked }), null, "settings-error"));
 $("tx_margin").addEventListener("change", () =>
   act(call("/api/settings", "POST", { tx_margin_ms: Number($("tx_margin").value) }), null, "settings-error"));
 $("lead_in").addEventListener("change", () =>
@@ -509,6 +511,7 @@ async function refresh() {
       if (document.activeElement !== $("callsign")) $("callsign").value = state.settings.callsign || "";
       if (document.activeElement !== $("parallel")) $("parallel").value = state.settings.parallel_signals;
       if (document.activeElement !== $("tx_margin")) $("tx_margin").value = state.settings.tx_margin_ms;
+      if (document.activeElement !== $("tx_blanking")) $("tx_blanking").checked = state.settings.tx_blanking;
       if (document.activeElement !== $("lead_in")) $("lead_in").value = state.settings.lead_in_ms;
       for (const [name, [id]] of Object.entries(pttFields)) {
         if (document.activeElement === $(id)) continue;
