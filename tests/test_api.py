@@ -605,3 +605,12 @@ def test_the_tx_blanking_can_be_turned_off_through_the_settings(client):
     assert client.get("/api/settings").json()["tx_blanking"] is True
     assert client.post("/api/settings", json={"tx_blanking": False}).json()["tx_blanking"] is False
     assert client.post("/api/settings", json={"tx_blanking": "no"}).status_code == 422
+
+
+def test_the_page_keeps_a_band_that_is_being_typed_until_it_is_applied():
+    # The two fields are applied together; the periodic refresh must not empty the first one
+    # while the second is typed (it did, and "Set the band" then said it needed both).
+    from vibemodem.app.api import ASSETS_DIR
+
+    script = (ASSETS_DIR / "script.js").read_text(encoding="utf-8")
+    assert "bandEdited" in script and "!bandEdited && document.activeElement" in script

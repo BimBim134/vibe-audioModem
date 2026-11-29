@@ -398,7 +398,11 @@ $("apply").onclick = () => act(call("/api/settings", "POST", {
   input_device: deviceValue("input_device"), output_device: deviceValue("output_device"),
 }), showApplied, "settings-error");
 const bandHz = (id) => ($(id).value === "" ? null : Number($(id).value));
-$("band-set").onclick = () => act(call("/api/band", "POST", { low_hz: bandHz("band-low"), high_hz: bandHz("band-high") }), null, "settings-error");
+// The two fields are typed one after the other and applied together: the refresh must not put the
+// application's band back in the first one while the second is being typed.
+let bandEdited = false;
+for (const id of ["band-low", "band-high"]) $(id).addEventListener("input", () => { bandEdited = true; });
+$("band-set").onclick = () => act(call("/api/band", "POST", { low_hz: bandHz("band-low"), high_hz: bandHz("band-high") }), () => { bandEdited = false; }, "settings-error");
 $("keep").onchange = () => act(call("/api/storage", "POST", { keep: $("keep").checked }), refreshStorage, "settings-error");
 $("limit").onchange = () => act(call("/api/storage", "POST", { limit_mb: Number($("limit").value) }), refreshStorage, "settings-error");
 confirmed($("clear"), "Delete all stored receptions", () =>
@@ -420,6 +424,7 @@ call("/api/about").then((about) => {
 }).catch(() => {});
 $("open-settings").onclick = () => $("settings").showModal();
 $("close-settings").onclick = () => $("settings").close();
+$("settings").addEventListener("close", () => { bandEdited = false; });  // what was not applied is dropped
 let quitting = false;
 confirmed($("quit"), "Quit the application", async () => {
   quitting = true;  // the tab may be closed now without the browser asking
@@ -516,7 +521,7 @@ async function refresh() {
     state = status;
     listenBand = status.search_band;
     for (const [id, value] of [["band-low", listenBand && listenBand[0]], ["band-high", listenBand && listenBand[1]]]) {
-      if (document.activeElement !== $(id)) $(id).value = value === null ? "" : value;  // what the application holds
+      if (!bandEdited && document.activeElement !== $(id)) $(id).value = value === null ? "" : value;  // what the application holds
     }
     $("dot").className = "dot" + (state.listening ? " on" : "");
     const lost = state.blocks_lost ? " · " + state.blocks_lost + " blocks of sound lost" : "";
