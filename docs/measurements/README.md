@@ -279,6 +279,14 @@ Noise only ever scores between 7 and 7.7, a Signal at the Success threshold neve
 The application listens to a sliding window, which sees the same noise again and again, and it lists a Signal once (the same time and frequency, to two symbols and a tone spacing, count as one); so what an operator sees is at most these rates. No Message was ever read from noise (CRC-32), in any of the 80 hours. The first row of numbers was measured before the threshold of 10 existed; the second after it.
 
 
+## What the unused band of an FM channel buys (ticket #55)
+
+Wide M-FSK waveforms (16 to 64 tones) at the airtime of `standard`, then the shortest Transmissions, on white noise and on three noise profiles of a radio (`fm-discriminator`, `nfm-voice`, `pink`, see `bench/channel.py`), with the Signal placed at the bottom, the middle and the top of the band. `python -m bench.wide_band --grid equal-airtime|speed ...`; the report is `docs/measurements/wide-band/report.html` (`python -m bench.wide_band_report docs/measurements/wide-band --out report.html`). 60 trials per point, steps of 2 dB, seed 1. Files: `docs/measurements/wide-band/`.
+
+- A wide Signal does not buy sensitivity: at equal airtime it is about 2 dB worse than `standard` on white and NFM noise (-14 against -16 dB).
+- The place of the Signal does: `standard` goes from -28 dB (bottom of the band) to -12 dB (top) on FM discriminator noise, and from -10 dB to -20 dB on 1 / f noise.
+- At -10 dB, 8 tones of 20 ms give about 40 useful bit/s (3.4 s per Frame, 418 Hz), twice `fast`; each doubling of speed costs about 2 dB, and shorter symbols buy more speed per dB than a bigger alphabet.
+
 ## Field trial protocol
 
 1. On the receiving computer: Settings, Advanced settings, switch "Keep" on (clear the stored

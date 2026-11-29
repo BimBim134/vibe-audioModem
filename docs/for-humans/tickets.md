@@ -1,6 +1,6 @@
 # Where the tickets stand
 
-Last updated: 2026-11-27. Keep this page up to date whenever a ticket is opened, closed or changes place in the order. The reasons behind each decision are in the comments of the tickets and in `docs/agents/memory.md`.
+Last updated: 2026-11-29. Keep this page up to date whenever a ticket is opened, closed or changes place in the order. The reasons behind each decision are in the comments of the tickets and in `docs/agents/memory.md`.
 
 Ticket links: `https://github.com/BimBim134/vibe-audioModem/issues/<number>`.
 
@@ -16,10 +16,11 @@ Ticket links: `https://github.com/BimBim134/vibe-audioModem/issues/<number>`.
 | :---- | :--------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------ |
 | 8     | #51              | (drafted and published, to proofread) The manual (French and English, F1); the PDF for the releases is still to build                                                                                 | #52                                   |
 | 9     | #29              | The page reachable from other devices on the local network, with a QR code and a token                                                                                                           | #52                                   |
-| 10    | #55 (parent #41) | Bench study of a faster, wider Preset ("turbo") for an FM voice channel                                                                                                                          | nothing                               |
 | 11    | #46, then #56    | Bench scenarios for impulsive noise and carriers, then the processing in front of the receiver if it is worth it                                                                                 | #56 waits for #46                     |
 
 - **#57, choose where the history database and the kept receptions are stored** (new, `needs-triage`). Open question: `settings.json` lives in the receptions folder today, so it would have to move to a fixed place.
+
+- **#55, the wide-band study, is done and closed** (2026-11-29): a wide Signal does not buy sensitivity, the place of the Signal does (up to 16 dB), and 8 tones of 20 ms give about 40 bit/s at -10 dB. Report: `docs/measurements/wide-band/report.html`. Ideas that come from it: help the operator to choose the quietest place to send, a faster Preset to try on radios, and parallel Signals (a bench experiment first, then a `v2` ticket).
 
 ## Waiting for hardware or the field
 
