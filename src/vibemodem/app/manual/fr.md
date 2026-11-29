@@ -169,7 +169,7 @@ Chaque ligne contient l'heure, le sens, l'indicatif de l'émetteur, le texte, la
 
 ## Réceptions gardées (débogage) { #stored }
 
-Pour le débogage, chaque réception peut être gardée sous forme d'un fichier son de 3 secondes autour de chaque Signal, et d'un fichier des valeurs de la réception. C'est désactivé par défaut. Cochez **Keep the audio and the figures of what is received** et fixez une limite en Mo ; les plus anciennes sont supprimées en premier quand la limite est atteinte. **Delete all stored receptions** vide le dossier.
+Pour le débogage, chaque réception peut être gardée sous forme d'un fichier son de 3 secondes autour de chaque Signal, et d'un fichier des valeurs de la réception. C'est désactivé par défaut. Cochez **Keep the audio and the figures of what is received** et fixez une limite en Mo ; les plus anciennes sont supprimées en premier quand la limite est atteinte. **Download zip file** donne toutes les réceptions gardées, le son et les valeurs, dans un seul fichier zip (le bouton est grisé quand rien n'est gardé) : c'est le fichier à joindre à un rapport de bug sur une réception. **Delete all stored receptions** vide le dossier.
 
 Elles sont dans le dossier de données de l'application, à côté de l'historique et des réglages :
 

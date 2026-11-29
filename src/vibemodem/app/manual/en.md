@@ -169,7 +169,7 @@ Each line holds the time, the direction, the Callsign of the sender, the text, t
 
 ## Stored receptions (debug) { #stored }
 
-For debugging, each reception can be kept as a sound file with 3 seconds around each Signal, and a file of the figures of the reception. This is off by default. Tick **Keep the audio and the figures of what is received** and set a limit in MB; the oldest are deleted first when the limit is reached. **Delete all stored receptions** empties the folder.
+For debugging, each reception can be kept as a sound file with 3 seconds around each Signal, and a file of the figures of the reception. This is off by default. Tick **Keep the audio and the figures of what is received** and set a limit in MB; the oldest are deleted first when the limit is reached. **Download zip file** gives you every reception kept, the sound and the figures, in one zip file (the button is grey when nothing is kept): that is the file to attach to a bug report about a reception. **Delete all stored receptions** empties the folder.
 
 They are in the folder of the application's data, next to the history and the settings:
 

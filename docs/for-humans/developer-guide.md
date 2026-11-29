@@ -415,6 +415,7 @@ The one object the API talks to. It holds a lock (`RLock`) and no HTTP.
 | `GET /api/received`, `/api/conversation`, `/api/spectrum?since=N` | What was heard; sent and heard in one list ordered by time; waterfall rows since a counter. |
 | `GET /api/log`, `GET /api/about` | The log file as a download; the version and the git state. |
 | `GET /manual?lang=en\|fr` | The manual, as a page. |
+| `GET /api/storage/receptions.zip` | Every complete reception kept (WAV and JSON) in one zip, made in a temporary file that is deleted after the download; 404 when nothing is kept. |
 | `GET /api/history.csv`, `POST /api/history/clear` | The history as a CSV file; forget the conversation. |
 | `GET /api/selftest`, `POST /api/quit` | The modem against itself; stop the server. |
 

@@ -269,3 +269,4 @@ dialog .footer .actions { margin-top: 0; flex: none; }
 
 .about { margin: 0 0 0.4rem; font-size: 0.72rem; color: var(--soft); user-select: all; }
 #download-log { color: rgb(var(--accent)); font-size: 0.85rem; }
+#download-receptions { white-space: nowrap; }

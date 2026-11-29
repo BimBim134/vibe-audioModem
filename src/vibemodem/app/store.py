@@ -15,7 +15,9 @@ import re
 import sys
 import threading
 import time
+import zipfile
 from pathlib import Path
+from typing import BinaryIO
 
 import numpy as np
 
@@ -114,6 +116,33 @@ class ReceptionStore:
                 if isinstance(saved, dict):
                     found.append((wav, saved))
             return found
+
+    def write_zip(self, target: BinaryIO) -> int:
+        """Write every complete reception (its WAV and its JSON) into a zip, oldest first; how many.
+
+        The list is taken under the lock and the files are read outside it, one reception at a
+        time, so listening goes on while a large store is zipped: a reception that the bound
+        deletes meanwhile is left out whole.
+        """
+        with self._lock:
+            groups = [files for files in self._receptions().values() if len(files) == 2]
+        count = 0
+        with zipfile.ZipFile(target, "w") as archive:
+            for files in groups:
+                try:
+                    contents = [
+                        (path.name, path.read_bytes(), path.stat().st_mtime)
+                        for path in sorted(files, key=lambda p: p.suffix != ".wav")  # sound first
+                    ]
+                except OSError:  # deleted since it was listed
+                    continue
+                for name, data, modified in contents:
+                    # Sound hardly compresses; the figures do.
+                    method = zipfile.ZIP_STORED if name.endswith(".wav") else zipfile.ZIP_DEFLATED
+                    info = zipfile.ZipInfo(name, date_time=time.localtime(modified)[:6])
+                    archive.writestr(info, data, compress_type=method)
+                count += 1
+        return count
 
     # Changing it --------------------------------------------------------------------------------
 

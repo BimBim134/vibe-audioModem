@@ -234,3 +234,64 @@ def test_saving_listing_and_deleting_at_once_from_several_threads_stays_consiste
     [t.start() for t in threads]
     [t.join(timeout=60) for t in threads]
     assert errors == []
+
+
+# The zip of what is kept ------------------------------------------------------------------------
+
+
+def zip_of(store, tmp_path):
+    import io
+    import zipfile
+
+    buffer = io.BytesIO()
+    count = store.write_zip(buffer)
+    return count, zipfile.ZipFile(io.BytesIO(buffer.getvalue()))
+
+
+def test_the_zip_holds_the_wav_and_the_json_of_every_reception_oldest_first(store, tmp_path):
+    first = store.save(sound(), indicators(preset="fast"))
+    second = store.save(sound(0.5), indicators(preset="standard"))
+    count, archive = zip_of(store, tmp_path)
+    assert count == 2
+    assert archive.namelist() == [
+        first.name, first.with_suffix(".json").name, second.name, second.with_suffix(".json").name
+    ]  # fmt: skip
+    assert archive.read(first.name) == first.read_bytes()
+    assert json.loads(archive.read(second.with_suffix(".json").name))["preset"] == "standard"
+    assert archive.testzip() is None
+
+
+def test_an_empty_store_gives_an_empty_zip(store, tmp_path):
+    count, archive = zip_of(store, tmp_path)
+    assert count == 0 and archive.namelist() == []
+
+
+def test_only_whole_receptions_and_only_our_files_are_in_the_zip(store, tmp_path):
+    kept = store.save(sound(), indicators())
+    (store.directory / "20260101-000000-000-0001.wav").write_bytes(b"a wav without its json")
+    (store.directory / "notes.txt").write_text("not ours")
+    count, archive = zip_of(store, tmp_path)
+    assert count == 1
+    assert archive.namelist() == [kept.name, kept.with_suffix(".json").name]
+
+
+def test_a_reception_deleted_while_the_zip_is_made_is_left_out_whole(store, monkeypatch, tmp_path):
+    gone = store.save(sound(), indicators())
+    kept = store.save(sound(0.5), indicators())
+    real = type(gone).read_bytes
+
+    def read_bytes(self):
+        if self == gone:  # deleted by the bound between the listing and the reading
+            raise FileNotFoundError(str(self))
+        return real(self)
+
+    monkeypatch.setattr(type(gone), "read_bytes", read_bytes)
+    count, archive = zip_of(store, tmp_path)
+    assert count == 1 and archive.namelist() == [kept.name, kept.with_suffix(".json").name]
+
+
+def test_a_directory_that_does_not_exist_gives_an_empty_zip(tmp_path):
+    import io
+
+    nothing = ReceptionStore(tmp_path / "never made", max_bytes=1_000_000)
+    assert nothing.write_zip(io.BytesIO()) == 0

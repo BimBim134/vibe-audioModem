@@ -7,11 +7,13 @@ memory only (the last `max_received` Messages).
 
 import logging
 import sqlite3
+import tempfile
 import threading
 import time
 from collections import OrderedDict, deque
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, replace
+from pathlib import Path
 
 import numpy as np
 
@@ -719,6 +721,27 @@ class ModemService:
         """Delete every reception that was kept; returns how many."""
         store = self._receiver.store
         return 0 if store is None else store.clear()
+
+    def receptions_zip(self) -> Path | None:
+        """Every reception kept, in a zip file made for the download (the caller deletes it); None
+        when nothing is kept."""
+        store = self._receiver.store
+        if store is None:
+            return None
+        handle = tempfile.NamedTemporaryFile(  # noqa: SIM115 (it stays for the download)
+            prefix="vibemodem-receptions-", suffix=".zip", delete=False
+        )
+        path = Path(handle.name)
+        try:
+            with handle:
+                count = store.write_zip(handle)
+        except BaseException:
+            path.unlink(missing_ok=True)
+            raise
+        if count == 0:
+            path.unlink(missing_ok=True)
+            return None
+        return path
 
     # Listening ------------------------------------------------------------------------------
 

@@ -1,5 +1,6 @@
 """The local HTTP API and its page: a thin layer over `ModemService`."""
 
+import time
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import asdict
@@ -8,6 +9,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from starlette.background import BackgroundTask
 
 from vibemodem import version
 from vibemodem.app import logs, manual
@@ -211,6 +213,19 @@ def create_app(service: ModemService, *, on_quit: Callable[[], None] = lambda: N
     @app.post("/api/storage")
     def set_storage(request: StorageRequest) -> dict:
         return service.set_storage(request.keep, request.limit_mb)
+
+    @app.get("/api/storage/receptions.zip")
+    def download_receptions() -> FileResponse:
+        path = service.receptions_zip()
+        if path is None:
+            raise HTTPException(status_code=404, detail="no reception is kept")
+        stamp = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+        return FileResponse(
+            path,
+            media_type="application/zip",
+            filename=f"vibemodem-receptions-{stamp}.zip",
+            background=BackgroundTask(path.unlink, missing_ok=True),
+        )
 
     @app.post("/api/storage/clear")
     def clear_storage() -> dict:

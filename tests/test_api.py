@@ -626,3 +626,51 @@ def test_the_page_keeps_a_band_that_is_being_typed_until_it_is_applied():
 
     script = (ASSETS_DIR / "script.js").read_text(encoding="utf-8")
     assert "bandEdited" in script and "!bandEdited && document.activeElement" in script
+
+
+def test_the_receptions_kept_are_downloaded_as_one_zip_file(tmp_path, monkeypatch):
+    import io
+    import zipfile
+
+    import numpy as np
+
+    from vibemodem.app.store import ReceptionStore
+
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    monkeypatch.setattr("tempfile.tempdir", str(scratch))
+    store = ReceptionStore(tmp_path / "kept", max_bytes=200_000_000)
+    store.save(np.zeros(4800), {"decoded": False})
+    store.save(np.zeros(9600), {"decoded": True})
+    service = ModemService(FakeAudio(devices=DEVICES), store=store)
+    client = TestClient(create_app(service), base_url="http://127.0.0.1")
+    try:
+        answer = client.get("/api/storage/receptions.zip")
+        assert answer.status_code == 200
+        assert answer.headers["content-type"] == "application/zip"
+        disposition = answer.headers["content-disposition"]
+        assert "attachment" in disposition and "vibemodem-receptions-" in disposition
+        archive = zipfile.ZipFile(io.BytesIO(answer.content))
+        assert len(archive.namelist()) == 4 and archive.testzip() is None
+        assert list(scratch.iterdir()) == []  # the file made for the download is gone
+    finally:
+        service.close()
+
+
+def test_there_is_no_zip_when_nothing_is_kept(tmp_path):
+    from vibemodem.app.store import ReceptionStore
+
+    store = ReceptionStore(tmp_path / "kept", max_bytes=200_000_000)
+    service = ModemService(FakeAudio(devices=DEVICES), store=store)
+    client = TestClient(create_app(service), base_url="http://127.0.0.1")
+    try:
+        answer = client.get("/api/storage/receptions.zip")
+        assert answer.status_code == 404 and "no reception" in answer.json()["detail"]
+    finally:
+        service.close()
+    bare = ModemService(FakeAudio(devices=DEVICES))  # no place to keep them at all
+    try:
+        client = TestClient(create_app(bare), base_url="http://127.0.0.1")
+        assert client.get("/api/storage/receptions.zip").status_code == 404
+    finally:
+        bare.close()

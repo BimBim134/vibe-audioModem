@@ -357,6 +357,7 @@ async function refreshStorage() {
   try {
     const info = await call("/api/storage");
     for (const id of ["keep", "limit", "clear"]) $(id).disabled = !info.available;
+    $("download-receptions").disabled = !info.available || !info.count;  // nothing kept: nothing to take
     if (!info.available) { say("usage", "Receptions cannot be kept: there is nowhere to keep them."); return; }
     if (document.activeElement !== $("limit")) $("limit").value = Math.round(info.limit_mb);
     $("keep").checked = info.keep;
@@ -426,6 +427,8 @@ document.addEventListener("keydown", (event) => {
 call("/api/about").then((about) => {
   $("about").textContent = "Vibe AudioModem " + about.version + (about.git ? " (" + about.git + ")" : "");
 }).catch(() => {});
+// A link, not a fetch: the browser saves the file itself, whatever its size.
+$("download-receptions").onclick = () => { window.location.href = "/api/storage/receptions.zip"; };
 $("open-settings").onclick = () => $("settings").showModal();
 $("close-settings").onclick = () => $("settings").close();
 $("settings").addEventListener("close", () => { bandEdited = false; });  // what was not applied is dropped
