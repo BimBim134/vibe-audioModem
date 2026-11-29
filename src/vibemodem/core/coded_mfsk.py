@@ -95,7 +95,10 @@ class CodedMfskModem(CodedModem):
             * parallel.MAX_SIGNALS,
             band_hz=self.search_band_hz,
         )
-        return [self.waveform.refine(samples, candidate) for candidate in found]
+        return found
+
+    def _pin_down(self, samples: np.ndarray, signal: mfsk.Candidate) -> mfsk.Candidate:
+        return self.waveform.refine(samples, signal)
 
     def _listened_to(self, signal: mfsk.Candidate) -> bool:
         return signal.inside_band
