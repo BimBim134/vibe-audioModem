@@ -9,6 +9,7 @@ Ticket links: `https://github.com/BimBim134/vibe-audioModem/issues/<number>`.
 - **v1 is finished.** The spec (#1) is closed. Release `v1.0` carries the Windows and macOS archives. On the conference day, the application was tried between two pocket radios (VHF and UHF) with an audio interface, and the signals were received perfectly.
 - Closed along the way: the Windows archive (#22), the Listening band (#27), the 3 to 4 dB investigation (#28).
 - **v1.1 is published** (2026-11-27, with the Windows and macOS archives): settings kept (#52), Callsign (#53), TX blanking (#49), Lead-in (#45), PTT through Hamlib (#42), warning when a Signal is arriving (#54), history with a CSV export (#39), the log file (#60), and the manual drafted (#51, to be proofread). All closed except #51. Still to do for them: the loopback latency measure of the sound card (in #23) and the real radios.
+- **v1.2 is published** (2026-11-29, with the Windows and macOS archives): parallel Signals (#64), the Preset and the number of Signals next to the message, TX blanking that can be turned off, the listening band with one frequency and a Reset, the zip of the receptions, the composer as pictures. Parallel Signals through a real radio limiter is still to be tried (#64, #23).
 
 ## Now, in this order
 
