@@ -29,21 +29,20 @@ import numpy as np
 from bench.channel import apply_channel
 from bench.scenarios import SCENARIOS
 from bench.threshold import CurvePoint, snr_grid, success_threshold
-from vibemodem.core import presets
+from vibemodem.core import parallel, presets
 from vibemodem.core.mfsk import SAMPLE_RATE, Waveform
 from vibemodem.core.turbo_modem import TurboModem
 
 POLICIES = ("power", "clip", "peak")
-GAP_HZ = 20.0  # between the highest tone of a Signal and the lowest tone of the next
 CENTRE_HZ = 1500.0
 
 
-def slot_first_tones(preset: str, count: int, gap_hz: float = GAP_HZ) -> list[float]:
+def slot_first_tones(preset: str, count: int, gap_hz: float | None = None) -> list[float]:
     """The lowest tone of each of `count` Signals, in slots one next to the other and centred in
     the band, each slot the width of the Signal plus a gap."""
     profile = presets.profile(preset)
     waveform = Waveform(profile.tones, profile.symbol_ms / 1000)
-    slot = waveform.occupied_hz + gap_hz
+    slot = waveform.occupied_hz + (parallel.gap_hz(preset) if gap_hz is None else gap_hz)
     span = (count - 1) * slot + waveform.occupied_hz
     first = CENTRE_HZ - span / 2
     return [round(first + index * slot, 1) for index in range(count)]
@@ -75,7 +74,7 @@ class Job:
     seed: int
     max_lead_in_s: float
     tail_s: float
-    gap_hz: float = GAP_HZ
+    gap_hz: float | None = None  # None: the one of the application
 
 
 def run_trial(modems: list[TurboModem], job: Job, snr_db: float, number: int) -> int:
@@ -111,6 +110,9 @@ def measure(job: Job) -> dict:
         shares.append(sum(counts) / (job.count * job.trials))
     return {
         **asdict(job),
+        "gap_spacings": (job.gap_hz if job.gap_hz is not None else parallel.gap_hz(job.preset))
+        * presets.profile(job.preset).symbol_ms
+        / 1000.0,
         "first_tones_hz": slot_first_tones(job.preset, job.count, job.gap_hz),
         "thresholds_db": {
             str(level): success_threshold(points, level) for level in (0.95, 0.9, 0.8)
@@ -125,7 +127,7 @@ def measure(job: Job) -> dict:
 def _run(job: Job) -> dict:
     result = measure(job)
     print(
-        f"{job.preset:9} N={job.count} {job.policy:6} {job.scenario:17} "
+        f"{job.preset:9} N={job.count} gap {result['gap_spacings']:4.2f} spacings {job.policy:6} "
         f"95%: {result['thresholds_db']['0.95']}",
         flush=True,
     )
@@ -145,15 +147,31 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--max-lead-in-s", type=float, default=10.0)
     parser.add_argument("--tail-s", type=float, default=1.0)
-    parser.add_argument("--gap-hz", type=float, default=GAP_HZ, help="between two Signals")
+    parser.add_argument(
+        "--gap-hz", type=float, help="between two Signals (default: the application's)"
+    )
+    parser.add_argument(
+        "--gap-spacings", nargs="+", type=float,
+        help="gaps in tone spacings of each Preset, instead of --gap-hz (one run for each)",
+    )  # fmt: skip
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args(argv)
     grid = snr_grid(args.snr_from, args.snr_to, args.snr_step)
+
+    def spacing_hz(preset: str) -> float:
+        return 1000.0 / presets.profile(preset).symbol_ms
+
+    gaps = {
+        preset: ([g * spacing_hz(preset) for g in args.gap_spacings] if args.gap_spacings
+                 else [args.gap_hz])  # None: the application's gap
+        for preset in args.presets
+    }  # fmt: skip
     jobs = [
         Job(preset, count, policy, scenario, grid, args.trials, args.seed,
-            args.max_lead_in_s, args.tail_s, args.gap_hz)
+            args.max_lead_in_s, args.tail_s, gap)
         for preset in args.presets for scenario in args.scenarios
+        for gap in gaps[preset]
         for count in args.counts for policy in (args.policies if count > 1 else ["power"])
     ]  # fmt: skip
     print(f"{len(jobs)} configurations, {args.trials} trials each", flush=True)

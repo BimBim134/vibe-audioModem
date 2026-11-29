@@ -2,6 +2,7 @@
 
 import time
 
+import numpy as np
 import pytest
 
 from vibemodem.app.history import History
@@ -129,6 +130,9 @@ def test_two_stations_one_sends_on_three_signals_and_the_other_reads_the_whole_m
     listener.start_listening()
     sent = sender.send(text)
     wait_idle(sender)
+    # A real channel goes on after the last Frame (silence, noise): a Frame that ends at the very
+    # end of the recording may not fit by a few samples once its start is pinned down.
+    sender_audio.play(np.zeros(SAMPLE_RATE, dtype=np.float32))
     listener.stop_listening()
     assert sent.signals == 3
     assert [m.text for m in listener.received()] == [text]

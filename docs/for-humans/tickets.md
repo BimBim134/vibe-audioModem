@@ -22,7 +22,7 @@ Ticket links: `https://github.com/BimBim134/vibe-audioModem/issues/<number>`.
 
 - **#55, the wide-band study, is done and closed** (2026-11-29): a wide Signal does not buy sensitivity, the place of the Signal does (up to 16 dB), and 8 tones of 20 ms give about 40 bit/s at -10 dB. Report: `docs/measurements/wide-band/report.html`. Ideas that come from it: help the operator to choose the quietest place to send, a faster Preset to try on radios, and parallel Signals (a bench experiment first, then a `v2` ticket).
 
-- **#64, parallel Signals** (new, 2026-11-29): the Frames of a long Message go out side by side on up to N Signals, 20 Hz apart. Implemented on `dev` (setting, estimate, sending, receiving, page, manual); to confirm on real radios (the limiter) and to optimise (the gap, the quiet places).
+- **#64, parallel Signals** (new, 2026-11-29): the Frames of a long Message go out side by side on up to N Signals, a tone spacing and a half apart. Implemented on `dev` (setting, estimate, sending, receiving, page, manual); to confirm on real radios (the limiter) and to optimise (the quiet places).
 
 ## Waiting for hardware or the field
 

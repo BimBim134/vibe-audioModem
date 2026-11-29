@@ -5,6 +5,7 @@ import pytest
 
 from bench import parallel
 from vibemodem.core import mfsk, presets
+from vibemodem.core import parallel as parallel_core
 from vibemodem.core.mfsk import SAMPLE_RATE, Waveform
 from vibemodem.core.turbo_modem import TurboModem
 
@@ -31,7 +32,7 @@ def test_the_slots_are_in_the_band_apart_and_centred(preset, count):
         Waveform(profile.tones, profile.symbol_ms / 1000, first_tone_hz=first)
         assert first + waveform.occupied_hz <= mfsk.SEARCH_BAND_HZ[1]
     for low, high in zip(firsts, firsts[1:], strict=False):
-        assert high - low >= waveform.occupied_hz + parallel.GAP_HZ - 0.2
+        assert high - low >= waveform.occupied_hz + parallel_core.gap_hz(preset) - 0.2
     middle = (firsts[0] + firsts[-1] + waveform.occupied_hz) / 2
     assert middle == pytest.approx(parallel.CENTRE_HZ, abs=1.0)
 

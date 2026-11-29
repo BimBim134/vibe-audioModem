@@ -11,7 +11,10 @@ import numpy as np
 
 from vibemodem.core import mfsk, presets
 
-GAP_HZ = 20.0  # between the highest tone of a Signal and the lowest tone of the next
+# Between the highest tone of a Signal and the lowest tone of the next, in tone spacings (1 / the
+# symbol duration). Measured: Signals closer than about 0.75 spacing disturb one another, from 1
+# spacing (where the tones are orthogonal) there is no loss; 1.5 leaves a margin.
+GAP_SPACINGS = 1.5
 MAX_SIGNALS = 8  # at once, whatever the operator asks for
 CENTRE_HZ = 1500.0  # of a block of Signals sent without a frequency
 
@@ -21,9 +24,14 @@ def _waveform(preset: str) -> mfsk.Waveform:
     return mfsk.Waveform(profile.tones, profile.symbol_ms / 1000)
 
 
-def slot_width_hz(preset: str) -> float:
+def gap_hz(preset: str) -> float:
+    """The gap between two Signals of the Preset, in Hz."""
+    return GAP_SPACINGS * _waveform(preset).spacing_hz
+
+
+def slot_width_hz(preset: str, gap: float | None = None) -> float:
     """From the lowest tone of one Signal to the lowest tone of the next."""
-    return _waveform(preset).occupied_hz + GAP_HZ
+    return _waveform(preset).occupied_hz + (gap_hz(preset) if gap is None else gap)
 
 
 def slots_that_fit(preset: str, first_tone_hz: float | None = None) -> int:

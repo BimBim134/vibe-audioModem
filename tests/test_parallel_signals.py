@@ -19,11 +19,22 @@ def waveform_of(preset):
 
 
 @pytest.mark.parametrize("preset", list(presets.PRESETS))
-def test_the_signals_are_side_by_side_with_the_gap_between_their_edges(preset):
+def test_the_signals_are_side_by_side_with_a_gap_of_a_tone_spacing_and_a_half(preset):
     wave = waveform_of(preset)
     firsts = parallel.slot_first_tones(preset, 3)
     for low, high in zip(firsts, firsts[1:], strict=False):
-        assert high - (low + wave.occupied_hz) == pytest.approx(parallel.GAP_HZ, abs=0.1)
+        gap = high - (low + wave.occupied_hz)
+        assert gap == pytest.approx(1.5 * wave.spacing_hz, abs=0.1)
+        assert gap == pytest.approx(parallel.gap_hz(preset), abs=0.1)
+
+
+def test_the_gap_follows_the_preset_and_is_never_below_the_orthogonal_spacing():
+    gaps = {preset: parallel.gap_hz(preset) for preset in presets.PRESETS}
+    assert gaps["fast"] > gaps["standard"] > gaps["max-range"]
+    for (
+        preset
+    ) in presets.PRESETS:  # beyond one spacing 1 / T: the tones do not leak into each other
+        assert gaps[preset] >= waveform_of(preset).spacing_hz
 
 
 @pytest.mark.parametrize("preset", list(presets.PRESETS))
@@ -38,7 +49,9 @@ def test_a_block_with_a_frequency_starts_there_and_goes_up():
     wave = waveform_of("standard")
     firsts = parallel.slot_first_tones("standard", 3, first_tone_hz=800.0)
     assert firsts[0] == 800.0
-    assert firsts[1] == pytest.approx(800.0 + wave.occupied_hz + parallel.GAP_HZ, abs=0.1)
+    assert firsts[1] == pytest.approx(
+        800.0 + wave.occupied_hz + parallel.gap_hz("standard"), abs=0.1
+    )
 
 
 @pytest.mark.parametrize("preset", list(presets.PRESETS))

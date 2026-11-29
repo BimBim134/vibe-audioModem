@@ -289,7 +289,7 @@ Wide M-FSK waveforms (16 to 64 tones) at the airtime of `standard`, then the sho
 
 ## Several Signals side by side (ticket #64)
 
-N Frames with different Messages, summed and sent at once at separate places of the band, read by the receiver of the application. `python -m bench.parallel --presets standard fast --counts 1 2 3 4 6 --gap-hz 20 ...`; files in `docs/measurements/parallel/`. White noise, threshold at 95 % against the power of **one** Signal, 40 trials per point, steps of 2 dB (about 1 dB of uncertainty). Policies: `power` (the sum has the power of one Signal), `clip` (the same, clipped at the peak of one Signal, as a limiter) and `peak` (each Signal at 1 / N of the amplitude).
+N Frames with different Messages, summed and sent at once at separate places of the band, read by the receiver of the application. `python -m bench.parallel --presets standard fast --counts 1 2 3 4 6 ...`; files in `docs/measurements/parallel/`. White noise, threshold at 95 % against the power of **one** Signal, 40 trials per point, steps of 2 dB (about 1 dB of uncertainty). Policies: `power` (the sum has the power of one Signal), `clip` (the same, clipped at the peak of one Signal, as a limiter) and `peak` (each Signal at 1 / N of the amplitude).
 
 `parallel.json` (gap of 6 tone spacings, all three policies):
 
@@ -301,12 +301,21 @@ N Frames with different Messages, summed and sent at once at separate places of 
 | 4 | -8 / -8 / -2 | -6 / -4 / not reached |
 | 6 | -6 / -6 / not reached | -4 / -2 / not reached |
 
-`parallel-gap-20hz.json` (gap of 20 Hz, `clip`): standard -12, -8, -8, -4 for 2, 3, 4 and 6 Signals; fast -8, -6, -4 and not reached.
+The gap between Signals, in tone spacings (`parallel-gaps.json`: 40 trials, `clip`, white noise; thresholds interpolated from the curves, SNR where 50 % / 90 % of the Transmissions are read whole, in dB):
 
-- N Signals cost about 10 log10 N dB at the power of one (a little more on `standard`): the price of any other way to go N times faster (`fast` with 2 Signals, -10 dB, like 8 tones of 20 ms of #55).
-- Scaling each Signal to 1 / N to keep the peak costs 20 log10 N: not to be done. The clipping of the sum costs 0 to 2 dB.
-- The receiver reads Signals side by side with no interference cancellation, as long as its cap of candidates (3 before) allows it.
-- With a gap of 20 Hz, up to 4 Signals are as good as with a wide gap (standard 3 Signals lose 2 dB); 6 Signals of `fast`, whose tones are 25 Hz apart, are lost.
+| Gap (spacings) | standard, 3 Signals | standard, 6 Signals | fast, 3 Signals | fast, 6 Signals |
+| --: | :-- | :-- | :-- | :-- |
+| 0.5 | -10.3 / -8.5 | -6.2 / -4.4 | -7.0 / -6.2 | -3.0 / -2.2 |
+| 1 | -10.9 / -10.0 | -6.8 / -5.3 | -7.1 / -6.2 | -3.1 / -2.2 |
+| 1.5 | -10.8 / -9.0 | -7.0 / -6.2 | -7.1 / -6.2 | -3.5 / -2.3 |
+| 2 | -10.9 / -10.1 | -7.0 / -6.2 | -7.1 / -6.2 | -3.6 / -2.2 |
+| 3 | -10.9 / -10.1 | -6.9 / -6.1 | -7.0 / -6.2 | -3.2 / -2.2 |
+| 6 | -11.0 / -10.2 | -7.0 / -6.2 | -7.1 / -6.2 | -3.4 / -2.3 |
+
+`parallel-gaps-fine.json` (`standard`, 4 Signals, 200 trials): at -8 dB the share of Transmissions read whole is 85 % for a gap of 0.5 spacing and 98 to 99.5 % from 0.75 to 3 spacings; at -10 dB none, at -6 dB all.
+
+- Signals disturb one another only when closer than about 0.75 spacing; from 1 spacing (the tones are then orthogonal over a symbol) there is no loss, and no pattern of dips at whole numbers of spacings shows above the noise of the measure (about 0.5 dB). `fast` is the same at every gap down to 0.5. The application uses 1.5 spacings (19 Hz in `standard`, 38 Hz in `fast`, 4.7 Hz in `max-range`), a margin over the 1 of the orthogonality.
+- `parallel-gap-20hz.json` (a fixed gap of 20 Hz) said `fast` was not read at 6 Signals: wrong. The grid stopped at -2 dB, where 95 % was not reached; interpolated, 6 Signals of `fast` read at about -3 dB (50 %) and -2.2 dB (90 %) at every gap.
 
 ## Field trial protocol
 

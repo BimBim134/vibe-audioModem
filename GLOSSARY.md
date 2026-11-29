@@ -61,7 +61,7 @@ Several Signals of the same Preset sent at the same time, side by side in the au
 _Avoid_: multi-carrier, channels, lanes
 
 **Slot**:
-The place of one Signal among Parallel Signals: the width of the Signal plus a gap of about 20 Hz between it and the next one.
+The place of one Signal among Parallel Signals: the width of the Signal plus a gap of one and a half tone spacings between it and the next one.
 _Avoid_: channel, carrier
 
 **Callsign**:
