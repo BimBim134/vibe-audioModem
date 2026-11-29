@@ -59,6 +59,33 @@ function confirmed(button, label, action, warn) {
   };
 }
 
+// The small pictures of the composer: a gauge for the Preset, slanted bars for the Signals side by
+// side, a puzzle piece for the Fragments, a clock for the time on the air. Words go in the tooltips.
+const PICTURES = {
+  puzzle: '<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8H9a2 2 0 1 1 4 0H17V12a2 2 0 1 1 0 4V20H5Z"/></svg>',
+  clock: '<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
+};
+function barsIcon(count) {  // as many slanted bars as Signals, 1 to 8
+  const n = Math.max(1, Math.min(8, Math.round(count) || 1));
+  const width = 4 * n + 6;
+  let bars = "";
+  for (let i = 0; i < n; i++) bars += `<path d="M${4 + 4 * i} 19l4-14"/>`;
+  return `<svg class="pic" viewBox="0 0 ${width} 24" width="${Math.round(width * 0.9)}" height="22" aria-hidden="true">${bars}</svg>`;
+}
+const PRESET_LEVELS = { "max-range": 1, standard: 2, fast: 3 };
+function drawPreset() {  // the dots say how fast: one is the longest range, three the fastest
+  const level = PRESET_LEVELS[$("preset").value] || 2;
+  [...$("preset-dots").children].forEach((dot, i) => dot.classList.toggle("on", i < level));
+  $("preset-pick").title = "Preset: " + $("preset").selectedOptions[0].textContent;
+}
+function drawParallel() { $("parallel-icon").innerHTML = barsIcon(Number($("parallel").value)); }
+function chip(picture, text, title) {
+  const node = element("span", "chip");
+  node.innerHTML = picture;
+  node.appendChild(document.createTextNode(text));
+  node.title = title;
+  return node;
+}
 // The estimate, before sending ------------------------------------------------------------------
 function sendBody() {  // what is estimated is what is sent
   const frequency = $("frequency").value;
@@ -93,12 +120,17 @@ function askEstimate() {
     $("frequency").min = low; $("frequency").max = high;
     if ($("frequency").value === "") $("frequency").placeholder = estimate.default_frequency_hz;
     say("range", low + " to " + high + " Hz");
+    $("send-at").title = "Send at: the frequency of the lowest tone, " + low + " to " + high + " Hz";
     const line = $("estimate");
     const problem = !estimate.fits ? estimate.reason : estimate.frequency_problem;
-    line.className = problem ? "refused" : "";
-    line.textContent = problem || (estimate.fragments + (estimate.fragments > 1 ? " Fragments" : " Fragment") +
-      (estimate.signals > 1 ? " on " + estimate.signals + " Signals" : "") +
-      " · about " + duration(estimate.airtime_seconds) + " on the air · up to " + estimate.max_bytes + " bytes here");
+    if (problem) { line.className = "refused"; line.textContent = problem; line.title = ""; }
+    else {  // pictures, not a sentence: the details are in the tooltips
+      line.className = "facts";
+      line.title = "Up to " + estimate.max_bytes + " bytes here";
+      line.replaceChildren(chip(PICTURES.puzzle, String(estimate.fragments), estimate.fragments + (estimate.fragments > 1 ? " Fragments" : " Fragment")));
+      if (estimate.signals > 1) line.appendChild(chip(barsIcon(estimate.signals), String(estimate.signals), estimate.signals + " Signals side by side"));
+      line.appendChild(chip(PICTURES.clock, duration(estimate.airtime_seconds), "About " + duration(estimate.airtime_seconds) + " on the air"));
+    }
     $("send").disabled = !canSend();
     drawScope();
   }, 250);
@@ -483,6 +515,8 @@ $("preset").addEventListener("change", async () => {
   }
   askEstimate();
 });
+$("preset").addEventListener("change", drawPreset);
+$("parallel").addEventListener("input", drawParallel);
 $("parallel").addEventListener("change", () =>
   act(call("/api/settings", "POST", { parallel_signals: Number($("parallel").value) }), askEstimate, "settings-error"));
 $("callsign").addEventListener("change", () =>
@@ -542,7 +576,7 @@ async function refresh() {
       lastSettings = settings;
       if (document.activeElement !== $("copies")) $("copies").value = state.settings.copies;
       if (document.activeElement !== $("callsign")) $("callsign").value = state.settings.callsign || "";
-      if (document.activeElement !== $("parallel")) $("parallel").value = state.settings.parallel_signals;
+      if (document.activeElement !== $("parallel")) { $("parallel").value = state.settings.parallel_signals; drawParallel(); }
       if (document.activeElement !== $("tx_margin")) $("tx_margin").value = state.settings.tx_margin_ms;
       if (document.activeElement !== $("tx_blanking")) $("tx_blanking").checked = state.settings.tx_blanking;
       if (document.activeElement !== $("lead_in")) $("lead_in").value = state.settings.lead_in_ms;
@@ -552,7 +586,7 @@ async function refresh() {
         else $(id).value = state.settings[name];
       }
       askEstimate();  // the Preset decides the airtime and the range of frequencies
-      if (document.activeElement !== $("preset")) $("preset").value = state.settings.preset;
+      if (document.activeElement !== $("preset")) { $("preset").value = state.settings.preset; drawPreset(); }
       $("input_device").value = state.settings.input_device === null ? "" : state.settings.input_device;
       $("output_device").value = state.settings.output_device === null ? "" : state.settings.output_device;
     }
@@ -569,7 +603,9 @@ async function refresh() {
     $("busy").textContent = coming.length
       ? "A signal is arriving at " + coming.map(hz).join(", ") + ": sending now would talk over it."
       : "";
-    $("send").textContent = coming.length ? "Send anyway" : "Send";
+    const sendLabel = coming.length ? "Send anyway" : "Send";  // the button is a picture: the words are its name
+    $("send").title = sendLabel; $("send").setAttribute("aria-label", sendLabel);
+    $("send").classList.toggle("caution", coming.length > 0);
     if (state.last_error) showError(state.last_error);
     refreshStorage();
     conversationNow = conversation;
@@ -583,6 +619,7 @@ async function refresh() {
 }
 
 fitAll();
+drawPreset(); drawParallel();
 (async () => { fillDevices((await call("/api/devices")).devices); lastSettings = null; refresh(); askEstimate(); grow(); })();
 setInterval(refresh, 1000);
 setInterval(refreshSpectrum, 500);

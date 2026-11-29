@@ -674,3 +674,15 @@ def test_there_is_no_zip_when_nothing_is_kept(tmp_path):
         assert client.get("/api/storage/receptions.zip").status_code == 404
     finally:
         bare.close()
+
+
+def test_the_composer_is_made_of_pictures_with_their_words_in_tooltips(client):
+    page = client.get("/").text
+    composer = page[page.index('<form id="composer"') : page.index("</form>")]
+    for name in ("preset-pick", "preset-dots", "parallel-icon", "send-at", "estimate"):
+        assert f'id="{name}"' in composer
+    assert 'aria-label="Send"' in composer and 'aria-label="Cancel"' in composer
+    # no label in words next to the controls: the words are in the titles
+    assert (
+        ">Preset<" not in composer and ">Signals<" not in composer and ">Send at<" not in composer
+    )

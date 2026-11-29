@@ -42,27 +42,35 @@
     <form id="composer" autocomplete="off">
       <p id="error" class="problem" role="alert"></p>
       <div class="options">
-        <label title="The speed and the range of the Signal. Changing it while listening restarts the listening.">Preset
-          <select id="preset">
+        <span class="chip pick" id="preset-pick" title="Preset">
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/></svg>
+          <span class="dots" id="preset-dots" aria-hidden="true"><b></b><b></b><b></b></span>
+          <select id="preset" aria-label="Preset: speed and range of the Signal">
             <option value="max-range">Slow - Maximum Range (29 Hz)</option>
             <option value="standard" selected>Standard (107 Hz)</option>
             <option value="fast">Fast - Good Conditions (212 Hz)</option>
           </select>
-        </label>
-        <label title="The most Signals sent side by side, each with some of the Fragments of a long Message. 1: one after another.">Signals
+        </span>
+        <label class="chip" title="Parallel Signals, at most: the Fragments of a long Message go out side by side. 1: one after another.">
+          <span id="parallel-icon" aria-hidden="true"></span>
           <input id="parallel" class="narrow" type="number" min="1" max="8" value="1" aria-label="Parallel Signals, at most">
         </label>
-        <label class="send-at">Send at
-          <input id="frequency" class="wide" type="number" step="any" aria-describedby="range">
-          Hz <span id="range"></span>
+        <label class="chip" id="send-at" title="Send at: the frequency of the lowest tone of the Signal">
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19v-3"/><path d="M10 19v-6"/><path d="M14 19v-9"/><path d="M18 19V7"/></svg>
+          <input id="frequency" class="wide" type="number" step="any" aria-label="Send at, in Hz" aria-describedby="range">
+          <span class="unit" aria-hidden="true">Hz</span><span id="range" class="sr"></span>
         </label>
       </div>
       <div class="line">
         <textarea id="text" rows="1" placeholder="Write a message" aria-label="Message"></textarea>
-        <button id="send" class="primary" type="submit">Send</button>
-        <button id="cancel" type="button" hidden>Cancel</button>
+        <button id="send" class="round primary" type="submit" title="Send" aria-label="Send">
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11-11"/><path d="M21 3l-6.5 18a.55.55 0 0 1-1 0l-3.5-7l-7-3.5a.55.55 0 0 1 0-1z"/></svg>
+        </button>
+        <button id="cancel" class="round" type="button" title="Cancel" aria-label="Cancel" hidden>
+          <svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        </button>
       </div>
-      <p id="estimate" aria-live="polite"></p>
+      <div id="estimate" class="facts" aria-live="polite"></div>
       <p id="busy" class="busy" role="status" hidden></p>
     </form>
   </section>

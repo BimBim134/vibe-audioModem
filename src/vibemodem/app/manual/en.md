@@ -56,7 +56,20 @@ The application runs on your computer only and serves its page on `127.0.0.1`: n
 - **Top bar.** The listening state, **Listen** / **Stop listening**, **Settings**, **Manual** (also F1) and the power button, which quits the application.
 - **Spectrum and waterfall.** What the sound card hears, from 300 to 2,700 Hz. The waterfall shows the last minute, newest at the top. A Signal shows as a bright line.
 - **Conversation.** The Messages sent (right) and received (left), in time order, with how each was received. Above it, filters, and the **Export CSV** link.
-- **Composer.** The **Preset**, the number of **Signals** in parallel (at most), the frequency to send at, the text, **Send** and, while sending, **Cancel**.
+- **Composer.** Pictures, with their names in the tooltips (hover them), above and below the text box:
+
+| Picture | Meaning |
+| :-- | :-- |
+| Gauge with dots | The **Preset**: one dot is the longest range, three the fastest. Click to choose; changing it while listening restarts the listening |
+| Slanted bars and a number | **Parallel Signals**, at most (see [Parallel Signals](#parallel)) |
+| Rising bars, a number and Hz | **Send at**: the frequency of the lowest tone of the Signal |
+| Paper plane | **Send**. It becomes **Send anyway** (outlined) while a Signal is arriving |
+| Square | **Cancel**, while sending |
+| Puzzle piece and a number | How many **Fragments** the text makes |
+| Slanted bars and a number, under the text | How many **Signals** will be used |
+| Clock and a time | The time **on the air**. The tooltip of the line says how many bytes the Preset allows |
+
+A text that cannot be sent (too long, a frequency out of range) is told in words under the text box.
 
 ## Connect a radio { #radio }
 

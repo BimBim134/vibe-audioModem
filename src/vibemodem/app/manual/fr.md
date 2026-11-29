@@ -56,7 +56,20 @@ L'application tourne sur votre ordinateur seulement et sert sa page sur `127.0.0
 - **Barre du haut.** L'état de l'écoute, **Listen** / **Stop listening**, **Settings**, **Manual** (aussi F1) et le bouton marche/arrêt, qui quitte l'application.
 - **Spectre et cascade.** Ce qu'entend la carte son, de 300 à 2 700 Hz. La cascade montre la dernière minute, le plus récent en haut. Un Signal apparaît comme une ligne brillante.
 - **Conversation.** Les Messages envoyés (à droite) et reçus (à gauche), dans l'ordre du temps, avec la façon dont chacun a été reçu. Au-dessus : les filtres et le lien **Export CSV**.
-- **Zone d'envoi.** Le **Preset**, le nombre de **Signals** en parallèle (au plus), la fréquence d'émission, le texte, **Send** et, pendant l'envoi, **Cancel**.
+- **Zone d'envoi.** Des images, dont les noms sont dans les info-bulles (survolez-les), au-dessus et au-dessous du texte :
+
+| Image | Signification |
+| :-- | :-- |
+| Jauge avec des points | Le **Preset** : un point, la plus longue portée ; trois, le plus rapide. Cliquez pour choisir ; le changer en écoutant redémarre l'écoute |
+| Barres obliques et un nombre | **Parallel Signals**, au plus (voir [Signaux en parallèle](#parallel)) |
+| Barres montantes, un nombre et Hz | **Send at** : la fréquence de la tonalité la plus basse du Signal |
+| Avion en papier | **Send**. Il devient **Send anyway** (contour seul) quand un Signal arrive |
+| Carré | **Cancel**, pendant l'envoi |
+| Pièce de puzzle et un nombre | Le nombre de **Fragments** du texte |
+| Barres obliques et un nombre, sous le texte | Le nombre de **Signaux** qui seront utilisés |
+| Horloge et une durée | Le temps **à l'antenne**. L'info-bulle de la ligne donne le nombre d'octets que le Preset permet |
+
+Un texte qui ne peut pas être envoyé (trop long, fréquence hors plage) est dit en toutes lettres sous la zone de saisie.
 
 ## Brancher une radio { #radio }
 
