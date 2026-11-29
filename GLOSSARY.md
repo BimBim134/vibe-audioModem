@@ -56,6 +56,14 @@ _Avoid_: beep, beeper
 The receiver ignoring the sound while the station is transmitting, and for a short margin after the end of playback, so that a station's own Transmission, heard back through its audio interface, is not shown as a received Message.
 _Avoid_: mute, echo cancellation
 
+**Parallel Signals**:
+Several Signals of the same Preset sent at the same time, side by side in the audio band, each carrying some of the Frames of one Transmission. The number used is adaptive: as many as the operator allows, but no more than there are Frames to send or slots in the band. The receiver reads them as it reads any Signals and the Message is put back together as usual.
+_Avoid_: multi-carrier, channels, lanes
+
+**Slot**:
+The place of one Signal among Parallel Signals: the width of the Signal plus a gap of about 20 Hz between it and the next one.
+_Avoid_: channel, carrier
+
 **Callsign**:
 The amateur radio call sign of the station that sends a Message. For now the application adds it in front of the text of each Message the operator sends, from a setting; the protocol does not carry it as a field of its own, which is to be reviewed when the protocol is reworked.
 _Avoid_: identifier, name

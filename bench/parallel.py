@@ -1,9 +1,11 @@
-"""Several Signals side by side: does today's receiver read them, and what does each cost?
+"""Several Signals side by side: what does each cost, with the receiver of the application?
 
 N Frames, each with a different Message, are sent at the same time at separate places of the
 audio band with a Preset that exists today, and summed. The receiver is the one of the
-application, with no change. The SNR is that of the noise against the power of one Signal alone
-(`P1`), so the cost of sharing the transmitter shows as a shift of the threshold:
+application (which looks for up to `parallel.MAX_SIGNALS` Signals at once; a first run, with the
+cap lifted by a subclass, gave the same results). The SNR is that of the noise against the power
+of one Signal alone (`P1`), so the cost of sharing the transmitter shows as a shift of the
+threshold:
 
 - `power`: the sum has the power of one Signal (each gets 1 / N of it, no clipping): the best
   case, a transmitter with room to spare in its peaks;
@@ -31,33 +33,17 @@ from vibemodem.core import presets
 from vibemodem.core.mfsk import SAMPLE_RATE, Waveform
 from vibemodem.core.turbo_modem import TurboModem
 
-MAX_SIGNALS = 8  # of the receiver of the bench; see `SeveralSignalsModem`
 POLICIES = ("power", "clip", "peak")
-GUARD_SPACINGS = 6  # tone spacings kept free between two Signals
+GAP_HZ = 20.0  # between the highest tone of a Signal and the lowest tone of the next
 CENTRE_HZ = 1500.0
 
 
-class SeveralSignalsModem(TurboModem):
-    """The modem of the application, but looking for more Signals at once than it does today.
-
-    The application looks for as many Signals as Frames that would fill the recording, and a
-    couple more (at least 3): enough for Frames one after another, but not for Signals side by
-    side. This is the one thing changed, and the first thing the feature would have to change.
-    """
-
-    def _find(self, samples):
-        found = self.waveform.find_signals(
-            samples, max_candidates=MAX_SIGNALS, band_hz=self.search_band_hz
-        )
-        return [self.waveform.refine(samples, candidate) for candidate in found]
-
-
-def slot_first_tones(preset: str, count: int) -> list[float]:
+def slot_first_tones(preset: str, count: int, gap_hz: float = GAP_HZ) -> list[float]:
     """The lowest tone of each of `count` Signals, in slots one next to the other and centred in
-    the band, each slot the width of the Signal plus a guard."""
+    the band, each slot the width of the Signal plus a gap."""
     profile = presets.profile(preset)
     waveform = Waveform(profile.tones, profile.symbol_ms / 1000)
-    slot = waveform.occupied_hz + GUARD_SPACINGS * waveform.spacing_hz
+    slot = waveform.occupied_hz + gap_hz
     span = (count - 1) * slot + waveform.occupied_hz
     first = CENTRE_HZ - span / 2
     return [round(first + index * slot, 1) for index in range(count)]
@@ -89,7 +75,7 @@ class Job:
     seed: int
     max_lead_in_s: float
     tail_s: float
-    wide_search: bool = True  # False: the receiver as it is, with its cap of Signals
+    gap_hz: float = GAP_HZ
 
 
 def run_trial(modems: list[TurboModem], job: Job, snr_db: float, number: int) -> int:
@@ -114,10 +100,8 @@ def run_trial(modems: list[TurboModem], job: Job, snr_db: float, number: int) ->
 
 def measure(job: Job) -> dict:
     modems = [
-        (SeveralSignalsModem if job.wide_search else TurboModem)(
-            preset=job.preset, first_tone_hz=first
-        )
-        for first in slot_first_tones(job.preset, job.count)
+        TurboModem(preset=job.preset, first_tone_hz=first)
+        for first in slot_first_tones(job.preset, job.count, job.gap_hz)
     ]
     points, shares = [], []
     for snr_db in job.snr_db_values:
@@ -127,7 +111,7 @@ def measure(job: Job) -> dict:
         shares.append(sum(counts) / (job.count * job.trials))
     return {
         **asdict(job),
-        "first_tones_hz": slot_first_tones(job.preset, job.count),
+        "first_tones_hz": slot_first_tones(job.preset, job.count, job.gap_hz),
         "thresholds_db": {
             str(level): success_threshold(points, level) for level in (0.95, 0.9, 0.8)
         },
@@ -161,16 +145,14 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--max-lead-in-s", type=float, default=10.0)
     parser.add_argument("--tail-s", type=float, default=1.0)
-    parser.add_argument(
-        "--as-is", action="store_true", help="the receiver with its cap of Signals, unchanged"
-    )
+    parser.add_argument("--gap-hz", type=float, default=GAP_HZ, help="between two Signals")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args(argv)
     grid = snr_grid(args.snr_from, args.snr_to, args.snr_step)
     jobs = [
         Job(preset, count, policy, scenario, grid, args.trials, args.seed,
-            args.max_lead_in_s, args.tail_s, not args.as_is)
+            args.max_lead_in_s, args.tail_s, args.gap_hz)
         for preset in args.presets for scenario in args.scenarios
         for count in args.counts for policy in (args.policies if count > 1 else ["power"])
     ]  # fmt: skip

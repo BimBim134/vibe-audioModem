@@ -287,6 +287,27 @@ Wide M-FSK waveforms (16 to 64 tones) at the airtime of `standard`, then the sho
 - The place of the Signal does: `standard` goes from -28 dB (bottom of the band) to -12 dB (top) on FM discriminator noise, and from -10 dB to -20 dB on 1 / f noise.
 - At -10 dB, 8 tones of 20 ms give about 40 useful bit/s (3.4 s per Frame, 418 Hz), twice `fast`; each doubling of speed costs about 2 dB, and shorter symbols buy more speed per dB than a bigger alphabet.
 
+## Several Signals side by side (ticket #64)
+
+N Frames with different Messages, summed and sent at once at separate places of the band, read by the receiver of the application. `python -m bench.parallel --presets standard fast --counts 1 2 3 4 6 --gap-hz 20 ...`; files in `docs/measurements/parallel/`. White noise, threshold at 95 % against the power of **one** Signal, 40 trials per point, steps of 2 dB (about 1 dB of uncertainty). Policies: `power` (the sum has the power of one Signal), `clip` (the same, clipped at the peak of one Signal, as a limiter) and `peak` (each Signal at 1 / N of the amplitude).
+
+`parallel.json` (gap of 6 tone spacings, all three policies):
+
+| Signals | standard power / clip / peak | fast power / clip / peak |
+| --: | :-- | :-- |
+| 1 | -16 | -12 |
+| 2 | -12 / -12 / -10 | -10 / -8 / -6 |
+| 3 | -10 / -10 / -6 | -8 / -6 / -2 |
+| 4 | -8 / -8 / -2 | -6 / -4 / not reached |
+| 6 | -6 / -6 / not reached | -4 / -2 / not reached |
+
+`parallel-gap-20hz.json` (gap of 20 Hz, `clip`): standard -12, -8, -8, -4 for 2, 3, 4 and 6 Signals; fast -8, -6, -4 and not reached.
+
+- N Signals cost about 10 log10 N dB at the power of one (a little more on `standard`): the price of any other way to go N times faster (`fast` with 2 Signals, -10 dB, like 8 tones of 20 ms of #55).
+- Scaling each Signal to 1 / N to keep the peak costs 20 log10 N: not to be done. The clipping of the sum costs 0 to 2 dB.
+- The receiver reads Signals side by side with no interference cancellation, as long as its cap of candidates (3 before) allows it.
+- With a gap of 20 Hz, up to 4 Signals are as good as with a wide gap (standard 3 Signals lose 2 dB); 6 Signals of `fast`, whose tones are 25 Hz apart, are lost.
+
 ## Field trial protocol
 
 1. On the receiving computer: Settings, Advanced settings, switch "Keep" on (clear the stored

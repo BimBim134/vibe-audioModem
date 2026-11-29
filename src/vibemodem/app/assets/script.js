@@ -95,6 +95,7 @@ function askEstimate() {
     const problem = !estimate.fits ? estimate.reason : estimate.frequency_problem;
     line.className = problem ? "refused" : "";
     line.textContent = problem || (estimate.fragments + (estimate.fragments > 1 ? " Fragments" : " Fragment") +
+      (estimate.signals > 1 ? " on " + estimate.signals + " Signals" : "") +
       " · about " + duration(estimate.airtime_seconds) + " on the air · up to " + estimate.max_bytes + " bytes here");
     $("send").disabled = !canSend();
     drawScope();
@@ -449,6 +450,8 @@ for (const id of ["frequency"]) {
 }
 $("copies").addEventListener("change", () =>
   act(call("/api/settings", "POST", { copies: Number($("copies").value) }), null, "settings-error"));
+$("parallel").addEventListener("change", () =>
+  act(call("/api/settings", "POST", { parallel_signals: Number($("parallel").value) }), askEstimate, "settings-error"));
 $("callsign").addEventListener("change", () =>
   act(call("/api/settings", "POST", { callsign: $("callsign").value.trim() || null }), null, "settings-error"));
 $("tx_margin").addEventListener("change", () =>
@@ -504,6 +507,7 @@ async function refresh() {
       lastSettings = settings;
       if (document.activeElement !== $("copies")) $("copies").value = state.settings.copies;
       if (document.activeElement !== $("callsign")) $("callsign").value = state.settings.callsign || "";
+      if (document.activeElement !== $("parallel")) $("parallel").value = state.settings.parallel_signals;
       if (document.activeElement !== $("tx_margin")) $("tx_margin").value = state.settings.tx_margin_ms;
       if (document.activeElement !== $("lead_in")) $("lead_in").value = state.settings.lead_in_ms;
       for (const [name, [id]] of Object.entries(pttFields)) {

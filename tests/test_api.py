@@ -90,7 +90,7 @@ def test_the_settings_are_read_and_changed_as_a_whole(client):
     changed = client.post("/api/settings", json={"preset": "fast", "output_device": "radio"})
     assert changed.json() == {
         "preset": "fast", "input_device": None, "output_device": "radio", "copies": 1,
-        "callsign": None, "tx_margin_ms": 250, "lead_in_ms": 0, 
+        "callsign": None, "tx_margin_ms": 250, "lead_in_ms": 0, "parallel_signals": 1,
         "ptt": False, "ptt_host": "127.0.0.1", "ptt_port": 4532, "ptt_before_ms": 100,
         "ptt_after_ms": 100
     }  # fmt: skip
@@ -586,3 +586,15 @@ def test_the_history_is_exported_as_a_csv_file_and_can_be_cleared(tmp_path):
 
 def test_without_a_history_the_export_is_the_header_only(client):
     assert client.get("/api/history.csv").content.count(b"\n") == 1
+
+
+def test_the_number_of_parallel_signals_is_a_setting_and_the_estimate_tells_how_many_are_used(
+    client,
+):
+    assert (
+        client.post("/api/settings", json={"parallel_signals": 3}).json()["parallel_signals"] == 3
+    )
+    assert client.post("/api/settings", json={"parallel_signals": 9}).status_code == 422
+    assert client.post("/api/settings", json={"preset": "fast"}).status_code == 200
+    estimate = client.post("/api/estimate", json={"text": "x" * 85}).json()
+    assert estimate["signals"] == 3

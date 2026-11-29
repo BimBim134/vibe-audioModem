@@ -21,6 +21,7 @@ from vibemodem.app.service import (
     SettingsError,
 )
 from vibemodem.core.message import MAX_MESSAGE_BYTES
+from vibemodem.core.parallel import MAX_SIGNALS
 from vibemodem.core.spectrum import BAND_HZ, BIN_HZ
 from vibemodem.core.transmission import MAX_COPIES, MessageTooLong
 from vibemodem.io.audio import AudioError, AudioLibraryUnavailableError
@@ -65,6 +66,7 @@ class SettingsRequest(BaseModel):
     callsign: str | None = None
     tx_margin_ms: int | None = Field(None, ge=0, le=MAX_TX_MARGIN_MS)
     lead_in_ms: int | None = Field(None, ge=0, le=MAX_LEAD_IN_MS)
+    parallel_signals: int | None = Field(None, ge=1, le=MAX_SIGNALS)
     ptt: bool | None = None
     ptt_host: str | None = None
     ptt_port: int | None = Field(None, ge=1, le=65_535)

@@ -81,6 +81,14 @@ With **Repetitions** above 1, every Fragment is sent several times, in another o
 
 If a Signal is arriving, a line says so and **Send** becomes **Send anyway**. It only warns: on a shared channel, wait for the end of the other station, but nothing stops you from sending.
 
+### Parallel Signals { #parallel }
+
+A long Message takes one Frame (7 to 54 s, by Preset) for each Fragment. With **Parallel Signals** above 1, the Frames of a Transmission go out **side by side**: several Signals of the same Preset, about 20 Hz apart, in the middle of the audio band, each carrying some of the Fragments. The receiver reads them all at once and puts the Message back together.
+
+The number of Signals is adaptive: as many as you allow, but never more than there are Frames to send (a short Message always goes out on one Signal, at full sensitivity). The line under the text says how many Signals will be used and the time on the air. If you set **Send at**, the first Signal starts there and the others go up from it.
+
+**The price:** the transmitter has a fixed power, shared between the Signals, so each one is weaker. In the bench simulations two Signals cost about 3 dB, four about 6 dB (a little more on `standard`); it is the same price as a faster Preset. From five or six Signals the Signals start to disturb one another. Raise the number for a long Message when the channel is good, and keep it at 1 when it is poor. The radio's limiter may cost a little more: this has to be tried on real radios.
+
 ## Receive { #receive }
 
 Press **Listen**. The application listens to the input, finds the Preambles and decodes the Frames. The Preset must be the one the other station uses: it is chosen in the settings, and cannot change while listening.
@@ -105,6 +113,7 @@ Open **Settings**. **Apply** is needed for the Preset and the devices. The other
 | **Audio device — Input / Output** | default | The sound card used. A device that is not there at the next start is ignored and kept for when it is back. |
 | **Preset** | Standard | See [How it works](#how-it-works). The other station must use the same. |
 | **Repetitions** | 1 (1 to 8) | How many times the Message is sent. |
+| **Parallel Signals** | 1 (1 to 8) | The most Signals sent side by side. See [Parallel Signals](#parallel). |
 
 ### Advanced
 

@@ -81,6 +81,14 @@ Avec **Repetitions** au-dessus de 1, chaque Fragment est envoyé plusieurs fois,
 
 Si un Signal est en train d'arriver, une ligne le dit et **Send** devient **Send anyway**. C'est seulement un avertissement : sur un canal partagé, attendez la fin de l'autre station, mais rien ne vous empêche d'envoyer.
 
+### Signaux en parallèle { #parallel }
+
+Un long Message demande une Trame (de 7 à 54 s, selon le Preset) par Fragment. Avec **Parallel Signals** au-dessus de 1, les Trames d'une Transmission partent **côte à côte** : plusieurs Signaux du même Preset, espacés d'environ 20 Hz, au milieu de la bande audio, chacun portant une partie des Fragments. Le récepteur les lit tous à la fois et reconstitue le Message.
+
+Le nombre de Signaux est adaptatif : autant que vous en autorisez, mais jamais plus que de Trames à envoyer (un Message court part toujours sur un seul Signal, à pleine sensibilité). La ligne sous le texte indique combien de Signaux seront utilisés et la durée à l'antenne. Si vous réglez **Send at**, le premier Signal commence là et les autres montent à partir de lui.
+
+**Le prix :** l'émetteur a une puissance fixe, partagée entre les Signaux, donc chacun est plus faible. Dans les simulations du banc, deux Signaux coûtent environ 3 dB et quatre environ 6 dB (un peu plus sur `standard`) : c'est le même prix qu'un Preset plus rapide. À partir de cinq ou six Signaux, ils commencent à se gêner. Augmentez le nombre pour un long Message quand le canal est bon, et gardez 1 quand il est mauvais. Le limiteur de la radio peut coûter un peu plus : cela reste à essayer sur de vraies radios.
+
 ## Recevoir { #receive }
 
 Appuyez sur **Listen**. L'application écoute l'entrée, trouve les Préambules et décode les Trames. Le Preset doit être celui de l'autre station : il se choisit dans les réglages et ne peut pas changer pendant l'écoute.
@@ -105,6 +113,7 @@ Ouvrez **Settings**. **Apply** est nécessaire pour le Preset et les appareils. 
 | **Audio device — Input / Output** | par défaut | La carte son utilisée. Un appareil absent au démarrage suivant est ignoré et gardé pour son retour. |
 | **Preset** | Standard | Voir [Fonctionnement](#how-it-works). L'autre station doit utiliser le même. |
 | **Repetitions** | 1 (de 1 à 8) | Combien de fois le Message est envoyé. |
+| **Parallel Signals** | 1 (de 1 à 8) | Le plus de Signaux envoyés côte à côte. Voir [Signaux en parallèle](#parallel). |
 
 ### Advanced
 

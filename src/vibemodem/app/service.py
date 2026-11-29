@@ -25,7 +25,7 @@ from vibemodem.app.history import LOADED, History, as_conversation_item, csv_of
 from vibemodem.app.receiver import Receiver
 from vibemodem.app.settings_file import SettingsFile
 from vibemodem.app.store import ReceptionStore
-from vibemodem.core import mfsk, presets
+from vibemodem.core import mfsk, parallel, presets
 from vibemodem.core.coded_modem import SAMPLE_RATE
 from vibemodem.core.message import Fragment, fragment_count, random_message_id
 from vibemodem.core.transmission import (
@@ -34,6 +34,7 @@ from vibemodem.core.transmission import (
     lead_in,
     max_message_bytes,
     transmit,
+    transmit_parallel,
 )
 from vibemodem.core.turbo_modem import TurboModem
 from vibemodem.io.audio import Audio, AudioError, DeviceInfo, find_device
@@ -46,7 +47,7 @@ DEFAULT_LIMIT_MB = 200
 DEFAULT_TX_MARGIN_MS = 250  # of silence after the end of playback, besides the output latency
 MAX_TX_MARGIN_MS = 10_000
 MAX_LEAD_IN_MS = 5_000
-MAX_SENDING_MODEMS = 8  # one per Preset and frequency recently sent at
+MAX_SENDING_MODEMS = 16  # one per Preset and frequency recently sent at: a lane each
 JOIN_SECONDS = 10.0  # for the thread that plays a Transmission, once it has been told to stop
 
 
@@ -82,10 +83,23 @@ def check_lead_in(lead_in_ms: int) -> None:
         raise ValueError(f"the Lead-in must be a whole number of ms, 0 to {MAX_LEAD_IN_MS}")
 
 
+def check_parallel(count: int) -> None:
+    if (
+        not isinstance(count, int)
+        or isinstance(count, bool)
+        or not 1 <= count <= parallel.MAX_SIGNALS
+    ):
+        raise ValueError(
+            "the number of parallel Signals must be a whole number from 1 to "
+            f"{parallel.MAX_SIGNALS}"
+        )
+
+
 # Settings with one value to check, and that can change at any time, even while listening.
 CHECKED = {
     "tx_margin_ms": check_margin,
     "lead_in_ms": check_lead_in,
+    "parallel_signals": check_parallel,
     "ptt": ptt_module.check_flag,
     "ptt_host": ptt_module.check_host,
     "ptt_port": ptt_module.check_port,
@@ -103,6 +117,7 @@ class Settings:
     callsign: str | None = None
     tx_margin_ms: int = DEFAULT_TX_MARGIN_MS
     lead_in_ms: int = 0
+    parallel_signals: int = 1  # the most Signals side by side; 1: one after another
     ptt: bool = False
     ptt_host: str = ptt_module.DEFAULT_HOST
     ptt_port: int = ptt_module.DEFAULT_PORT
@@ -116,6 +131,7 @@ class Sent:
     fragments: int
     copies: int
     airtime_seconds: float
+    signals: int = 1
 
 
 @dataclass(frozen=True)
@@ -131,6 +147,7 @@ class Estimate:
     default_frequency_hz: float
     frequency_problem: str | None
     signal_width_hz: float  # from the lowest tone to the highest
+    signals: int = 1  # side by side: Frames are dealt to as many Signals as the setting allows
 
 
 class ModemService:
@@ -375,6 +392,7 @@ class ModemService:
         with self._lock:
             preset = self._settings.preset
             lead_in_seconds = self._settings.lead_in_ms / 1000
+            wanted_signals = self._settings.parallel_signals
             length += len(callsign_module.prefix(self._settings.callsign))
             if preset not in self._frame_samples:  # a modem of its own: nobody else uses it
                 probe = self._make_modem(preset=preset)
@@ -384,9 +402,12 @@ class ModemService:
         reason = explain_refusal(length, preset, copies, samples)
         profile = presets.profile(preset)
         fragments = fragment_count(length)
+        usable = frequency_hz if self._frequency_problem(preset, frequency_hz) is None else None
+        signals = parallel.signals_for(preset, fragments * copies, wanted_signals, usable)
+        frames_in_a_lane = -(-fragments * copies // signals)
         return Estimate(
             fragments=fragments,
-            airtime_seconds=fragments * copies * samples / SAMPLE_RATE + lead_in_seconds,
+            airtime_seconds=frames_in_a_lane * samples / SAMPLE_RATE + lead_in_seconds,
             max_bytes=max_message_bytes(samples / SAMPLE_RATE, copies),
             fits=reason is None,
             reason=reason,
@@ -394,6 +415,7 @@ class ModemService:
             default_frequency_hz=mfsk.FIRST_TONE_HZ,
             frequency_problem=self._frequency_problem(preset, frequency_hz),
             signal_width_hz=(profile.tones - 1) * 1000 / profile.symbol_ms,
+            signals=signals,
         )
 
     def selftest(self) -> bool:
@@ -452,19 +474,29 @@ class ModemService:
                 self._settings.ptt_before_ms / 1000,
                 self._settings.ptt_after_ms / 1000,
             )
-            preset, device, last_id, lead_in_ms = (
+            preset, device, last_id, lead_in_ms, wanted_signals = (
                 self._settings.preset,
                 self._settings.output_device,
                 self._last_id,
                 self._settings.lead_in_ms,
+                self._settings.parallel_signals,
             )
         try:
-            modem = self._sending_modem(preset, frequency_hz)
+            check_copies(copies)
+            frames = fragment_count(len(data)) * copies
+            signals = parallel.signals_for(preset, frames, wanted_signals, frequency_hz)
+            firsts = parallel.slot_first_tones(preset, signals, frequency_hz)
             msg_id = random_message_id(last_id)
-            sound = transmit(modem, data, preset, msg_id=msg_id, copies=copies)
+            if signals == 1:
+                modem = self._sending_modem(preset, frequency_hz)
+                sound = transmit(modem, data, preset, msg_id=msg_id, copies=copies)
+            else:  # the Frames go out side by side, a Signal each, from the same start
+                modems = [self._sending_modem(preset, first) for first in firsts]
+                sound = transmit_parallel(modems, data, preset, msg_id=msg_id, copies=copies)
+            lowest_hz = float(frequency_hz or firsts[0])
             if lead_in_ms:  # before the first Preamble, as loud as the Signal
                 tone = lead_in(
-                    float(frequency_hz or mfsk.FIRST_TONE_HZ),
+                    lowest_hz,
                     lead_in_ms,
                     level=float(np.abs(sound).max()),
                 )
@@ -482,16 +514,20 @@ class ModemService:
                     status="sending",
                     fragments=fragment_count(len(data)),
                     copies=copies,
-                    frequency_hz=float(frequency_hz or mfsk.FIRST_TONE_HZ),
+                    frequency_hz=lowest_hz,
                     airtime_seconds=sound.size / SAMPLE_RATE,
+                    signals=signals,
                 )
                 self._sent_log.append(entry)
                 log.info(
-                    "sending Message %d: preset %s, %d Fragments, %d copies, %.0f Hz, %.1f s",
+                    "sending Message %d: preset %s, %d Fragments, %d copies, %d Signal%s, "
+                    "%.0f Hz, %.1f s",
                     entry.id,
                     preset,
                     entry.fragments,
                     copies,
+                    signals,
+                    "" if signals == 1 else "s",
                     entry.frequency_hz,
                     entry.airtime_seconds,
                 )
@@ -511,6 +547,7 @@ class ModemService:
             fragments=fragment_count(len(data)),
             copies=copies,
             airtime_seconds=sound.size / SAMPLE_RATE,
+            signals=signals,
         )
 
     def _sending_modem(self, preset: str, frequency_hz: float | None):
@@ -746,6 +783,7 @@ class ModemService:
                 "fragments": entry.fragments,
                 "copies": entry.copies,
                 "airtime_seconds": entry.airtime_seconds,
+                "signals": entry.signals,
                 "error": entry.error,
             },
         )

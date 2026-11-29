@@ -25,6 +25,7 @@ from vibemodem.core.message import (
     split,
 )
 from vibemodem.core.modem import Modem
+from vibemodem.core.parallel import mix, share_frames
 
 MAX_COPIES = 8
 MAX_TRANSMISSION_SECONDS = 30 * 60
@@ -145,6 +146,37 @@ def transmit(
     frames += [modem.modulate(fragment.pack(), preset) for fragment in fragments[1:]]
     order = [i for copy in range(copies) for i in _sending_order(count, copy, copies)]
     return np.concatenate([frames[index] for index in order])
+
+
+def transmit_parallel(
+    modems: list[Modem], message: bytes, preset: str, *, msg_id: int, copies: int = 1
+) -> np.ndarray:
+    """The audio of a Transmission whose Frames go out side by side: one lane for each modem (each
+    built for its own place in the band), the Frames dealt to them in turn, the lanes summed.
+
+    With one modem it is what `transmit` makes.
+    """
+    if not modems:
+        raise ValueError("at least one modem is needed")
+    check_copies(copies)
+    if reason := _too_many_fragments(len(message)):
+        raise MessageTooLong(reason)
+    count = fragment_count(len(message))
+    fragments = split(message, msg_id)
+    first = modems[0].modulate(fragments[0].pack(), preset)
+    if reason := explain_refusal(len(message), preset, copies, first.size):
+        raise MessageTooLong(reason)
+    order = [i for copy in range(copies) for i in _sending_order(count, copy, copies)]
+    lanes = []
+    for modem, lane in zip(modems, share_frames(order, len(modems)), strict=False):
+        if not lane:
+            continue  # more modems than Frames: the spare ones stay silent
+        made: dict[int, np.ndarray] = {}
+        for index in lane:
+            if index not in made:
+                made[index] = modem.modulate(fragments[index].pack(), preset)
+        lanes.append(np.concatenate([made[index] for index in lane]))
+    return mix(lanes)
 
 
 LEAD_IN_RAMP_SECONDS = 0.005  # so that the tone starts and ends without a click
