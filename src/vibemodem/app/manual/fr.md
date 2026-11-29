@@ -117,7 +117,7 @@ Ouvrez **Settings**. **Apply** est nécessaire pour les appareils. Les autres r�
 
 | Réglage | Défaut | Ce qu'il fait |
 | :-- | :-- | :-- |
-| **Listening band — From / To** | vide | Seuls les Signaux **entièrement dans** cette bande sont lus. Servez-vous-en pour écarter le bruit basse fréquence d'une radio, ou pour choisir la partie de l'audio où se tient la conversation. Elle agit à la passe suivante, même pendant l'écoute. Vide : tout. Elle n'est pas gardée d'une session à l'autre. |
+| **Listening band — From / To** | vide | Seuls les Signaux **entièrement dans** cette bande sont lus. Servez-vous-en pour écarter le bruit basse fréquence d'une radio, ou pour choisir la partie de l'audio où se tient la conversation. Elle agit à la passe suivante, même pendant l'écoute. Vide : tout. **Une seule valeur suffit** : l'autre est le bord de l'audio (300 Hz pour *From*, 2 700 Hz pour *To*). **Reset** retire la bande. Elle n'est pas gardée d'une session à l'autre. |
 | **Lead-in — Length** | 0 ms (0 à 5 000) | Une tonalité avant le Préambule. Voir [Lead-in](#lead-in-blanking). |
 | **Push to talk** | désactivé | Commande la radio par Hamlib. Voir [PTT](#ptt). |
 | **TX blanking — Blank while sending / Margin** | activé, 250 ms (0 à 10 000) | Ignore l'entrée pendant l'émission et la marge qui suit. Voir [TX blanking](#lead-in-blanking). |

@@ -402,6 +402,10 @@ const bandHz = (id) => ($(id).value === "" ? null : Number($(id).value));
 // application's band back in the first one while the second is being typed.
 let bandEdited = false;
 for (const id of ["band-low", "band-high"]) $(id).addEventListener("input", () => { bandEdited = true; });
+$("band-reset").onclick = () => {
+  for (const id of ["band-low", "band-high"]) $(id).value = "";
+  act(call("/api/band", "POST", { low_hz: null, high_hz: null }), () => { bandEdited = false; }, "settings-error");
+};
 $("band-set").onclick = () => act(call("/api/band", "POST", { low_hz: bandHz("band-low"), high_hz: bandHz("band-high") }), () => { bandEdited = false; }, "settings-error");
 $("keep").onchange = () => act(call("/api/storage", "POST", { keep: $("keep").checked }), refreshStorage, "settings-error");
 $("limit").onchange = () => act(call("/api/storage", "POST", { limit_mb: Number($("limit").value) }), refreshStorage, "settings-error");

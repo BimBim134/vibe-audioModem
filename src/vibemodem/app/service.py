@@ -369,19 +369,20 @@ class ModemService:
     def set_search_band(
         self, low_hz: float | None, high_hz: float | None
     ) -> tuple[float, float] | None:
-        """Hear only the Signals entirely inside a band of audio; (None, None): all of it.
-        It applies at the next decoding pass, also while listening."""
+        """Hear only the Signals entirely inside a band of audio; (None, None): all of it. With
+        one frequency, the band goes from it (or up to it) to the edge of the audio. It applies at
+        the next decoding pass, also while listening."""
         if low_hz is None and high_hz is None:
             band = None
         else:
-            if low_hz is None or high_hz is None:
-                raise SettingsError("give both frequencies of the band, or neither")
+            low, high = mfsk.SEARCH_BAND_HZ
+            low_hz = low if low_hz is None else low_hz
+            high_hz = high if high_hz is None else high_hz
             for value in (low_hz, high_hz):
                 if isinstance(value, bool) or not isinstance(value, int | float):
                     raise SettingsError(
                         f"the frequencies of the band are numbers of Hz, got {value!r}"
                     )
-            low, high = mfsk.SEARCH_BAND_HZ
             if not low <= low_hz <= high or not low <= high_hz <= high:
                 raise SettingsError(f"the band must lie in {low:g} to {high:g} Hz")
             if low_hz >= high_hz:

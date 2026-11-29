@@ -101,9 +101,9 @@
   <section id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
     <div class="group">
       <h3>Listening band</h3>
-      <label class="field limit" title="Only Signals entirely inside this band are read."><span>From</span><span class="limit-control"><input id="band-low" type="number" min="300" max="2700" step="10" placeholder="300"><span>Hz</span></span></label>
+      <label class="field limit" title="Only Signals entirely inside this band are read. Leave one empty to go to the edge of the audio (300 and 2700 Hz)."><span>From</span><span class="limit-control"><input id="band-low" type="number" min="300" max="2700" step="10" placeholder="300"><span>Hz</span></span></label>
       <label class="field limit"><span>To</span><span class="limit-control"><input id="band-high" type="number" min="300" max="2700" step="10" placeholder="2700"><span>Hz</span></span></label>
-      <div class="actions"><button id="band-set">Set the band</button></div>
+      <div class="actions"><button id="band-reset" type="button" title="Listen to all of the audio again">Reset</button><button id="band-set">Set the band</button></div>
     </div>
     <div class="group">
       <h3>Lead-in</h3>

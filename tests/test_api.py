@@ -532,6 +532,18 @@ def test_the_band_listened_in_is_set_read_and_reset_through_the_api(made):
     }
 
 
+def test_a_band_with_one_frequency_is_from_it_to_the_edge_of_the_audio(made):
+    _, client = made()
+    assert client.post("/api/band", json={"low_hz": 1000}).json() == {
+        "low_hz": 1000.0,
+        "high_hz": 2700.0,
+    }
+    assert client.post("/api/band", json={"high_hz": 1800}).json() == {
+        "low_hz": 300.0,
+        "high_hz": 1800.0,
+    }
+
+
 def test_a_band_too_narrow_for_the_preset_is_refused_with_the_width_it_needs(made):
     _, client = made()
     client.post("/api/settings", json={"preset": "fast"})

@@ -924,6 +924,22 @@ def test_the_band_listened_in_is_whole_audio_until_set_and_can_be_reset(services
     assert service.status()["search_band"] is None
 
 
+def test_one_frequency_is_enough_the_other_is_the_edge_of_the_audio(services):
+    service = services()
+    assert service.set_search_band(1000.0, None) == (1000.0, 2700.0)  # from 1000 Hz up
+    assert service.set_search_band(None, 2000.0) == (300.0, 2000.0)  # up to 2000 Hz
+    assert service.set_search_band(None, None) is None  # neither: all of the audio
+
+
+@pytest.mark.parametrize(
+    "low, high, said", [(None, 200.0, "300 to 2700"), (2800.0, None, "300 to 2700")]
+)
+def test_a_single_frequency_outside_the_audio_is_still_refused(services, low, high, said):
+    service = services()
+    with pytest.raises(SettingsError, match=said):
+        service.set_search_band(low, high)
+
+
 def test_a_band_can_be_changed_while_listening(services):
     service = services(FakeAudio(devices=DEVICES, loopback=True))
     service.start_listening()
@@ -937,7 +953,6 @@ def test_a_band_can_be_changed_while_listening(services):
         (2000.0, 1000.0, "below"),
         (100.0, 2000.0, "300 to 2700"),
         (1000.0, 3000.0, "300 to 2700"),
-        (1000.0, None, "both"),
         ("low", 2000.0, "numbers"),
         (True, 2000.0, "numbers"),
     ],

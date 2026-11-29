@@ -117,7 +117,7 @@ Open **Settings**. **Apply** is needed for the devices. The other settings take 
 
 | Setting | Default | What it does |
 | :-- | :-- | :-- |
-| **Listening band — From / To** | empty | Only Signals **entirely inside** this band are read. Use it to leave out the low-frequency noise of a radio, or to pick the part of the audio where the conversation takes place. It applies to the next pass, also while listening. Empty: everything. It is not kept between sessions. |
+| **Listening band — From / To** | empty | Only Signals **entirely inside** this band are read. Use it to leave out the low-frequency noise of a radio, or to pick the part of the audio where the conversation takes place. It applies to the next pass, also while listening. Empty: everything. **One value is enough**: the other is the edge of the audio (300 Hz for *From*, 2,700 Hz for *To*). **Reset** removes the band. It is not kept between sessions. |
 | **Lead-in — Length** | 0 ms (0 to 5,000) | A tone before the Preamble. See [Lead-in](#lead-in-blanking). |
 | **Push to talk** | off | Keys the radio through Hamlib. See [Push to talk](#ptt). |
 | **TX blanking — Blank while sending / Margin** | on, 250 ms (0 to 10,000) | Ignores the input while you send and for the margin after. See [TX blanking](#lead-in-blanking). |
