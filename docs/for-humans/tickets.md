@@ -36,6 +36,7 @@ Ticket links: `https://github.com/BimBim134/vibe-audioModem/issues/<number>`.
 - **#50**, the translation of the page (French, English, then machine-translated languages), moved to `v2` on 2026-11-27 to reach the turbo bench (#55) sooner.
 - **#40**, a Linux package (.deb, AppImage or another format).
 - **#58**, a command line: send, listen and run the application from a terminal, with no browser (new, `needs-triage`). To narrow first: a headless mode, or real commands.
+- **#66**, an Android app: a spike with Chaquopy (the Python engine inside an APK, the page in a WebView) and an external USB sound card (new, 2026-12-01, `needs-info`). It waits for the phone and sound card models of the radio amateurs who asked for it.
 
 ## Decisions in a nutshell
 
